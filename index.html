@@ -51,8 +51,8 @@
         <li><a href="#projects">Projects</a></li>
         <!-- Resume â†’ opens PDF download -->
         <li><a id="resumeNavLink" onclick="openResume()" style="cursor: pointer;">Resume</a></li>
-        <!-- About â†’ scroll to about section -->
-        <li><a href="#about">About</a></li>
+        <!-- About â†’ dedicated about page -->
+        <li><a href="about.html">About</a></li>
       </ul>
       <!-- Say hello popup -->
       <div class="hello-wrap" style="position: relative;">
@@ -75,57 +75,57 @@
         <p style="font-size: 16px; color: #555; margin-top: 12px; font-weight: 500;">Designing human-first &amp; delightful digital experiences</p>
       </div>
       <div class="scene" id="scene">
-        <div class="center-photo" id="centerCard">
-          <img src="assets/saihaj image.png" alt="Saihaj Dheer" style="width:100%;height:auto;display:block;" />
-          <div class="photo-hint">tap to know me ✦</div>
-        </div>
+        <a href="about.html" class="center-photo" id="centerCard" title="Click to explore my story">
+          <img src="assets/saihaj image.png" alt="Saihaj Dheer" />
+          <div class="photo-hint">explore my story ✦</div>
+        </a>
 
         <!-- LEFT SIDE POLAROIDS -->
         <!-- 1. Top-Left Inner: Design in Progress -->
-        <div class="pol sa" id="p1" style="top:-5px;left:calc(50% - 215px);--r:-6deg;transform:rotate(-6deg);" data-b="-6">
+        <div class="pol sa" id="p1" style="top:10px;left:calc(50% - 225px);--r:-5deg;transform:rotate(-5deg);" data-b="-5">
           <div class="pol-img bg-uxd"><img src="assets/ui%20ux%20design.jpg" alt="UI/UX Design"></div>
           <span class="pol-lbl">design in progress</span>
         </div>
 
         <!-- 2. Mid-Left Outer: Sugar Therapy -->
-        <div class="pol sb" id="p8" style="top:75px;left:calc(50% - 355px);--r:7deg;transform:rotate(7deg);" data-b="7">
+        <div class="pol sb" id="p8" style="top:70px;left:calc(50% - 365px);--r:6deg;transform:rotate(6deg);" data-b="6">
           <div class="pol-img bg-food"><img src="assets/bake.jpg" alt="Baking"></div>
           <span class="pol-lbl">sugar therapy</span>
         </div>
 
         <!-- 3. Mid-Left Inner: Certified Ice Cream Lover -->
-        <div class="pol sc" id="p2" style="top:200px;left:calc(50% - 225px);--r:6deg;transform:rotate(6deg);" data-b="6">
+        <div class="pol sc" id="p2" style="top:210px;left:calc(50% - 240px);--r:5deg;transform:rotate(5deg);" data-b="5">
           <div class="pol-img bg-coffee"><img src="assets/ICE%20CREAM%20LOVER.jpeg" alt="Ice Cream"></div>
           <span class="pol-lbl">certified ice cream lover</span>
         </div>
 
         <!-- 4. Bottom-Left Outer: Chasing Skies -->
-        <div class="pol sa" id="p6" style="top:290px;left:calc(50% - 365px);--r:-4deg;transform:rotate(-4deg);" data-b="-4">
+        <div class="pol sa" id="p6" style="top:305px;left:calc(50% - 375px);--r:-4deg;transform:rotate(-4deg);" data-b="-4">
           <div class="pol-img bg-sky"><img src="assets/sky%20lover.jpeg" alt="Sky Lover"></div>
           <span class="pol-lbl">chasing skies</span>
         </div>
 
         <!-- RIGHT SIDE POLAROIDS -->
         <!-- 5. Top-Right Inner: I Doodle Sometimes -->
-        <div class="pol sb" id="p5" style="top:-5px;right:calc(50% - 215px);--r:-6deg;transform:rotate(-6deg);" data-b="-6">
+        <div class="pol sb" id="p5" style="top:8px;right:calc(50% - 225px);--r:6deg;transform:rotate(6deg);" data-b="6">
           <div class="pol-img bg-doodle"><img src="assets/Doodle.jpeg" alt="Doodling"></div>
           <span class="pol-lbl">i doodle sometimes</span>
         </div>
 
         <!-- 6. Mid-Right Outer: Where I Cook Design -->
-        <div class="pol sc" id="p7" style="top:75px;right:calc(50% - 355px);--r:6deg;transform:rotate(6deg);" data-b="6">
+        <div class="pol sc" id="p7" style="top:75px;right:calc(50% - 365px);--r:-5deg;transform:rotate(-5deg);" data-b="-5">
           <div class="pol-img bg-uxd"><video src="assets/study%20table.mp4" autoplay loop muted playsinline></video></div>
           <span class="pol-lbl">where i cook design</span>
         </div>
 
         <!-- 7. Mid-Right Inner: Plates Over Deadlines -->
-        <div class="pol sa" id="p4" style="top:200px;right:calc(50% - 225px);--r:-5deg;transform:rotate(-5deg);" data-b="-5">
+        <div class="pol sa" id="p4" style="top:210px;right:calc(50% - 245px);--r:5deg;transform:rotate(5deg);" data-b="5">
           <div class="pol-img bg-food"><img src="assets/FOODIE.jpeg" alt="Foodie"></div>
           <span class="pol-lbl">plates over deadlines</span>
         </div>
 
         <!-- 8. Bottom-Right Outer: Nature Lover -->
-        <div class="pol sb" id="p3" style="top:290px;right:calc(50% - 365px);--r:5deg;transform:rotate(5deg);" data-b="5">
+        <div class="pol sb" id="p3" style="top:310px;right:calc(50% - 375px);--r:-6deg;transform:rotate(-6deg);" data-b="-6">
           <div class="pol-img bg-travel"><video src="assets/NATURE.mp4" autoplay loop muted playsinline></video></div>
           <span class="pol-lbl">nature lover</span>
         </div>
@@ -172,7 +172,7 @@
 
 <div id="about">
   <div class="about-inner">
-    <div class="photo-card reveal-on-scroll">
+    <a href="about.html" class="photo-card reveal-on-scroll" style="text-decoration:none; color:inherit; display:block;" title="Click to read the girl behind the pixels">
       <img class="pc-img" src="assets/saihaj about me image.jpeg" alt="Saihaj Dheer">
       <div class="photo-card-text" style="display:none;"></div>
       <div class="photo-card-footer">
@@ -180,12 +180,12 @@
           <img class="pc-avatar" src="assets/saihaj about me image.jpeg" alt="Avatar">
           <div class="pc-handle-txt">
             <h4>@saihaj-dheer</h4>
-            <p>Linkedin</p>
+            <p>Linkedin ✦ Read Story</p>
           </div>
         </div>
-        <a href="https://www.linkedin.com/in/saihaj-dheer-192338297/" target="_blank" class="pc-connect">+ Connect</a>
+        <span class="pc-connect">Read Story ✦</span>
       </div>
-    </div>
+    </a>
 
     <div class="about-text reveal-on-scroll">
       <p class="about-me-headline" id="aboutHeadline">
@@ -198,7 +198,7 @@
 
       <div style="margin-top: 30px; display: flex; gap: 15px; flex-wrap: wrap;">
         <a href="assets/CV_202604040911586316_12301117.pdf" target="_blank" class="resume-btn" style="text-decoration:none;">Resume</a>
-        <a href="#home" class="about-btn" style="text-decoration:none;">About Me</a>
+        <a href="about.html" class="about-btn" style="text-decoration:none;">About Me ✦</a>
       </div>
     </div>
   </div>
