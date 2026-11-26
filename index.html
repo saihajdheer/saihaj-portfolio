@@ -51,8 +51,8 @@
         <li><a href="#projects">Projects</a></li>
         <!-- Resume â†’ opens PDF download -->
         <li><a id="resumeNavLink" onclick="openResume()" style="cursor: pointer;">Resume</a></li>
-        <!-- About â†’ dedicated about page -->
-        <li><a href="about.html">About</a></li>
+        <!-- About â†’ scroll to about section -->
+        <li><a href="#about">About</a></li>
       </ul>
       <!-- Say hello popup -->
       <div class="hello-wrap" style="position: relative;">
@@ -75,10 +75,10 @@
         <p style="font-size: 16px; color: #555; margin-top: 12px; font-weight: 500;">Designing human-first &amp; delightful digital experiences</p>
       </div>
       <div class="scene" id="scene">
-        <a href="about.html" class="center-photo" id="centerCard" title="Click to explore my story">
+        <div class="center-photo" id="centerCard" onclick="openModal()" title="Click to know me" style="cursor:pointer;">
           <img src="assets/saihaj image.png" alt="Saihaj Dheer" />
-          <div class="photo-hint">explore my story ✦</div>
-        </a>
+          <div class="photo-hint">click to know me ✦</div>
+        </div>
 
         <!-- LEFT SIDE POLAROIDS -->
         <!-- 1. Top-Left Inner: Design in Progress -->
@@ -172,7 +172,7 @@
 
 <div id="about">
   <div class="about-inner">
-    <a href="about.html" class="photo-card reveal-on-scroll" style="text-decoration:none; color:inherit; display:block;" title="Click to read the girl behind the pixels">
+    <div class="photo-card reveal-on-scroll">
       <img class="pc-img" src="assets/saihaj about me image.jpeg" alt="Saihaj Dheer">
       <div class="photo-card-text" style="display:none;"></div>
       <div class="photo-card-footer">
@@ -180,12 +180,12 @@
           <img class="pc-avatar" src="assets/saihaj about me image.jpeg" alt="Avatar">
           <div class="pc-handle-txt">
             <h4>@saihaj-dheer</h4>
-            <p>Linkedin ✦ Read Story</p>
+            <p>Linkedin</p>
           </div>
         </div>
-        <span class="pc-connect">Read Story ✦</span>
+        <a href="https://www.linkedin.com/in/saihaj-dheer-192338297/" target="_blank" class="pc-connect">+ Connect</a>
       </div>
-    </a>
+    </div>
 
     <div class="about-text reveal-on-scroll">
       <p class="about-me-headline" id="aboutHeadline">
@@ -198,7 +198,7 @@
 
       <div style="margin-top: 30px; display: flex; gap: 15px; flex-wrap: wrap;">
         <a href="assets/CV_202604040911586316_12301117.pdf" target="_blank" class="resume-btn" style="text-decoration:none;">Resume</a>
-        <a href="about.html" class="about-btn" style="text-decoration:none;">About Me ✦</a>
+        <a href="#home" class="about-btn" style="text-decoration:none;">About Me</a>
       </div>
     </div>
   </div>
@@ -359,6 +359,13 @@
 
       <div class="pg-divider"></div>
 
+      <!-- Text Tool -->
+      <button class="pg-icon-btn" id="pgTextBtn" title="Add Text">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg>
+      </button>
+
+      <div class="pg-divider"></div>
+
       <!-- Grid toggle -->
       <button class="pg-icon-btn active" id="pgGridBtn" title="Toggle Grid">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/><path d="M15 3v18"/></svg>
@@ -394,6 +401,13 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         <span>Save</span>
       </button>
+      <button class="pg-action-btn pg-mail-btn" id="pgSendMailBtn" title="Send to Saihaj via Email">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+          <polyline points="22,6 12,13 2,6"></polyline>
+        </svg>
+        <span>Send to Saihaj 💌</span>
+      </button>
     </div>
 
     <!-- Hidden file input for import -->
@@ -402,10 +416,66 @@
     <!-- Canvas container -->
     <div class="pg-canvas-wrap" id="pgCanvasWrap">
       <canvas id="pgCanvas"></canvas>
+      <!-- Floating Text Tool Overlay -->
+      <div class="pg-text-overlay" id="pgTextOverlay" style="display:none;">
+        <input type="text" id="pgTextInput" placeholder="Type text here..." maxlength="100">
+        <div class="pg-text-actions">
+          <button type="button" class="pg-text-btn-cancel" id="pgTextCancelBtn">Cancel</button>
+          <button type="button" class="pg-text-btn-add" id="pgTextAddBtn">Add Text ✦</button>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 <!-- PLAYGROUND END -->
+
+<!-- PLAYGROUND SEND EMAIL MODAL -->
+<div class="pg-modal-backdrop" id="pgMailModal">
+  <div class="pg-modal-box">
+    <button class="pg-modal-close" id="closePgMailModalBtn">&times;</button>
+    
+    <div id="pgMailFormWrap">
+      <div class="pg-modal-header">
+        <h3>Send to Saihaj 💌</h3>
+        <p>Send your playground drawing &amp; note straight to my inbox!</p>
+      </div>
+
+      <div class="pg-modal-preview">
+        <img id="pgMailPreviewImg" alt="Drawing preview">
+      </div>
+
+      <form id="pgMailForm">
+        <input type="text" id="pgMailHoneypot" style="display:none;" tabindex="-1" autocomplete="off">
+
+        <div class="pg-form-group">
+          <label for="pgSenderName">Your Name (Optional)</label>
+          <input type="text" id="pgSenderName" placeholder="e.g. Alex or a visitor">
+        </div>
+
+        <div class="pg-form-group">
+          <label for="pgSenderNote">A little message for Saihaj (Optional)</label>
+          <textarea id="pgSenderNote" rows="3" placeholder="Write a note, share feedback, or say hello!"></textarea>
+        </div>
+
+        <button type="submit" class="pg-action-btn pg-save-btn" id="pgSubmitMailBtn" style="width:100%; justify-content:center; padding:12px; font-size:14px;">
+          <span>Send Masterpiece 🚀</span>
+        </button>
+      </form>
+    </div>
+
+    <!-- Success confirmation state -->
+    <div class="pg-modal-success" id="pgMailSuccess" style="display:none;">
+      <div style="font-size:44px; margin-bottom:12px;">🎉</div>
+      <h3 style="font-size:22px; font-weight:800; color:#1a1a1a; margin-bottom:8px;">Delivered to Saihaj!</h3>
+      <p style="color:#666; font-size:14px; margin-bottom:20px; line-height:1.6;">
+        Your drawing and message have been sent to Saihaj's email. Thank you for leaving your creative mark!
+      </p>
+      <button class="pg-action-btn" onclick="document.getElementById('pgMailModal').classList.remove('show')" style="width:100%; justify-content:center;">
+        Back to Playground ✦
+      </button>
+    </div>
+  </div>
+</div>
 
       <!-- MODAL -->
       <div class="mbg" id="modal">

@@ -395,30 +395,38 @@
     }
 
     .photo-hint {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 6px;
       position: absolute;
-      bottom: 40px;
+      bottom: 22px;
       left: 50%;
-      transform: translateX(-50%) translateY(10px);
-      background: rgba(255, 255, 255, 0.94);
+      transform: translateX(-50%);
+      background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       color: #e8587a;
       border: 1.5px solid rgba(232, 88, 122, 0.28);
       border-radius: 24px;
-      padding: 7px 16px;
+      padding: 6px 16px;
       font-family: 'Caveat', cursive;
       font-size: 16px;
       font-weight: 700;
       letter-spacing: 0.3px;
       white-space: nowrap;
-      box-shadow: 0 8px 24px rgba(232, 88, 122, 0.16);
-      opacity: 0;
-      pointer-events: none;
+      box-shadow: 0 4px 16px rgba(232, 88, 122, 0.16);
+      opacity: 1;
+      pointer-events: auto;
+      cursor: pointer;
       transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
       z-index: 12;
+    }
+
+    .center-photo:hover .photo-hint,
+    .photo-hint:hover {
+      transform: translateX(-50%) translateY(-2px) scale(1.04);
+      background: #ffffff;
+      box-shadow: 0 6px 20px rgba(232, 88, 122, 0.25);
     }
 
     .pol {
@@ -1848,6 +1856,208 @@ h1, h2, h3, h4, h5, h6, .hero-title h1, .pb-title h2, .about-me-headline, .about
 /* eraser cursor */
 .pg-canvas-wrap.eraser-on {
   cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='white' stroke='%23ccc' stroke-width='1.5'/%3E%3C/svg%3E") 12 12, auto;
+}
+
+/* text cursor */
+.pg-canvas-wrap.text-on {
+  cursor: text;
+}
+
+/* Text tool active button */
+.pg-icon-btn.active {
+  background: #e8587a;
+  color: #fff;
+  border-color: #e8587a;
+}
+
+/* Mail button in playground */
+.pg-action-btn.pg-mail-btn {
+  background: #1a1a1a;
+  color: #fff;
+  border-color: #1a1a1a;
+}
+.pg-action-btn.pg-mail-btn:hover {
+  background: #e8587a;
+  border-color: #e8587a;
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(232, 88, 122, 0.25);
+}
+
+/* Floating Text Overlay in Playground Canvas */
+.pg-text-overlay {
+  position: absolute;
+  z-index: 50;
+  background: #ffffff;
+  padding: 10px 14px;
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.18);
+  border: 1.5px solid #e8587a;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 240px;
+}
+.pg-text-overlay input {
+  font-family: 'Caveat', cursive;
+  font-size: 22px;
+  font-weight: 700;
+  border: none;
+  outline: none;
+  padding: 4px;
+  width: 100%;
+  color: #1a1a1a;
+  background: transparent;
+}
+.pg-text-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+.pg-text-actions button {
+  border: none;
+  border-radius: 6px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.pg-text-btn-add {
+  background: #e8587a;
+  color: #fff;
+}
+.pg-text-btn-add:hover {
+  background: #d64567;
+}
+.pg-text-btn-cancel {
+  background: #f0eae5;
+  color: #555;
+}
+.pg-text-btn-cancel:hover {
+  background: #e2d8d0;
+}
+
+/* ── PLAYGROUND SEND MAIL MODAL ── */
+.pg-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 18, 16, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.pg-modal-backdrop.show {
+  display: flex;
+  opacity: 1;
+}
+.pg-modal-box {
+  background: #ffffff;
+  border-radius: 20px;
+  max-width: 480px;
+  width: 100%;
+  padding: 32px 28px;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.2);
+  border: 1px solid rgba(232, 88, 122, 0.25);
+  position: relative;
+  transform: translateY(20px);
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.pg-modal-backdrop.show .pg-modal-box {
+  transform: translateY(0);
+}
+.pg-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  background: #f7f3ef;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #555;
+  transition: all 0.2s;
+}
+.pg-modal-close:hover {
+  background: #e8587a;
+  color: #fff;
+}
+.pg-modal-header {
+  text-align: center;
+  margin-bottom: 16px;
+}
+.pg-modal-header h3 {
+  font-size: 24px;
+  font-weight: 800;
+  color: #1a1a1a;
+  letter-spacing: -0.5px;
+}
+.pg-modal-header p {
+  font-size: 13.5px;
+  color: #666;
+  margin-top: 4px;
+}
+.pg-modal-preview {
+  width: 100%;
+  height: 140px;
+  background: #fbf7f3;
+  border: 1px dashed rgba(200, 190, 180, 0.8);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+.pg-modal-preview img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.pg-form-group {
+  margin-bottom: 16px;
+}
+.pg-form-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #555;
+  margin-bottom: 6px;
+}
+.pg-form-group input,
+.pg-form-group textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(200, 190, 180, 0.8);
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: #1a1a1a;
+  outline: none;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+}
+.pg-form-group input:focus,
+.pg-form-group textarea:focus {
+  border-color: #e8587a;
+  box-shadow: 0 0 0 3px rgba(232, 88, 122, 0.15);
+}
+.pg-modal-success {
+  text-align: center;
+  padding: 16px 0;
 }
 
 /* ═══════════════════════════════════════════════

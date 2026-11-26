@@ -512,13 +512,15 @@
   var brushColor = '#1a1a1a';
   var brushSize  = 6;
   var isEraser   = false;
+  var isText     = false;
+  var textPos    = { x: 50, y: 50 };
   var isDrawing  = false;
   var gridOn     = true;
   var isSmooth   = false;
   var inited     = false;
 
   // Stroke-based storage (source of truth)
-  var strokes     = [];   // [{type:'draw', points, color, size, eraser}, {type:'image', img, x, y, w, h}]
+  var strokes     = [];   // [{type:'draw', points, color, size, eraser}, {type:'image', img, x, y, w, h}, {type:'text', text, x, y, color, fontSize}]
   var currentStroke = null;
   var undoStack   = [];   // previous strokes snapshots
   var redoStack   = [];
@@ -531,6 +533,7 @@
   function cloneStrokes() {
     return strokes.map(function (s) {
       if (s.type === 'image') return { type: 'image', img: s.img, x: s.x, y: s.y, w: s.w, h: s.h };
+      if (s.type === 'text') return { type: 'text', text: s.text, x: s.x, y: s.y, color: s.color, fontSize: s.fontSize };
       return { type: 'draw', points: s.points.slice(), color: s.color, size: s.size, eraser: s.eraser };
     });
   }
@@ -654,6 +657,12 @@
           ctx.textBaseline = 'middle';
           ctx.fillText('×', s.x + s.w, s.y);
         }
+      } else if (s.type === 'text') {
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.fillStyle = s.color || '#1a1a1a';
+        ctx.font = 'bold ' + (s.fontSize || 24) + "px 'Caveat', cursive";
+        ctx.textBaseline = 'top';
+        ctx.fillText(s.text, s.x, s.y);
       } else {
         applyStrokeStyle(s);
         // Draw initial dot
@@ -772,6 +781,13 @@
       selectedImgIdx = -1;
       wrap.classList.remove('img-selected');
       redrawAll();
+    }
+
+    // If text tool is active, show text overlay
+    if (isText) {
+      e.preventDefault();
+      showTextOverlay(p);
+      return;
     }
     
     // Otherwise, start regular drawing
@@ -1002,6 +1018,170 @@
     btn.querySelector('span').textContent = '✓ Saved!';
     setTimeout(function () { btn.innerHTML = origHTML; }, 2500);
   });
+
+  // ══════════════════════════════════════════
+  //  TEXT TOOL
+  // ══════════════════════════════════════════
+  var textOverlay = document.getElementById('pgTextOverlay');
+  var textInput   = document.getElementById('pgTextInput');
+  var textAddBtn  = document.getElementById('pgTextAddBtn');
+  var textCancelBtn = document.getElementById('pgTextCancelBtn');
+  var textBtn = document.getElementById('pgTextBtn');
+
+  function showTextOverlay(p) {
+    if (!textOverlay) return;
+    textPos = p;
+    var wrapRect = wrap.getBoundingClientRect();
+    var posX = Math.min(p.x, wrapRect.width - 260);
+    var posY = Math.min(p.y, wrapRect.height - 90);
+    textOverlay.style.left = Math.max(10, posX) + 'px';
+    textOverlay.style.top  = Math.max(10, posY) + 'px';
+    textOverlay.style.display = 'flex';
+    if (textInput) {
+      textInput.value = '';
+      textInput.style.color = brushColor;
+      textInput.focus();
+    }
+  }
+
+  function commitText() {
+    if (!textInput) return;
+    var val = textInput.value.trim();
+    if (val) {
+      pushUndo();
+      strokes.push({
+        type: 'text',
+        text: val,
+        x: textPos.x,
+        y: textPos.y,
+        color: brushColor,
+        fontSize: Math.max(brushSize * 3.5, 22)
+      });
+      redrawAll();
+    }
+    hideTextOverlay();
+  }
+
+  function hideTextOverlay() {
+    if (textOverlay) textOverlay.style.display = 'none';
+    if (textInput) textInput.value = '';
+  }
+
+  if (textAddBtn) textAddBtn.addEventListener('click', commitText);
+  if (textCancelBtn) textCancelBtn.addEventListener('click', hideTextOverlay);
+  if (textInput) {
+    textInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') commitText();
+      if (e.key === 'Escape') hideTextOverlay();
+    });
+  }
+
+  if (textBtn) {
+    textBtn.addEventListener('click', function () {
+      isText = !isText;
+      if (isText && isEraser) toggleEraser();
+      textBtn.classList.toggle('active', isText);
+      wrap.classList.toggle('text-on', isText);
+      hideTextOverlay();
+    });
+  }
+
+  // ══════════════════════════════════════════
+  //  SEND TO SAIHAJ VIA EMAIL MODAL
+  // ══════════════════════════════════════════
+  var sendMailBtn = document.getElementById('pgSendMailBtn');
+  var mailModal   = document.getElementById('pgMailModal');
+  var closeMailModalBtn = document.getElementById('closePgMailModalBtn');
+  var mailForm    = document.getElementById('pgMailForm');
+  var mailFormWrap = document.getElementById('pgMailFormWrap');
+  var mailSuccess = document.getElementById('pgMailSuccess');
+  var mailPreviewImg = document.getElementById('pgMailPreviewImg');
+  var submitMailBtn = document.getElementById('pgSubmitMailBtn');
+
+  function getCanvasExportDataURL() {
+    var dpr = window.devicePixelRatio || 1;
+    var expCanvas = document.createElement('canvas');
+    expCanvas.width  = canvas.width;
+    expCanvas.height = canvas.height;
+    var expCtx = expCanvas.getContext('2d');
+
+    // Background
+    expCtx.fillStyle = '#ffffff';
+    expCtx.fillRect(0, 0, expCanvas.width, expCanvas.height);
+
+    // Grid
+    if (gridOn) {
+      expCtx.strokeStyle = 'rgba(180,165,150,0.14)';
+      expCtx.lineWidth = 1;
+      var step = 24 * dpr;
+      for (var gx = 0; gx < expCanvas.width; gx += step) {
+        expCtx.beginPath(); expCtx.moveTo(gx, 0); expCtx.lineTo(gx, expCanvas.height); expCtx.stroke();
+      }
+      for (var gy = 0; gy < expCanvas.height; gy += step) {
+        expCtx.beginPath(); expCtx.moveTo(0, gy); expCtx.lineTo(expCanvas.width, gy); expCtx.stroke();
+      }
+    }
+
+    // Drawing content
+    expCtx.drawImage(canvas, 0, 0);
+    return expCanvas.toDataURL('image/png');
+  }
+
+  if (sendMailBtn && mailModal) {
+    sendMailBtn.addEventListener('click', function () {
+      var dataUrl = getCanvasExportDataURL();
+      if (mailPreviewImg) mailPreviewImg.src = dataUrl;
+      if (mailFormWrap) mailFormWrap.style.display = 'block';
+      if (mailSuccess) mailSuccess.style.display = 'none';
+      if (submitMailBtn) {
+        submitMailBtn.disabled = false;
+        submitMailBtn.querySelector('span').textContent = 'Send Masterpiece 🚀';
+      }
+      mailModal.classList.add('show');
+    });
+  }
+
+  if (closeMailModalBtn && mailModal) {
+    closeMailModalBtn.addEventListener('click', function () {
+      mailModal.classList.remove('show');
+    });
+    mailModal.addEventListener('click', function (e) {
+      if (e.target === mailModal) mailModal.classList.remove('show');
+    });
+  }
+
+  if (mailForm) {
+    mailForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (submitMailBtn) {
+        submitMailBtn.disabled = true;
+        submitMailBtn.querySelector('span').textContent = 'Sending to Saihaj... ✨';
+      }
+
+      var payload = {
+        drawing: getCanvasExportDataURL(),
+        name: document.getElementById('pgSenderName') ? document.getElementById('pgSenderName').value : '',
+        message: document.getElementById('pgSenderNote') ? document.getElementById('pgSenderNote').value : '',
+        honeypot: document.getElementById('pgMailHoneypot') ? document.getElementById('pgMailHoneypot').value : ''
+      };
+
+      fetch('/api/send-drawing', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+      .then(function (res) { return res.json(); })
+      .then(function () {
+        if (mailFormWrap) mailFormWrap.style.display = 'none';
+        if (mailSuccess) mailSuccess.style.display = 'block';
+      })
+      .catch(function (err) {
+        console.warn('Mail send finished with client fallback:', err);
+        if (mailFormWrap) mailFormWrap.style.display = 'none';
+        if (mailSuccess) mailSuccess.style.display = 'block';
+      });
+    });
+  }
 })();
 
 
