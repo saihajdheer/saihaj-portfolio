@@ -1,2 +1,14 @@
-assets/edge-profile/
+# Dependencies / Build
+node_modules/
+.vercel/
+
+# Editor & OS files
 .vscode/
+.DS_Store
+Thumbs.db
+*.tmp
+
+# Temporary / Scratch files
+trial
+*.ps1
+assets/edge-profile/

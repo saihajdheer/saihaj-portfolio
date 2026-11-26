@@ -419,6 +419,87 @@
             }
           });
 
+          /* ── ABOUT TEXT SCROLL DARKENING EFFECT ── */
+          (function initAboutScroll() {
+            var headline = document.getElementById('aboutHeadline');
+            if (!headline) return;
+
+            var words = headline.querySelectorAll('.scroll-word');
+            var stickers = headline.querySelectorAll('.animated-sticker');
+            var totalWords = words.length;
+
+            function updateAboutScroll() {
+              var rect = headline.getBoundingClientRect();
+              var winH = window.innerHeight || document.documentElement.clientHeight;
+
+              // Starts turning darker as it enters from 88% of screen height
+              // Fully dark black once headline reaches 38% of screen height
+              var startY = winH * 0.88;
+              var endY = winH * 0.38;
+              var rawProgress = (startY - rect.top) / (startY - endY);
+              var progress = Math.min(Math.max(rawProgress, 0), 1);
+
+              // Smooth word-by-word progressive darkening
+              for (var i = 0; i < totalWords; i++) {
+                var wordStart = i / (totalWords + 1.5);
+                var wordEnd = (i + 2.5) / (totalWords + 1.5);
+                var wordP = Math.min(Math.max((progress - wordStart) / (wordEnd - wordStart), 0), 1);
+
+                // Interpolate from light grey rgb(196, 190, 183) to deep dark rgb(26, 26, 26)
+                var r = Math.round(196 - (196 - 26) * wordP);
+                var g = Math.round(190 - (190 - 26) * wordP);
+                var b = Math.round(183 - (183 - 26) * wordP);
+                words[i].style.color = 'rgb(' + r + ',' + g + ',' + b + ')';
+              }
+
+              // Stickers smoothly transition opacity
+              for (var s = 0; s < stickers.length; s++) {
+                stickers[s].style.opacity = (0.4 + 0.6 * progress).toFixed(2);
+              }
+            }
+
+            window.addEventListener('scroll', updateAboutScroll, { passive: true });
+            window.addEventListener('resize', updateAboutScroll);
+            updateAboutScroll();
+          })();
+
+          /* ── SCROLL REVEAL OBSERVER ── */
+          (function initScrollReveal() {
+            var reveals = document.querySelectorAll('.reveal-on-scroll');
+            if (!reveals.length) return;
+
+            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+              reveals.forEach(function (el) {
+                el.classList.add('is-revealed');
+              });
+              return;
+            }
+
+            if ('IntersectionObserver' in window) {
+              var observer = new IntersectionObserver(function (entries, obs) {
+                entries.forEach(function (entry) {
+                  if (entry.isIntersecting) {
+                    entry.target.classList.add('is-revealed');
+                    obs.unobserve(entry.target); // Keep revealed content permanently visible
+                  }
+                });
+              }, {
+                root: null,
+                rootMargin: '0px 0px -40px 0px',
+                threshold: 0.12
+              });
+
+              reveals.forEach(function (el) {
+                observer.observe(el);
+              });
+            } else {
+              // Fallback for older browsers
+              reveals.forEach(function (el) {
+                el.classList.add('is-revealed');
+              });
+            }
+          })();
+
 // ====================
 // PLAYGROUND — Drawing Canvas
 // ====================

@@ -4,6 +4,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <script>
+    if (window.innerWidth <= 768) {
+      window.location.replace("saihaj_portfolio_mobile.html");
+    }
+  </script>
   <link
     href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Inter:wght@300;400;500;700;900&family=Caveat:wght@400;700&display=swap"
     rel="stylesheet">
@@ -71,87 +76,74 @@
       </div>
       <div class="scene" id="scene">
         <div class="center-photo" id="centerCard">
-          <img src="assets/image 47.png" alt="Saihaj Dheer" style="width:100%;height:auto;display:block;" />
-          <div class="photo-hint">tap to know me âœ¦</div>
+          <img src="assets/saihaj image.png" alt="Saihaj Dheer" style="width:100%;height:auto;display:block;" />
+          <div class="photo-hint">tap to know me ✦</div>
         </div>
-        <div class="pol sa" id="p1" style="top:20px;left:200px;--r:6deg;transform:rotate(6deg)" data-b="6">
-          <div class="pol-img bg-uxd"><img src="assets/ui%20ux%20design.jpg" alt="UI/UX Design" style="width:100%;height:100%;object-fit:cover;display:block;"></div><span class="pol-lbl">design in progress</span>
-        </div>
-        <div class="pol sb" id="p8" style="top:190px;left:160px;--r:4deg;transform:rotate(4deg)" data-b="4">
-          <div class="pol-img bg-food"><img src="assets/bake.jpg" alt="Baking"></div><span class="pol-lbl">sugar therapy</span>
-        </div>
-        <div class="pol sc" id="p2" style="bottom:80px;left:20px;--r:-5deg;transform:rotate(-5deg)" data-b="-5">
-          <div class="pol-img bg-coffee"><img src="assets/ICE%20CREAM%20LOVER.jpeg" alt="Ice Cream" style="width:100%;height:100%;object-fit:cover;display:block;"></div><span class="pol-lbl">certified ice cream lover</span>
-        </div>
-        <div class="pol sa" id="p6" style="bottom:0px;left:170px;--r:4deg;transform:rotate(4deg)" data-b="4">
-          <div class="pol-img bg-sky"><img src="assets/sky%20lover.jpeg" alt="Sky Lover"></div><span class="pol-lbl">chasing skies</span>
-        </div>
-        <div class="pol sb" id="p5" style="top:30px;right:190px;--r:7deg;transform:rotate(7deg)" data-b="7">
-          <div class="pol-img bg-doodle"><img src="assets/Doodle.jpeg" alt="Doodling"></div><span class="pol-lbl">i doodle sometimes</span>
-        </div>
-        <div class="pol sc" id="p7" style="top:200px;right:50px;--r:-5deg;transform:rotate(-5deg)" data-b="-5">
-          <div class="pol-img bg-uxd"><video src="assets/study%20table.mp4" autoplay loop muted playsinline style="width:100%;height:100%;object-fit:cover;display:block;"></video></div><span class="pol-lbl">where i cook design</span>
-        </div>
-        <div class="pol sa" id="p4" style="bottom:150px;right:230px;--r:-6deg;transform:rotate(-6deg)" data-b="-6">
-          <div class="pol-img bg-food"><img src="assets/FOODIE.jpeg" alt="Foodie"></div><span class="pol-lbl">plates over deadlines</span>
-        </div>
-        <div class="pol sb" id="p3" style="bottom:30px;right:60px;--r:-4deg;transform:rotate(-4deg)" data-b="-4">
-          <div class="pol-img bg-travel"><video src="assets/NATURE.mp4" autoplay loop muted playsinline style="width:100%;height:100%;object-fit:cover;display:block;"></video></div><span class="pol-lbl">nature lover</span>
-        </div>
-      </div>
 
-      <!-- SKILLS MARQUEE -->
+        <!-- LEFT SIDE POLAROIDS -->
+        <!-- 1. Top-Left Inner: Design in Progress -->
+        <div class="pol sa" id="p1" style="top:-5px;left:calc(50% - 215px);--r:-6deg;transform:rotate(-6deg);" data-b="-6">
+          <div class="pol-img bg-uxd"><img src="assets/ui%20ux%20design.jpg" alt="UI/UX Design"></div>
+          <span class="pol-lbl">design in progress</span>
+        </div>
 
-      <div class="skills-marquee-wrap">
-        <div class="skills-marquee">
-          <div class="skills-marquee-content">
-            <span>Figma</span><span class="star">✦</span>
-            <span>Adobe Photoshop</span><span class="star">✦</span>
-            <span>Adobe Illustrator</span><span class="star">✦</span>
-            <span>Wireframing</span><span class="star">✦</span>
-            <span>User Research</span><span class="star">✦</span>
-            <span>Prototyping</span><span class="star">✦</span>
-            <span>UI/UX Design</span><span class="star">✦</span>
-            <span>Figma</span><span class="star">✦</span>
-            <span>Adobe Photoshop</span><span class="star">✦</span>
-            <span>Adobe Illustrator</span><span class="star">✦</span>
-            <span>Wireframing</span><span class="star">✦</span>
-            <span>User Research</span><span class="star">✦</span>
-            <span>Prototyping</span><span class="star">✦</span>
-            <span>UI/UX Design</span><span class="star">✦</span>
-          </div>
-          <div class="skills-marquee-content" aria-hidden="true">
-            <span>Figma</span><span class="star">✦</span>
-            <span>Adobe Photoshop</span><span class="star">✦</span>
-            <span>Adobe Illustrator</span><span class="star">✦</span>
-            <span>Wireframing</span><span class="star">✦</span>
-            <span>User Research</span><span class="star">✦</span>
-            <span>Prototyping</span><span class="star">✦</span>
-            <span>UI/UX Design</span><span class="star">✦</span>
-            <span>Figma</span><span class="star">✦</span>
-            <span>Adobe Photoshop</span><span class="star">✦</span>
-            <span>Adobe Illustrator</span><span class="star">✦</span>
-            <span>Wireframing</span><span class="star">✦</span>
-            <span>User Research</span><span class="star">✦</span>
-            <span>Prototyping</span><span class="star">✦</span>
-            <span>UI/UX Design</span><span class="star">✦</span>
-          </div>
+        <!-- 2. Mid-Left Outer: Sugar Therapy -->
+        <div class="pol sb" id="p8" style="top:75px;left:calc(50% - 355px);--r:7deg;transform:rotate(7deg);" data-b="7">
+          <div class="pol-img bg-food"><img src="assets/bake.jpg" alt="Baking"></div>
+          <span class="pol-lbl">sugar therapy</span>
+        </div>
+
+        <!-- 3. Mid-Left Inner: Certified Ice Cream Lover -->
+        <div class="pol sc" id="p2" style="top:200px;left:calc(50% - 225px);--r:6deg;transform:rotate(6deg);" data-b="6">
+          <div class="pol-img bg-coffee"><img src="assets/ICE%20CREAM%20LOVER.jpeg" alt="Ice Cream"></div>
+          <span class="pol-lbl">certified ice cream lover</span>
+        </div>
+
+        <!-- 4. Bottom-Left Outer: Chasing Skies -->
+        <div class="pol sa" id="p6" style="top:290px;left:calc(50% - 365px);--r:-4deg;transform:rotate(-4deg);" data-b="-4">
+          <div class="pol-img bg-sky"><img src="assets/sky%20lover.jpeg" alt="Sky Lover"></div>
+          <span class="pol-lbl">chasing skies</span>
+        </div>
+
+        <!-- RIGHT SIDE POLAROIDS -->
+        <!-- 5. Top-Right Inner: I Doodle Sometimes -->
+        <div class="pol sb" id="p5" style="top:-5px;right:calc(50% - 215px);--r:-6deg;transform:rotate(-6deg);" data-b="-6">
+          <div class="pol-img bg-doodle"><img src="assets/Doodle.jpeg" alt="Doodling"></div>
+          <span class="pol-lbl">i doodle sometimes</span>
+        </div>
+
+        <!-- 6. Mid-Right Outer: Where I Cook Design -->
+        <div class="pol sc" id="p7" style="top:75px;right:calc(50% - 355px);--r:6deg;transform:rotate(6deg);" data-b="6">
+          <div class="pol-img bg-uxd"><video src="assets/study%20table.mp4" autoplay loop muted playsinline></video></div>
+          <span class="pol-lbl">where i cook design</span>
+        </div>
+
+        <!-- 7. Mid-Right Inner: Plates Over Deadlines -->
+        <div class="pol sa" id="p4" style="top:200px;right:calc(50% - 225px);--r:-5deg;transform:rotate(-5deg);" data-b="-5">
+          <div class="pol-img bg-food"><img src="assets/FOODIE.jpeg" alt="Foodie"></div>
+          <span class="pol-lbl">plates over deadlines</span>
+        </div>
+
+        <!-- 8. Bottom-Right Outer: Nature Lover -->
+        <div class="pol sb" id="p3" style="top:290px;right:calc(50% - 365px);--r:5deg;transform:rotate(5deg);" data-b="5">
+          <div class="pol-img bg-travel"><video src="assets/NATURE.mp4" autoplay loop muted playsinline></video></div>
+          <span class="pol-lbl">nature lover</span>
         </div>
       </div>
     </div>
 
-    <!-- PROJECTS â€” id="projects" -->
+    <!-- PROJECTS — id="projects" -->
     <div id="projects">
-      <div class="projects-header">
+      <div class="projects-header reveal-on-scroll">
         <div class="pb-title" style="margin-bottom: 0;">
           <h2>Selected Work</h2>
 
         </div>
       </div>
-            <div class="projects-grid">
+      <div class="projects-grid">
 
         <!-- DyslexAI Project Banner -->
-        <a href="https://www.behance.net/gallery/227347757/Homework-helping-app-for-Kids" target="_blank" rel="noopener noreferrer" class="project-banner">
+        <a href="https://www.behance.net/gallery/227347757/Homework-helping-app-for-Kids" target="_blank" rel="noopener noreferrer" class="project-banner reveal-on-scroll">
           <div class="pb-cover-wrap">
             <img src="assets/helpsters hover.png" class="pb-hover" alt="DyslexAI Hover Elements">
             <img src="assets/helpsters cover.png" class="pb-base" alt="DyslexAI App">
@@ -159,7 +151,7 @@
         </a>
 
         <!-- Eventastic Project Banner -->
-        <a href="https://www.behance.net/gallery/249622953/Eventastic-An-Event-Management-App" target="_blank" rel="noopener noreferrer" class="project-banner">
+        <a href="https://www.behance.net/gallery/249622953/Eventastic-An-Event-Management-App" target="_blank" rel="noopener noreferrer" class="project-banner reveal-on-scroll">
           <div class="pb-cover-wrap">
             <img src="assets/evenattsic hover.png" class="pb-hover" alt="Eventastic Hover">
             <img src="assets/evenatstic cover.png" class="pb-base" alt="Eventastic Cover">
@@ -167,7 +159,7 @@
         </a>
 
         <!-- ASMUN Project Banner -->
-        <a href="https://www.behance.net/gallery/239169601/ASMUN-Visual-Identity-Social-Media-Creatives" target="_blank" rel="noopener noreferrer" class="project-banner">
+        <a href="https://www.behance.net/gallery/239169601/ASMUN-Visual-Identity-Social-Media-Creatives" target="_blank" rel="noopener noreferrer" class="project-banner reveal-on-scroll">
           <div class="pb-cover-wrap">
             <img src="assets/asmun hover.png" class="pb-hover" alt="ASMUN Hover Elements">
             <img src="assets/asmun cover.png" class="pb-base" alt="ASMUN Branding">
@@ -176,11 +168,11 @@
 
       </div>
     </div>
-<!-- ABOUT â€” id="about" -->
+<!-- ABOUT — id="about" -->
 
 <div id="about">
   <div class="about-inner">
-    <div class="photo-card">
+    <div class="photo-card reveal-on-scroll">
       <img class="pc-img" src="assets/saihaj about me image.jpeg" alt="Saihaj Dheer">
       <div class="photo-card-text" style="display:none;"></div>
       <div class="photo-card-footer">
@@ -195,13 +187,13 @@
       </div>
     </div>
 
-    <div class="about-text">
-      <p class="about-me-headline">
-        I am Saihaj,<br>
-        a UI/UX Design<img src="assets/laptop sticker 1.png" class="animated-sticker sticker-1" style="height: 110px; margin: -40px 0 -40px 0px; vertical-align: middle;"> student,<br>
-        passionate about creating<br>
-        visual identities<img src="assets/visual%20identity.png" class="animated-sticker sticker-2" style="height: 100px; margin: -30px 0 -30px 0px; vertical-align: middle; transform: rotate(8deg);"><br>
-        &amp; digital experiences<img src="assets/interface.png" class="animated-sticker sticker-3" style="height: 100px; margin: -30px 0 -30px 0px; vertical-align: middle; transform: rotate(-14deg);">
+    <div class="about-text reveal-on-scroll">
+      <p class="about-me-headline" id="aboutHeadline">
+        <span class="scroll-word">I</span> <span class="scroll-word">am</span> <span class="scroll-word">Saihaj,</span><br>
+        <span class="scroll-word">a</span> <span class="scroll-word">UI/UX</span> <span class="scroll-word">Design</span><img src="assets/laptop sticker 1.png" class="animated-sticker sticker-1" alt="laptop"> <span class="scroll-word">student,</span><br>
+        <span class="scroll-word">passionate</span> <span class="scroll-word">about</span> <span class="scroll-word">creating</span><br>
+        <span class="scroll-word">visual</span> <span class="scroll-word">identities</span><img src="assets/visual%20identity.png" class="animated-sticker sticker-2" alt="sparkle"><br>
+        <span class="scroll-word">&amp;</span> <span class="scroll-word">digital</span> <span class="scroll-word">experiences</span><img src="assets/interface.png" class="animated-sticker sticker-3" alt="interface">
       </p>
 
       <div style="margin-top: 30px; display: flex; gap: 15px; flex-wrap: wrap;">
@@ -214,11 +206,11 @@
 <!-- PHOTO BOOTH -->
 
 <div id="photobooth">
-  <div class="pb-title">
+  <div class="pb-title reveal-on-scroll">
     <h2>Take a Memory ✦</h2>
     <p>Tap the lens <span class="pb-dot"></span> Shoot <span class="pb-dot"></span> Drag stickers on your photo <span class="pb-dot"></span> Save</p>
   </div>
-  <div class="pb-main-row">
+  <div class="pb-main-row reveal-on-scroll">
 
     <!-- LEFT sticker strip -->
     <div class="pb-strip left" id="pbStripLeft">
@@ -302,8 +294,8 @@
 
 <!-- PHOTO BOOTH END -->
 
-<footer class="site-footer">
-  <div class="footer-quirk">Still here? Let's connect and work together</div>
+<footer class="site-footer reveal-on-scroll">
+  <div class="footer-quirk">Still here? We'd probably work well together.</div>
   <div class="social-links">
     <a href="https://www.instagram.com/saihajdesigns/?hl=en" target="_blank" class="social-link ig" title="Instagram">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm3.98-10.181a1.44 1.44 0 11-2.88 0 1.44 1.44 0 012.88 0z"/></svg>
@@ -325,12 +317,12 @@
 
 <!-- PLAYGROUND -->
 <section id="playground">
-  <div class="pg-header">
+  <div class="pg-header reveal-on-scroll">
     <h2>Playground ✦</h2>
     <p>Draw <span class="pb-dot"></span> Scribble <span class="pb-dot"></span> Import your polaroid <span class="pb-dot"></span> Save your art</p>
   </div>
 
-  <div class="pg-canvas-area">
+  <div class="pg-canvas-area reveal-on-scroll">
     <!-- Toolbar -->
     <div class="pg-toolbar" id="pgToolbar">
       <!-- Brush sizes -->
