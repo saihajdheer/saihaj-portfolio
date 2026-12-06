@@ -77,7 +77,7 @@
       <div class="scene" id="scene">
         <div class="center-photo" id="centerCard" onclick="openModal()" title="Click to know me" style="cursor:pointer;">
           <img src="assets/saihaj image.png" alt="Saihaj Dheer" />
-          <div class="photo-hint">click to know me ✦</div>
+          <div class="photo-hint">click to know me</div>
         </div>
 
         <!-- LEFT SIDE POLAROIDS -->
@@ -418,7 +418,7 @@
       <canvas id="pgCanvas"></canvas>
       <!-- Floating Text Tool Overlay -->
       <div class="pg-text-overlay" id="pgTextOverlay" style="display:none;">
-        <input type="text" id="pgTextInput" placeholder="Type text here..." maxlength="100">
+        <textarea id="pgTextInput" placeholder="Type here..." rows="2"></textarea>
         <div class="pg-text-actions">
           <button type="button" class="pg-text-btn-cancel" id="pgTextCancelBtn">Cancel</button>
           <button type="button" class="pg-text-btn-add" id="pgTextAddBtn">Add Text ✦</button>
@@ -458,15 +458,30 @@
         </div>
 
         <button type="submit" class="pg-action-btn pg-save-btn" id="pgSubmitMailBtn" style="width:100%; justify-content:center; padding:12px; font-size:14px;">
-          <span>Send Masterpiece 🚀</span>
+          <span>Send to Saihaj</span>
         </button>
       </form>
+    </div>
+
+    <!-- Paper plane flying animation state -->
+    <div class="pg-plane-anim-wrap" id="pgPlaneAnim" style="display:none;">
+      <div class="pg-plane-sky">
+        <svg class="pg-plane-trail-svg" viewBox="0 0 320 180" fill="none">
+          <path class="pg-plane-trail" d="M 30 140 Q 130 160, 160 90 T 290 30" stroke="#e8587a" stroke-width="2.5" stroke-dasharray="6,6" stroke-linecap="round"/>
+        </svg>
+        <div class="pg-flying-plane">
+          <svg viewBox="0 0 24 24" width="40" height="40" fill="#e8587a">
+            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+          </svg>
+        </div>
+      </div>
+      <p class="pg-plane-status">Flying to Saihaj's inbox...</p>
     </div>
 
     <!-- Success confirmation state -->
     <div class="pg-modal-success" id="pgMailSuccess" style="display:none;">
       <div style="font-size:44px; margin-bottom:12px;">🎉</div>
-      <h3 style="font-size:22px; font-weight:800; color:#1a1a1a; margin-bottom:8px;">Delivered to Saihaj!</h3>
+      <h3 style="font-size:22px; font-weight:800; color:#1a1a1a; margin-bottom:8px;">Delivered!</h3>
       <p style="color:#666; font-size:14px; margin-bottom:20px; line-height:1.6;">
         Your drawing and message have been sent to Saihaj's email. Thank you for leaving your creative mark!
       </p>

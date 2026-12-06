@@ -660,9 +660,14 @@
       } else if (s.type === 'text') {
         ctx.globalCompositeOperation = 'source-over';
         ctx.fillStyle = s.color || '#1a1a1a';
-        ctx.font = 'bold ' + (s.fontSize || 24) + "px 'Caveat', cursive";
+        var fontSize = s.fontSize || 22;
+        ctx.font = 'bold ' + fontSize + "px 'Caveat', cursive";
         ctx.textBaseline = 'top';
-        ctx.fillText(s.text, s.x, s.y);
+        var lines = (s.text || '').split('\n');
+        var lineHeight = fontSize * 1.25;
+        lines.forEach(function (line, lineIdx) {
+          ctx.fillText(line, s.x, s.y + (lineIdx * lineHeight));
+        });
       } else {
         applyStrokeStyle(s);
         // Draw initial dot
@@ -1033,7 +1038,7 @@
     textPos = p;
     var wrapRect = wrap.getBoundingClientRect();
     var posX = Math.min(p.x, wrapRect.width - 260);
-    var posY = Math.min(p.y, wrapRect.height - 90);
+    var posY = Math.min(p.y, wrapRect.height - 130);
     textOverlay.style.left = Math.max(10, posX) + 'px';
     textOverlay.style.top  = Math.max(10, posY) + 'px';
     textOverlay.style.display = 'flex';
@@ -1071,7 +1076,11 @@
   if (textCancelBtn) textCancelBtn.addEventListener('click', hideTextOverlay);
   if (textInput) {
     textInput.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter') commitText();
+      // Enter makes a new line; Ctrl/Cmd + Enter adds the text to the canvas
+      if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+        e.preventDefault();
+        commitText();
+      }
       if (e.key === 'Escape') hideTextOverlay();
     });
   }
@@ -1097,6 +1106,23 @@
   var mailSuccess = document.getElementById('pgMailSuccess');
   var mailPreviewImg = document.getElementById('pgMailPreviewImg');
   var submitMailBtn = document.getElementById('pgSubmitMailBtn');
+  var planeAnim   = document.getElementById('pgPlaneAnim');
+  var flyingPlane = document.querySelector('.pg-flying-plane');
+
+  function playPlaneAnimation() {
+    if (!planeAnim) return;
+    planeAnim.style.display = 'block';
+    // Reset the CSS animation so it replays every time the modal is reopened
+    if (flyingPlane) {
+      flyingPlane.style.animation = 'none';
+      void flyingPlane.offsetWidth; // force reflow
+      flyingPlane.style.animation = '';
+    }
+  }
+
+  function wait(ms) {
+    return new Promise(function (resolve) { setTimeout(resolve, ms); });
+  }
 
   function getCanvasExportDataURL() {
     var dpr = window.devicePixelRatio || 1;
@@ -1133,9 +1159,10 @@
       if (mailPreviewImg) mailPreviewImg.src = dataUrl;
       if (mailFormWrap) mailFormWrap.style.display = 'block';
       if (mailSuccess) mailSuccess.style.display = 'none';
+      if (planeAnim) planeAnim.style.display = 'none';
       if (submitMailBtn) {
         submitMailBtn.disabled = false;
-        submitMailBtn.querySelector('span').textContent = 'Send Masterpiece 🚀';
+        submitMailBtn.querySelector('span').textContent = 'Send to Saihaj';
       }
       mailModal.classList.add('show');
     });
@@ -1158,6 +1185,11 @@
         submitMailBtn.querySelector('span').textContent = 'Sending to Saihaj... ✨';
       }
 
+      // Hide the form and start the paper-plane flight right away
+      if (mailFormWrap) mailFormWrap.style.display = 'none';
+      if (mailSuccess) mailSuccess.style.display = 'none';
+      playPlaneAnimation();
+
       var payload = {
         drawing: getCanvasExportDataURL(),
         name: document.getElementById('pgSenderName') ? document.getElementById('pgSenderName').value : '',
@@ -1165,20 +1197,25 @@
         honeypot: document.getElementById('pgMailHoneypot') ? document.getElementById('pgMailHoneypot').value : ''
       };
 
-      fetch('/api/send-drawing', {
+      // Resolve either way so the plane still lands if the network call fails
+      var sendRequest = fetch('/api/send-drawing', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       })
       .then(function (res) { return res.json(); })
-      .then(function () {
-        if (mailFormWrap) mailFormWrap.style.display = 'none';
-        if (mailSuccess) mailSuccess.style.display = 'block';
-      })
       .catch(function (err) {
         console.warn('Mail send finished with client fallback:', err);
-        if (mailFormWrap) mailFormWrap.style.display = 'none';
+      });
+
+      // Let the plane animation finish (~1.4s) before revealing the confirmation
+      Promise.all([sendRequest, wait(1400)]).then(function () {
+        if (planeAnim) planeAnim.style.display = 'none';
         if (mailSuccess) mailSuccess.style.display = 'block';
+        if (submitMailBtn) {
+          submitMailBtn.disabled = false;
+          submitMailBtn.querySelector('span').textContent = 'Send to Saihaj';
+        }
       });
     });
   }
