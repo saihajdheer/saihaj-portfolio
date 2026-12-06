@@ -1103,7 +1103,8 @@
   var closeMailModalBtn = document.getElementById('closePgMailModalBtn');
   var mailForm    = document.getElementById('pgMailForm');
   var mailFormWrap = document.getElementById('pgMailFormWrap');
-  var mailSuccess = document.getElementById('pgMailSuccess');
+  var planeAnim    = document.getElementById('pgPlaneAnim');
+  var mailSuccess  = document.getElementById('pgMailSuccess');
   var mailPreviewImg = document.getElementById('pgMailPreviewImg');
   var submitMailBtn = document.getElementById('pgSubmitMailBtn');
   var planeAnim   = document.getElementById('pgPlaneAnim');
@@ -1182,13 +1183,7 @@
       e.preventDefault();
       if (submitMailBtn) {
         submitMailBtn.disabled = true;
-        submitMailBtn.querySelector('span').textContent = 'Sending to Saihaj... ✨';
       }
-
-      // Hide the form and start the paper-plane flight right away
-      if (mailFormWrap) mailFormWrap.style.display = 'none';
-      if (mailSuccess) mailSuccess.style.display = 'none';
-      playPlaneAnimation();
 
       var payload = {
         drawing: getCanvasExportDataURL(),
@@ -1197,7 +1192,19 @@
         honeypot: document.getElementById('pgMailHoneypot') ? document.getElementById('pgMailHoneypot').value : ''
       };
 
-      // Resolve either way so the plane still lands if the network call fails
+      if (mailFormWrap) mailFormWrap.style.display = 'none';
+      if (mailSuccess) mailSuccess.style.display = 'none';
+      if (planeAnim) {
+        planeAnim.style.display = 'block';
+        var flyingPlane = planeAnim.querySelector('.pg-flying-plane');
+        if (flyingPlane) {
+          flyingPlane.style.animation = 'none';
+          void flyingPlane.offsetWidth;
+          flyingPlane.style.animation = '';
+        }
+      }
+
+      var minAnimDelay = new Promise(function (resolve) { setTimeout(resolve, 1400); });
       var sendRequest = fetch('/api/send-drawing', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -1208,14 +1215,9 @@
         console.warn('Mail send finished with client fallback:', err);
       });
 
-      // Let the plane animation finish (~1.4s) before revealing the confirmation
-      Promise.all([sendRequest, wait(1400)]).then(function () {
+      Promise.all([minAnimDelay, sendRequest]).then(function () {
         if (planeAnim) planeAnim.style.display = 'none';
         if (mailSuccess) mailSuccess.style.display = 'block';
-        if (submitMailBtn) {
-          submitMailBtn.disabled = false;
-          submitMailBtn.querySelector('span').textContent = 'Send to Saihaj';
-        }
       });
     });
   }
