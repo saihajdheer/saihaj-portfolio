@@ -12,3 +12,6 @@ Thumbs.db
 trial
 *.ps1
 assets/edge-profile/
+
+.vercel
+.env*
