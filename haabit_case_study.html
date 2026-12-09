@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>HAABIT — Emotionally Adaptive Habit Tracking | Case Study</title>
+<meta name="description" content="HAABIT is an emotionally adaptive habit-tracking experience designed for real life — mood check-ins, flexible streaks, an AI roadmap and community accountability. A UX case study by Saihaj Dheer.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Inter+Tight:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;900&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Gurmukhi:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site-ui.css">
+<link rel="stylesheet" href="haabit.css">
+<script src="site-ui.js" defer></script>
+<script src="haabit.js" defer></script>
+</head>
+<body class="sd-has-nav sd-case-study haabit-body">
+<a href="index.html#projects" class="back-btn">← Back to Portfolio</a>
+
+<div class="hb-subnav" role="navigation" aria-label="HAABIT case study sections">
+  <div class="hb-subnav-inner">
+    <a href="#overview" class="hb-subnav-link" data-hb-section="overview">Overview</a>
+    <a href="#problem" class="hb-subnav-link" data-hb-section="problem">Problem</a>
+    <a href="#research" class="hb-subnav-link" data-hb-section="research">Research</a>
+    <a href="#personas" class="hb-subnav-link" data-hb-section="personas">Personas</a>
+    <a href="#journey" class="hb-subnav-link" data-hb-section="journey">Journey</a>
+    <a href="#strategy" class="hb-subnav-link" data-hb-section="strategy">Strategy</a>
+    <a href="#architecture" class="hb-subnav-link" data-hb-section="architecture">IA &amp; Flow</a>
+    <a href="#system" class="hb-subnav-link" data-hb-section="system">Design System</a>
+    <a href="#final-ui" class="hb-subnav-link" data-hb-section="final-ui">Final UI</a>
+    <a href="#reflection" class="hb-subnav-link" data-hb-section="reflection">Reflection</a>
+  </div>
+  <div class="hb-progress" aria-hidden="true"><span id="hbProgressBar"></span></div>
+</div>
+
+<!-- ============ 01 · HERO / OVERVIEW ============ -->
+<header id="overview" class="hb-hero hb-section">
+  <div class="hb-container">
+    <div class="hb-hero-grid">
+      <div class="hb-hero-copy hb-reveal">
+        <span class="hb-eyebrow">UX Study · Habit Tracking App</span>
+        <div class="hb-wordmark-row">
+          <span class="hb-logo-mark" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="12" fill="#FFD700"/><path d="M9 14l3.5 3.5L19 10" stroke="#1a1a1a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <h1 class="hb-word">HAABIT<span class="hb-word-dot">.</span></h1>
+        </div>
+        <p class="hb-hero-sub">Emotionally Adaptive Habit Tracking Experience.</p>
+        <p class="hb-hero-intro">Most habit apps assume every day will go to plan. HAABIT was designed for the days that don’t — exam weeks, low-energy mornings and broken streaks — by adapting the plan to mood and momentum instead of demanding perfection.</p>
+        <div class="hb-hero-actions">
+          <a class="hb-btn hb-btn--dark" href="#problem">Explore the case study <span aria-hidden="true">↓</span></a>
+          <a class="hb-btn hb-btn--ghost" href="#final-ui">See the final UI</a>
+        </div>
+        <ul class="hb-chip-row" aria-label="Key features">
+          <li>◐ Mood check-ins</li><li>↺ Flexible streaks</li><li>✦ AI roadmap</li><li>♥ Community</li>
+        </ul>
+      </div>
+
+      <div class="hb-hero-phones hb-reveal" aria-label="HAABIT app screens: onboarding, daily dashboard and mood check-in">
+        <div class="hb-mini hb-mini--left">
+          <div class="hb-mini-notch"></div>
+          <div class="mn-ob">
+            <div class="mn-logo"><svg viewBox="0 0 28 28" width="26" height="26" fill="none"><circle cx="14" cy="14" r="12" fill="#1a1a1a"/><path d="M9 14l3.5 3.5L19 10" stroke="#FFD700" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <p class="mn-title">Build habits that actually stick</p>
+            <p class="mn-text">Gentle, flexible, and built around your real life — not a perfect one.</p>
+            <div class="mn-card"><b>✦ Smart AI Roadmap</b><span>Goals broken into micro-habits you can actually do.</span></div>
+            <div class="mn-card"><b>↺ Flexible streaks</b><span>Miss a day? No guilt. Recovery keeps you going.</span></div>
+            <div class="mn-btn">Get started — it’s free</div>
+          </div>
+        </div>
+        <div class="hb-mini hb-mini--front">
+          <div class="hb-mini-notch"></div>
+          <div class="mn-dash">
+            <p class="mn-greet">Good morning ☀</p><p class="mn-name">Arjun</p>
+            <div class="mn-week"><span>Mon<i class="done">4</i></span><span>Tue<i class="done">5</i></span><span>Wed<i class="done">6</i></span><span>Thu<i class="on">7</i></span><span>Fri<i>8</i></span><span>Sat<i>9</i></span><span>Sun<i>10</i></span></div>
+            <div class="mn-bar"><i></i></div><p class="mn-plabel"><b>3 of 5</b> habits done today</p>
+            <div class="mn-habit"><span class="mn-ic">📵</span><span><b>No social media</b><small>🔥 8 day streak</small></span><span class="mn-ck">✓</span></div>
+            <div class="mn-habit"><span class="mn-ic">📖</span><span><b>Read 20 pages</b><small>🔥 4 day streak</small></span><span class="mn-ck">✓</span></div>
+            <div class="mn-habit"><span class="mn-ic">🏃</span><span><b>Morning run</b><small class="grey">30 min · Due by 9 AM</small></span><span class="mn-ck todo"></span></div>
+            <div class="mn-habit"><span class="mn-ic">🧘</span><span><b>Meditate</b><small class="grey">10 min · Anytime</small></span><span class="mn-ck todo"></span></div>
+          </div>
+        </div>
+        <div class="hb-mini hb-mini--right">
+          <div class="hb-mini-notch"></div>
+          <div class="mn-mood">
+            <p class="mn-q">How are you feeling today?</p><p class="mn-ms">Your mood shapes today’s habit plan</p>
+            <div class="mn-emos"><span>😔<small>Low</small></span><span>😐<small>Okay</small></span><span class="on">😊<small>Good</small></span><span>🤩<small>Great</small></span></div>
+            <div class="mn-insight"><b>AI insight for today</b><p>You’ve felt “Good” 4 days in a row. Your habits are adapting to keep momentum going.</p></div>
+            <div class="mn-mcard"><b>Talk to a coach →</b><span>Get support for today</span></div>
+            <div class="mn-mcard"><b>Mood history →</b><span>See your patterns</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hb-overview hb-reveal" aria-label="Project overview">
+      <div class="hb-ov-card"><span class="hb-ov-label">Role</span><p>UX/UI Designer<br><small>Student UX study — Saihaj Dheer</small></p></div>
+      <div class="hb-ov-card"><span class="hb-ov-label">Tools &amp; Methods</span><p>Persona &amp; empathy mapping · Journey mapping · Information architecture · User-flow &amp; UI screen design</p></div>
+      <div class="hb-ov-card"><span class="hb-ov-label">Audience</span><p>Students &amp; young professionals with unpredictable routines, exam pressure and fluctuating energy</p></div>
+      <div class="hb-ov-card"><span class="hb-ov-label">Deliverables</span><p>UX study deliverables pack: personas, empathy maps, journey map, IA, user flow &amp; app UI screens</p></div>
+    </div>
+  </div>
+</header>
+<!-- ============ 02 · PROBLEM ============ -->
+<section id="problem" class="hb-section">
+  <div class="hb-container">
+    <div class="hb-sec-head hb-reveal">
+      <span class="hb-sec-num">02</span>
+      <div>
+        <p class="hb-eyebrow">The Problem</p>
+        <h2>Traditional habit trackers are built for <em>perfect days.</em></h2>
+      </div>
+    </div>
+    <blockquote class="hb-pullquote hb-reveal">
+      <p>“I always start but never finish. Breaking a streak feels like starting over — I need something that works with my life, not against it.”</p>
+      <cite>— the voice that runs through the persona &amp; empathy-map research</cite>
+    </blockquote>
+    <div class="hb-problem-grid">
+      <article class="hb-card hb-reveal">
+        <span class="hb-card-ic">↺</span>
+        <h3>All-or-nothing streaks punish real life</h3>
+        <p>One missed day during exams or a mood dip resets the counter to zero. Users feel guilt, then quietly delete the app — the streak stops motivating and starts punishing.</p>
+        <p class="hb-card-note">“Feels guilty when streaks break” · “Abandons apps after first major streak break”</p>
+      </article>
+      <article class="hb-card hb-reveal">
+        <span class="hb-card-ic">◐</span>
+        <h3>Blind to mood, energy &amp; interruptions</h3>
+        <p>Apps treat a low-energy Tuesday the same as a great Monday. They never ask how you’re doing, so the plan feels wrong on exactly the days you need it most.</p>
+        <p class="hb-card-note">“My energy changes every day, apps don’t get that”</p>
+      </article>
+      <article class="hb-card hb-reveal">
+        <span class="hb-card-ic">✦</span>
+        <h3>Robotic notifications get muted</h3>
+        <p>Volume replaces empathy. Too many generic reminders cause fatigue, users mute them within days, and the one channel that could re-engage them goes silent.</p>
+        <p class="hb-card-note">“Too many notifications cause fatigue” · “Encouraging notifications, not robotic ones”</p>
+      </article>
+      <article class="hb-card hb-reveal">
+        <span class="hb-card-ic">▦</span>
+        <h3>Big goals, overwhelming dashboards</h3>
+        <p>Users set ambitious goals with no roadmap to break them down, then face complex dashboards that demand planning instead of doing. Motivation drains before habit one begins.</p>
+        <p class="hb-card-note">“I want something simple, not a dashboard” · “No roadmap to break big goals into steps”</p>
+      </article>
+    </div>
+    <div class="hb-problem-statement hb-reveal">
+      <span class="hb-ps-label">Problem Statement</span>
+      <p>Students and young professionals <b>start strong but abandon habit apps within about two weeks</b> because rigid streak mechanics, robotic reminders and mood-blind plans can’t absorb interruptions — so a single missed day turns into guilt, and guilt turns into quitting. <b>How might we design a habit experience that adapts to mood, energy and real-life interruptions — and helps users recover instead of restart?</b></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 · RESEARCH & DISCOVERY ============ -->
+<section id="research" class="hb-section hb-section--tint">
+  <div class="hb-container">
+    <div class="hb-sec-head hb-reveal">
+      <span class="hb-sec-num">03</span>
+      <div>
+        <p class="hb-eyebrow">Research &amp; Discovery</p>
+        <h2>What the discovery work <em>surfaced</em></h2>
+        <p class="hb-sec-lede">The project’s persona, empathy-map and journey deliverables distilled into eight signals. Every signal below traces directly to that source material — no survey counts have been added, because none were part of the original deliverables.</p>
+      </div>
+    </div>
+    <div class="hb-signal-grid">
+      <article class="hb-signal hb-reveal"><span class="hb-signal-num">10–14 days</span><h3>The two-week cliff</h3><p>Arjun loses interest after 10–14 days and abandoned Streaks and Habitica after about two weeks. Early motivation is fragile — the product has to earn week three.</p></article>
+      <article class="hb-signal hb-reveal"><span class="hb-signal-num">2× / day</span><h3>Morning &amp; bedtime check-ins</h3><p>Habit moments cluster at the edges of the day: Arjun checks in morning and before bed; Priya tracks during her commute or lunch. Design for glanceable, in-between moments.</p></article>
+      <article class="hb-signal hb-reveal"><span class="hb-signal-num">Guilt → quit</span><h3>Guilt is the churn trigger</h3><p>Missing a day leads to guilt and self-blame (“Maybe I’m just not disciplined enough”), and apps are abandoned after the first major streak break. Recovery, not reset, is the retention mechanic.</p></article>
+      <article class="hb-signal hb-reveal"><span class="hb-signal-num">Muted</span><h3>Notification fatigue is real</h3><p>Arjun mutes notifications after a few days; too many cause fatigue. Both personas ask for tone over volume — encouraging, empathetic, well-timed nudges.</p></article>
+      <article class="hb-signal hb-reveal"><span class="hb-signal-num">◐</span><h3>Mood is the missing context</h3><p>“Apps don’t consider emotional states.” Priya’s energy fluctuates with workload and she adjusts habits by mood without a system — the product should read mood and adapt the plan.</p></article>
+      <article class="hb-signal hb-reveal"><span class="hb-signal-num">Big → small</span><h3>Big goals need breaking down</h3><p>Users set ambitious goals without breaking them down and ask for a roadmap. Micro-habits and micro-milestones make progress visible — and “hopeful when he sees small progress.”</p></article>
+      <article class="hb-signal hb-reveal"><span class="hb-signal-num">♥</span><h3>Accountability is social</h3><p>Both personas want peers working on the same habits: Arjun wants to connect with peers who share goals; Priya seeks online communities and is motivated by seeing peers’ progress.</p></article>
+      <article class="hb-signal hb-reveal"><span class="hb-signal-num">✦</span><h3>Small wins beat big dashboards</h3><p>Rewards and badges for small wins, visual progress that celebrates them, and clean, simple interfaces. Complex, cluttered apps get dropped — simplicity is a feature.</p></article>
+    </div>
+    <div class="hb-research-note hb-reveal">
+      <b>Discovery takeaway —</b> the failure pattern isn’t laziness; it’s a mismatch between rigid tools and fluctuating lives. The opportunity is an adaptive system: read mood, right-size the day, soften the streak, and keep encouragement human.
+    </div>
+  </div>
+</section>
+<!-- ============ 04 · PERSONA & EMPATHY MAP ============ -->
+<section id="personas" class="hb-section">
+  <div class="hb-container">
+    <div class="hb-sec-head hb-reveal">
+      <span class="hb-sec-num">04</span>
+      <div>
+        <p class="hb-eyebrow">Persona &amp; Empathy Map</p>
+        <h2>Two people, one <em>shared frustration</em></h2>
+        <p class="hb-sec-lede">Two personas from the project deliverables. Switch between them to explore each profile and empathy map — Think / Feel / Say / Do.</p>
+      </div>
+    </div>
+
+    <div class="hb-tabs hb-reveal" role="tablist" aria-label="Choose persona">
+      <button type="button" class="hb-tab is-active" data-hb-tab="arjun" role="tab" aria-selected="true">Arjun — the student</button>
+      <button type="button" class="hb-tab" data-hb-tab="priya" role="tab" aria-selected="false">Priya — the young professional</button>
+    </div>
+
+    <!-- ARJUN -->
+    <div class="hb-persona-panel is-active" data-hb-panel="arjun" role="tabpanel">
+      <div class="hb-persona-grid">
+        <article class="hb-persona-card hb-reveal">
+          <div class="hb-persona-top">
+            <img src="assets/haabit/arjun.jpg" alt="Portrait representing Arjun Sharma" width="1024" height="1024" loading="lazy">
+            <div>
+              <p class="hb-persona-kicker">User Persona 1</p>
+              <h3>Arjun Sharma</h3>
+              <p class="hb-persona-meta">20 years · Engineering Student · Pune</p>
+            </div>
+          </div>
+          <blockquote class="hb-persona-quote">“I start strong but lose motivation when I break a streak. I wish the app understood that life gets messy sometimes.”</blockquote>
+          <p class="hb-persona-bio">Arjun is a 3rd-year B.Tech student who wants to build productive daily routines. He has tried Streaks and Habitica but abandoned both after 2 weeks.</p>
+          <div class="hb-persona-cols">
+            <div><h4>Goals</h4><ul><li>Build a consistent morning routine</li><li>Read 20 pages daily</li><li>Exercise 4×/week without pressure</li><li>Track mood alongside habits</li></ul></div>
+            <div><h4>Pain Points</h4><ul><li>Feels guilty when streaks break</li><li>No flexibility for exam periods or mood dips</li><li>Complex dashboards feel overwhelming</li><li>Too many notifications cause fatigue</li></ul></div>
+            <div><h4>Motivations</h4><ul><li>Rewards and badges for small wins</li><li>Encouraging notifications, not robotic ones</li><li>Progress through micro-milestones</li><li>Connecting with peers who share goals</li></ul></div>
+            <div><h4>Tech &amp; Behavior</h4><ul><li>Uses phone 4–5 hrs/day, prefers mobile apps</li><li>Checks habits morning &amp; before bed</li><li>Loses interest after 10–14 days</li><li>Responds well to gamified elements</li></ul></div>
+          </div>
+        </article>
+
+        <div class="hb-empathy hb-reveal" aria-label="Empathy map for Arjun">
+          <p class="hb-empathy-title">Empathy Map — Arjun Sharma <span>Engineering Student, 20, Pune</span></p>
+          <div class="hb-empathy-grid">
+            <div class="hb-empathy-cell hb-empathy-cell--say"><h4>Says</h4><ul><li>“I always start but never finish”</li><li>“I want something simple, not a dashboard”</li><li>“Breaking a streak feels like starting over”</li><li>“Too many notifications annoy me”</li></ul></div>
+            <div class="hb-empathy-cell hb-empathy-cell--think"><h4>Thinks</h4><ul><li>“Maybe I’m just not disciplined enough”</li><li>“Why can’t I stick to anything for 2 weeks?”</li><li>“These apps make me feel worse”</li><li>“I need something that works with my life”</li></ul></div>
+            <div class="hb-empathy-cell hb-empathy-cell--do"><h4>Does</h4><ul><li>Downloads habit apps, uses them 1–2 weeks</li><li>Mutes notifications after a few days</li><li>Sets ambitious goals without breaking them down</li><li>Abandons apps after first major streak break</li></ul></div>
+            <div class="hb-empathy-cell hb-empathy-cell--feel"><h4>Feels</h4><ul><li>Guilty after missing a day</li><li>Frustrated by rigid streak mechanics</li><li>Hopeful when he sees small progress</li><li>Overwhelmed by complex interfaces</li></ul></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRIYA -->
+    <div class="hb-persona-panel" data-hb-panel="priya" role="tabpanel" hidden>
+      <div class="hb-persona-grid">
+        <article class="hb-persona-card">
+          <div class="hb-persona-top">
+            <img src="assets/haabit/priya.jpg" alt="Portrait representing Priya Sharma" width="1024" height="1024" loading="lazy">
+            <div>
+              <p class="hb-persona-kicker">User Persona 2</p>
+              <h3>Priya Sharma</h3>
+              <p class="hb-persona-meta">25 years · Junior UX Designer · Mumbai</p>
+            </div>
+          </div>
+          <blockquote class="hb-persona-quote">“I need an app that adapts to my energy levels. Some days I can do everything, other days I can barely get up.”</blockquote>
+          <p class="hb-persona-bio">Priya works at a startup with irregular hours. She wants to maintain fitness, meditate daily, and learn new tools. Her mood fluctuates with workload.</p>
+          <div class="hb-persona-cols">
+            <div><h4>Goals</h4><ul><li>Meditate 10 min daily</li><li>Workout 3×/week with flexibility</li><li>Upskill by learning 1 new tool/month</li><li>Maintain work-life balance</li></ul></div>
+            <div><h4>Pain Points</h4><ul><li>Rigid timelines don’t match her schedule</li><li>Streak breaks feel like total failure</li><li>Apps don’t consider emotional states</li><li>No roadmap to break big goals into steps</li></ul></div>
+            <div><h4>Motivations</h4><ul><li>Empathetic check-ins and gentle nudges</li><li>AI-generated plans that adapt to mood</li><li>Community with similar goals</li><li>Visual progress that celebrates small wins</li></ul></div>
+            <div><h4>Tech &amp; Behavior</h4><ul><li>Heavy iPhone user, prefers clean iOS-like UIs</li><li>Tracks habits during commute or lunch</li><li>Wants AI suggestions, not manual planning</li><li>Drops apps that feel cluttered or noisy</li></ul></div>
+          </div>
+        </article>
+
+        <div class="hb-empathy" aria-label="Empathy map for Priya">
+          <p class="hb-empathy-title">Empathy Map — Priya Sharma <span>Junior UX Designer, 25, Mumbai</span></p>
+          <div class="hb-empathy-grid">
+            <div class="hb-empathy-cell hb-empathy-cell--say"><h4>Says</h4><ul><li>“My energy changes every day, apps don’t get that”</li><li>“A kind notification would help more”</li><li>“If I skip today, the whole week feels wasted”</li><li>“I want the app to suggest, not just track”</li><li>“I want to see how others manage the same habits”</li></ul></div>
+            <div class="hb-empathy-cell hb-empathy-cell--think"><h4>Thinks</h4><ul><li>“Am I doing enough compared to others?”</li><li>“I need a system, not just a checklist”</li><li>“What if AI could plan my habits for me?”</li></ul></div>
+            <div class="hb-empathy-cell hb-empathy-cell--do"><h4>Does</h4><ul><li>Uses Apple Health and Notion for tracking</li><li>Adjusts habits based on mood without a system</li><li>Seeks online communities for accountability</li><li>Often resets and restarts habit apps</li></ul></div>
+            <div class="hb-empathy-cell hb-empathy-cell--feel"><h4>Feels</h4><ul><li>Anxious about inconsistency</li><li>Motivated when she sees peers’ progress</li><li>Tired of self-blame after low-energy days</li><li>Excited by apps with emotional intelligence</li></ul></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============ 05 · USER JOURNEY ============ -->
+<section id="journey" class="hb-section hb-section--tint">
+  <div class="hb-container">
+    <div class="hb-sec-head hb-reveal">
+      <span class="hb-sec-num">05</span>
+      <div>
+        <p class="hb-eyebrow">User Journey</p>
+        <h2>From curious to <em>relieved</em> — click a phase</h2>
+        <p class="hb-sec-lede">Arjun’s journey from discovery to long-term usage, mapped in the project’s journey deliverable. Select any phase to see its actions, pain point and design opportunity.</p>
+      </div>
+    </div>
+
+    <div class="hb-journey-grid" role="tablist" aria-label="Journey phases">
+      <button type="button" class="hb-phase is-active" data-hb-phase="awareness" role="tab" aria-selected="true"><span class="hb-phase-step">Phase 1</span><b>Awareness</b><span class="hb-phase-feel">Curious</span></button>
+      <button type="button" class="hb-phase" data-hb-phase="onboarding" role="tab" aria-selected="false"><span class="hb-phase-step">Phase 2</span><b>Onboarding</b><span class="hb-phase-feel">Hopeful</span></button>
+      <button type="button" class="hb-phase" data-hb-phase="active" role="tab" aria-selected="false"><span class="hb-phase-step">Phase 3</span><b>Active Use</b><span class="hb-phase-feel">Engaged</span></button>
+      <button type="button" class="hb-phase" data-hb-phase="disruption" role="tab" aria-selected="false"><span class="hb-phase-step">Phase 4</span><b>Disruption</b><span class="hb-phase-feel">Frustrated</span></button>
+      <button type="button" class="hb-phase" data-hb-phase="discovery" role="tab" aria-selected="false"><span class="hb-phase-step">Phase 5</span><b>Discovery</b><span class="hb-phase-feel">Relieved</span></button>
+    </div>
+
+    <div class="hb-journey-detail hb-reveal" id="hbJourneyDetail" aria-live="polite">
+      <div class="hb-jd-col"><span class="hb-jd-label">Action</span><p id="hbJdAction">Discovers the app via a friend or social media.</p></div>
+      <div class="hb-jd-col"><span class="hb-jd-label">Feeling</span><p id="hbJdFeel">Curious but skeptical — “Warm, inviting, but worried about failing again.”</p></div>
+      <div class="hb-jd-col hb-jd-col--pain"><span class="hb-jd-label">Pain Point</span><p id="hbJdPain">Skeptical from past failed attempts; expects another abandoned app.</p></div>
+      <div class="hb-jd-col hb-jd-col--opp"><span class="hb-jd-label">Opportunity</span><p id="hbJdOpp">A warm, low-pressure onboarding that promises flexibility from the first screen.</p></div>
+    </div>
+
+    <figure class="hb-curve-card hb-reveal">
+      <figcaption class="hb-curve-title">Emotional curve <span>Curious → Hopeful → Engaged → Frustrated → Relieved</span></figcaption>
+      <svg class="hb-curve" viewBox="0 0 920 230" role="img" aria-label="Emotional curve across the five journey phases">
+        <path class="hb-curve-line" d="M90 118 C200 118 240 66 320 66 C400 66 430 52 500 56 C570 60 600 148 690 150 C780 152 800 96 832 94" fill="none"/>
+        <g class="hb-curve-dot is-active" data-hb-phase="awareness"><circle cx="90" cy="118" r="11"/><text x="90" y="158">Curious</text></g>
+        <g class="hb-curve-dot" data-hb-phase="onboarding"><circle cx="320" cy="66" r="11"/><text x="320" y="106">Hopeful</text></g>
+        <g class="hb-curve-dot" data-hb-phase="active"><circle cx="500" cy="56" r="11"/><text x="500" y="96">Engaged</text></g>
+        <g class="hb-curve-dot" data-hb-phase="disruption"><circle cx="690" cy="150" r="11"/><text x="690" y="190">Frustrated</text></g>
+        <g class="hb-curve-dot" data-hb-phase="discovery"><circle cx="832" cy="94" r="11"/><text x="832" y="134">Relieved</text></g>
+      </svg>
+      <p class="hb-curve-note">The dip is the design brief: the Disruption phase is where rigid apps lose users — recovery support turns frustration into relief.</p>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 06 · IDEATION & STRATEGY ============ -->
+<section id="strategy" class="hb-section">
+  <div class="hb-container">
+    <div class="hb-sec-head hb-reveal">
+      <span class="hb-sec-num">06</span>
+      <div>
+        <p class="hb-eyebrow">Ideation &amp; Strategy</p>
+        <h2>Turning journey pain points into <em>product strategy</em></h2>
+        <p class="hb-sec-lede">Each journey opportunity became a strategy pillar, then a feature. The thread running through all of them: adapt to the person, don’t interrogate them.</p>
+      </div>
+    </div>
+
+    <div class="hb-strategy-grid">
+      <article class="hb-card hb-reveal"><span class="hb-card-ic">✦</span><h3>Adaptive routines</h3><p><b>Insight:</b> big goals overwhelm; users need breakdowns. <b>Strategy:</b> an AI-generated personalized roadmap that turns goals into micro-habits and re-plans when life changes.</p></article>
+      <article class="hb-card hb-reveal"><span class="hb-card-ic">◐</span><h3>Mood tracking at the core</h3><p><b>Insight:</b> energy fluctuates daily and apps ignore it. <b>Strategy:</b> a daily mood check-in that shapes today’s plan — same habit, right-sized for today.</p></article>
+      <article class="hb-card hb-reveal"><span class="hb-card-ic">↺</span><h3>Flexible streaks &amp; recovery</h3><p><b>Insight:</b> streak breaks feel like failure and trigger quitting. <b>Strategy:</b> recovery mode with empathetic messaging — miss a day, keep the journey.</p></article>
+      <article class="hb-card hb-reveal"><span class="hb-card-ic">♥</span><h3>Encouraging notifications</h3><p><b>Insight:</b> robotic volume gets muted. <b>Strategy:</b> smart timing and human tone — fewer, kinder nudges that acknowledge the day you’re having.</p></article>
+      <article class="hb-card hb-reveal"><span class="hb-card-ic">✧</span><h3>Personalised recommendations</h3><p><b>Insight:</b> users want the app to suggest, not just track. <b>Strategy:</b> AI insights drawn from mood history and progress — “your habits are adapting to keep momentum going.”</p></article>
+      <article class="hb-card hb-reveal"><span class="hb-card-ic">👥</span><h3>Community &amp; accountability</h3><p><b>Insight:</b> peers motivate; isolation quits. <b>Strategy:</b> feed, groups, challenges and leaderboards so progress is shared — and recovery is normal.</p></article>
+    </div>
+
+    <div class="hb-mapping hb-reveal">
+      <h3 class="hb-mapping-title">Insight → Feature mapping</h3>
+      <div class="hb-mapping-rows">
+        <div class="hb-map-row"><span class="hb-map-insight">“Breaking a streak feels like starting over”</span><span class="hb-map-arrow" aria-hidden="true">→</span><span class="hb-map-feature">Flexible streak mode &amp; recovery messaging</span></div>
+        <div class="hb-map-row"><span class="hb-map-insight">“Apps don’t consider emotional states”</span><span class="hb-map-arrow" aria-hidden="true">→</span><span class="hb-map-feature">Daily mood check-in that adapts the day’s plan</span></div>
+        <div class="hb-map-row"><span class="hb-map-insight">“No roadmap to break big goals into steps”</span><span class="hb-map-arrow" aria-hidden="true">→</span><span class="hb-map-feature">AI roadmap: goal setup → task breakdown → timeline</span></div>
+        <div class="hb-map-row"><span class="hb-map-insight">“Too many notifications annoy me”</span><span class="hb-map-arrow" aria-hidden="true">→</span><span class="hb-map-feature">Smart notification timing &amp; tone, empathetic check-ins</span></div>
+        <div class="hb-map-row"><span class="hb-map-insight">“I want to see how others manage the same habits”</span><span class="hb-map-arrow" aria-hidden="true">→</span><span class="hb-map-feature">Community feed, groups, challenges &amp; leaderboards</span></div>
+        <div class="hb-map-row"><span class="hb-map-insight">“Hopeful when he sees small progress”</span><span class="hb-map-arrow" aria-hidden="true">→</span><span class="hb-map-feature">Badges, levels &amp; XP for micro-milestones</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============ 07 · IA & USER FLOW ============ -->
+<section id="architecture" class="hb-section hb-section--tint">
+  <div class="hb-container">
+    <div class="hb-sec-head hb-reveal">
+      <span class="hb-sec-num">07</span>
+      <div>
+        <p class="hb-eyebrow">Information Architecture &amp; User Flow</p>
+        <h2>How HAABIT is <em>organised</em></h2>
+        <p class="hb-sec-lede">The app structure and navigation hierarchy from the project deliverables — expand each area, then walk the core flow below.</p>
+      </div>
+    </div>
+
+    <div class="hb-ia-grid">
+      <details class="hb-ia-card hb-reveal" open>
+        <summary><span class="hb-ia-name">Dashboard</span><span class="hb-ia-meta">Home base</span></summary>
+        <ul><li>Today’s Habits</li><li>Mood Check-in</li><li>Quick Stats</li><li>Streaks Overview</li></ul>
+      </details>
+      <details class="hb-ia-card hb-reveal" open>
+        <summary><span class="hb-ia-name">AI Roadmap</span><span class="hb-ia-meta">Plans adaptively</span></summary>
+        <ul><li>Goal Setup</li><li>Task Breakdown</li><li>Timeline View</li><li>Adaptive Plans</li></ul>
+      </details>
+      <details class="hb-ia-card hb-reveal">
+        <summary><span class="hb-ia-name">Gamification</span><span class="hb-ia-meta">Rewards small wins</span></summary>
+        <ul><li>Streaks</li><li>Levels &amp; XP</li><li>Badges</li><li>Rewards Store</li></ul>
+      </details>
+      <details class="hb-ia-card hb-reveal">
+        <summary><span class="hb-ia-name">Community</span><span class="hb-ia-meta">Accountability</span></summary>
+        <ul><li>Feed</li><li>Groups</li><li>Challenges</li><li>Leaderboards</li></ul>
+      </details>
+      <details class="hb-ia-card hb-reveal">
+        <summary><span class="hb-ia-name">Profile</span><span class="hb-ia-meta">Your data</span></summary>
+        <ul><li>Settings</li><li>Mood History</li><li>Notifications</li><li>Progress Report</li></ul>
+      </details>
+    </div>
+
+    <div class="hb-flow-block hb-reveal">
+      <div class="hb-flow-head">
+        <h3 class="hb-flow-title">Core user flow</h3>
+        <p>Onboarding → Daily habit tracking → Re-engagement. Tap any step to read what happens there.</p>
+      </div>
+      <div class="hb-flow-track" role="group" aria-label="Main user flow steps">
+        <button type="button" class="hb-flow-node hb-flow-node--start" data-hb-flow="signup"><span>Start</span>Sign Up / Log In</button><span class="hb-flow-arrow" aria-hidden="true">→</span>
+        <button type="button" class="hb-flow-node" data-hb-flow="goals">Set Goals &amp; Preferences</button><span class="hb-flow-arrow" aria-hidden="true">→</span>
+        <button type="button" class="hb-flow-node hb-flow-node--ai" data-hb-flow="mood">Mood Check-in</button><span class="hb-flow-arrow" aria-hidden="true">→</span>
+        <button type="button" class="hb-flow-node hb-flow-node--ai" data-hb-flow="roadmap">AI Generates Roadmap</button><span class="hb-flow-arrow" aria-hidden="true">↘</span>
+        <button type="button" class="hb-flow-node" data-hb-flow="dashboard">Dashboard</button><span class="hb-flow-arrow" aria-hidden="true">→</span>
+        <button type="button" class="hb-flow-node" data-hb-flow="habits">Habits List</button><span class="hb-flow-arrow" aria-hidden="true">→</span>
+        <button type="button" class="hb-flow-node" data-hb-flow="micro">Complete Micro-tasks</button><span class="hb-flow-arrow" aria-hidden="true">→</span>
+        <button type="button" class="hb-flow-node hb-flow-node--reward" data-hb-flow="badge">Badge + XP</button><span class="hb-flow-arrow" aria-hidden="true">→</span>
+        <button type="button" class="hb-flow-node hb-flow-node--social" data-hb-flow="community">Check Community</button>
+      </div>
+      <div class="hb-flow-branch">
+        <p class="hb-flow-branch-label">Recovery branch — when a habit is missed</p>
+        <div class="hb-flow-track" role="group" aria-label="Recovery flow steps">
+          <button type="button" class="hb-flow-node hb-flow-node--decision" data-hb-flow="missed">Miss a habit?</button><span class="hb-flow-arrow" aria-hidden="true">→</span>
+          <button type="button" class="hb-flow-node hb-flow-node--social" data-hb-flow="nudge">Empathetic notification</button><span class="hb-flow-arrow" aria-hidden="true">→</span>
+          <button type="button" class="hb-flow-node" data-hb-flow="flexible">Flexible Streak Mode</button><span class="hb-flow-arrow" aria-hidden="true">→</span>
+          <button type="button" class="hb-flow-node hb-flow-node--ai" data-hb-flow="replan">AI Re-plans</button><span class="hb-flow-arrow" aria-hidden="true">→</span>
+          <button type="button" class="hb-flow-node hb-flow-node--end" data-hb-flow="back">Back on Track</button>
+        </div>
+      </div>
+      <p class="hb-flow-detail" id="hbFlowDetail" aria-live="polite">Start here: the journey begins with a low-pressure sign-up, then goals and a first mood check-in let the AI build a roadmap that fits real life.</p>
+      <ul class="hb-flow-legend" aria-label="Flow legend">
+        <li><i class="lg-start"></i> Start / End</li><li><i class="lg-action"></i> Action</li><li><i class="lg-ai"></i> AI Feature</li><li><i class="lg-reward"></i> Reward</li><li><i class="lg-social"></i> Social / Support</li><li><i class="lg-decision"></i> Decision</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<!-- ============ 08 · VISUAL IDENTITY & DESIGN SYSTEM ============ -->
+<section id="system" class="hb-section">
+  <div class="hb-container">
+    <div class="hb-sec-head hb-reveal">
+      <span class="hb-sec-num">08</span>
+      <div>
+        <p class="hb-eyebrow">Visual Identity &amp; Design System</p>
+        <h2>Warm, calm, and unmistakably <em>sunny</em></h2>
+        <p class="hb-sec-lede">HAABIT’s identity pairs energetic yellow with warm off-white and grounded black — optimism without noise. Tap a swatch to copy its hex.</p>
+      </div>
+    </div>
+
+    <div class="hb-system-grid">
+      <div class="hb-sys-card hb-reveal">
+        <h3>Logo</h3>
+        <div class="hb-logo-showcase">
+          <span class="hb-logo-badge"><svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="12" fill="#1a1a1a"/><path d="M9 14l3.5 3.5L19 10" stroke="#FFD700" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="hb-logo-word">HAABIT<span>.</span></span>
+        </div>
+        <p>A check inside a circle — the small daily “done.” The mark carries a black disc with a yellow tick on yellow app surfaces, and reverses on dark. Rounded, friendly geometry keeps the brand approachable rather than clinical.</p>
+      </div>
+
+      <div class="hb-sys-card hb-reveal">
+        <h3>Colour palette</h3>
+        <div class="hb-swatches">
+          <button type="button" class="hb-swatch" data-hb-hex="#FFD700"><i style="background:#FFD700"></i><span>HAABIT Yellow<b>#FFD700</b></span></button>
+          <button type="button" class="hb-swatch" data-hb-hex="#FFE066"><i style="background:#FFE066"></i><span>Sunshine<b>#FFE066</b></span></button>
+          <button type="button" class="hb-swatch" data-hb-hex="#FFF3CC"><i style="background:#FFF3CC"></i><span>Soft Cream<b>#FFF3CC</b></span></button>
+          <button type="button" class="hb-swatch" data-hb-hex="#FFFBEE"><i style="background:#FFFBEE"></i><span>Warm Paper<b>#FFFBEE</b></span></button>
+          <button type="button" class="hb-swatch" data-hb-hex="#1A1A1A"><i style="background:#1A1A1A"></i><span>Ink Black<b>#1A1A1A</b></span></button>
+          <button type="button" class="hb-swatch" data-hb-hex="#B8860B"><i style="background:#B8860B"></i><span>Muted Gold<b>#B8860B</b></span></button>
+        </div>
+        <p class="hb-swatch-feedback" id="hbSwatchFeedback" aria-live="polite">Yellow carries energy and streaks; cream keeps screens restful; black anchors actions and text.</p>
+      </div>
+
+      <div class="hb-sys-card hb-reveal">
+        <h3>Typography</h3>
+        <p class="hb-type-sample"><span class="hb-type-h">Build habits that actually stick</span><span class="hb-type-b">Body — gentle, flexible, built around your real life. Short lines, warm tone, room to breathe.</span><span class="hb-type-l">LABEL · TODAY’S HABITS · STREAK</span></p>
+        <p>A clean system-sans stack (SF Pro / Inter family) with bold headlines, regular body copy and letter-spaced uppercase labels — matching the interface screens in the project files.</p>
+      </div>
+
+      <div class="hb-sys-card hb-reveal">
+        <h3>Core components</h3>
+        <div class="hb-comp-list">
+          <div class="hb-comp-row"><span class="hb-demo-btn">Get started — it’s free</span><span>Primary action: black pill, yellow label</span></div>
+          <div class="hb-comp-row"><span class="hb-demo-btn hb-demo-btn--yellow">Join challenge</span><span>Accent action on yellow surfaces</span></div>
+          <div class="hb-comp-row"><span class="hb-demo-pill">🔥 8 day streak</span><span>Streak pill — soft cream, gold text</span></div>
+          <div class="hb-comp-row"><span class="hb-demo-progress"><i></i></span><span>Progress bar — sunshine on sand</span></div>
+          <div class="hb-comp-row"><span class="hb-demo-moods"><i>😔</i><i>😐</i><i class="on">😊</i><i>🤩</i></span><span>Mood selector — selected ring in brand yellow</span></div>
+          <div class="hb-comp-row"><span class="hb-demo-nav"><i>🏠<b>Home</b></i><i>📊<b>Progress</b></i><i>🤖<b>AI Plan</b></i><i>👥<b>Community</b></i></span><span>Bottom navigation with active dot</span></div>
+        </div>
+        <p>Consistent radius (soft 14–20px corners), warm sand borders (#F0E8CC) and one primary action per screen keep the system calm even as features grow.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============ 09 · FINAL UI ============ -->
+<section id="final-ui" class="hb-section hb-section--tint">
+  <div class="hb-container">
+    <div class="hb-sec-head hb-reveal">
+      <span class="hb-sec-num">09</span>
+      <div>
+        <p class="hb-eyebrow">Final UI</p>
+        <h2>The product, <em>screen by screen</em></h2>
+        <p class="hb-sec-lede">The actual HAABIT app screens from the project’s UI screen file — onboarding, mood check-in, daily dashboard (habit management) and community. Choose a screen to see the decisions behind it.</p>
+      </div>
+    </div>
+
+    <div class="hb-tabs hb-screen-tabs hb-reveal" role="tablist" aria-label="Choose app screen">
+      <button type="button" class="hb-tab is-active" data-hb-screen-tab="onboarding" role="tab" aria-selected="true">Onboarding</button>
+      <button type="button" class="hb-tab" data-hb-screen-tab="mood" role="tab" aria-selected="false">Mood Check-in</button>
+      <button type="button" class="hb-tab" data-hb-screen-tab="dashboard" role="tab" aria-selected="false">Dashboard</button>
+      <button type="button" class="hb-tab" data-hb-screen-tab="community" role="tab" aria-selected="false">Community</button>
+    </div>
+
+    <div class="hb-showcase hb-reveal">
+      <div class="hb-showcase-stage">
+        <!-- ONBOARDING SCREEN -->
+        <div class="hb-phone hb-screen is-active" data-hb-screen="onboarding" role="img" aria-label="HAABIT onboarding screen: Build habits that actually stick, with Smart AI Roadmap, Flexible streaks and Community cards">
+          <div class="hb-p-notch"></div><div class="hb-p-status"><span>9:41</span><span>●●●</span></div>
+          <div class="hb-ob">
+            <div class="hb-ob-logo"><svg viewBox="0 0 28 28" width="28" height="28" fill="none"><circle cx="14" cy="14" r="12" fill="#1a1a1a"/><path d="M9 14l3.5 3.5L19 10" stroke="#FFD700" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <p class="hb-ob-title">Build habits that<br>actually stick</p>
+            <p class="hb-ob-sub">Gentle, flexible, and built around your real life — not a perfect one.</p>
+            <div class="hb-ob-card"><span class="hb-ob-icon">✦</span><b>Smart AI Roadmap</b><p>Tell us your goals. We’ll break them into micro-habits you can actually do.</p></div>
+            <div class="hb-ob-card"><span class="hb-ob-icon">↺</span><b>Flexible streaks</b><p>Miss a day? No guilt. Recovery mode keeps you going, not quitting.</p></div>
+            <div class="hb-ob-card"><span class="hb-ob-icon">♥</span><b>Community &amp; accountability</b><p>Connect with people building the same habits as you.</p></div>
+            <div class="hb-ob-btn">Get started — it’s free</div>
+            <p class="hb-ob-link">Already have an account? Log in</p>
+          </div>
+        </div>
+
+        <!-- MOOD SCREEN -->
+        <div class="hb-phone hb-screen" data-hb-screen="mood" role="img" aria-label="HAABIT mood check-in screen asking how are you feeling today, with mood options and an AI insight" hidden>
+          <div class="hb-p-notch"></div><div class="hb-p-status"><span>9:41</span><span>●●●</span></div>
+          <div class="hb-mood">
+            <div class="hb-mood-head"><span class="hb-mood-avatar">AS</span><span class="hb-mood-date">Tue, 7 Apr</span><span class="hb-mood-plus">+</span></div>
+            <p class="hb-mood-q">How are you<br>feeling today?</p>
+            <p class="hb-mood-sub">Your mood shapes today’s habit plan</p>
+            <div class="hb-mood-emos">
+              <span><i>😔</i>Low</span><span><i>😐</i>Okay</span><span class="on"><i>😊</i>Good</span><span><i>🤩</i>Great</span>
+            </div>
+            <div class="hb-mood-insight"><b>AI insight for today</b><p>You’ve been feeling “Good” 4 days in a row. Your habits are adapting to keep momentum going!</p></div>
+            <div class="hb-mood-search">Search or add a mood tag…</div>
+            <div class="hb-mood-actions">
+              <div><b>Talk to a coach</b><p>Get support for today</p><span>→</span></div>
+              <div><b>Mood history</b><p>See your patterns</p><span>→</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DASHBOARD SCREEN -->
+        <div class="hb-phone hb-screen" data-hb-screen="dashboard" role="img" aria-label="HAABIT daily dashboard showing Arjun's week, progress and habits: no social media, read 20 pages, morning run and meditate" hidden>
+          <div class="hb-p-notch"></div><div class="hb-p-status"><span>9:41</span><span>●●●</span></div>
+          <div class="hb-dash">
+            <div class="hb-dash-head"><div><p class="hb-dash-greet">Good morning ☀</p><p class="hb-dash-name">Arjun</p></div><div class="hb-dash-icons"><span>🔥</span><span>⚙</span></div></div>
+            <div class="hb-week"><span>Mon<i class="done">4</i></span><span>Tue<i class="done">5</i></span><span>Wed<i class="done">6</i></span><span>Thu<i class="on">7</i></span><span>Fri<i>8</i></span><span>Sat<i>9</i></span><span>Sun<i>10</i></span></div>
+            <div class="hb-progressbar"><i></i></div><p class="hb-progress-label"><b>3 of 5</b> habits done today</p>
+            <div class="hb-habit"><span class="hb-habit-ic">📵</span><span><b>No social media</b><small class="hb-streak">🔥 8 day streak</small></span><span class="hb-habit-ck done">✓</span></div>
+            <div class="hb-habit"><span class="hb-habit-ic">📖</span><span><b>Read 20 pages</b><small class="hb-streak">🔥 4 day streak</small></span><span class="hb-habit-ck done">✓</span></div>
+            <div class="hb-habit"><span class="hb-habit-ic grey">🏃</span><span><b>Morning run</b><small>30 min · Due by 9 AM</small></span><span class="hb-habit-ck"></span></div>
+            <div class="hb-habit"><span class="hb-habit-ic grey">🧘</span><span><b>Meditate</b><small>10 min · Anytime</small></span><span class="hb-habit-ck"></span></div>
+            <nav class="hb-p-nav" aria-hidden="true">
+              <span class="on">🏠<b>Home<i></i></b></span><span>📊<b>Progress</b></span><span>🤖<b>AI Plan</b></span><span>👥<b>Community</b></span>
+            </nav>
+          </div>
+        </div>
+
+        <!-- COMMUNITY SCREEN -->
+        <div class="hb-phone hb-screen" data-hb-screen="community" role="img" aria-label="HAABIT community feed with a 7-day no scrolling sprint challenge and posts from Priya and Rahul" hidden>
+          <div class="hb-p-notch"></div><div class="hb-p-status"><span>9:41</span><span>●●●</span></div>
+          <div class="hb-comm">
+            <p class="hb-comm-title">Community</p>
+            <p class="hb-comm-sub">People building habits alongside you</p>
+            <div class="hb-challenge">
+              <span class="hb-ch-label">Weekly challenge</span>
+              <p class="hb-ch-title">7-Day No Scrolling Sprint</p>
+              <p class="hb-ch-sub">142 people joined · 3 days left</p>
+              <span class="hb-ch-btn">Join challenge</span>
+            </div>
+            <article class="hb-post">
+              <header><span class="hb-post-av" style="background:#FFE066">PS</span><span><b>Priya S.</b><small>UX Designer, Mumbai</small></span><time>2m ago</time></header>
+              <p class="hb-post-badge">🔥 10-day streak — Meditation</p>
+              <p class="hb-post-text">Hit 10 days of meditation! The app’s recovery mode helped so much when I had a rough Tuesday. No guilt, just kept going 🙏</p>
+              <footer><span>❤ 24</span><span>💬 8 replies</span><b>Encourage</b></footer>
+            </article>
+            <article class="hb-post">
+              <header><span class="hb-post-av" style="background:#FFF3CC">RK</span><span><b>Rahul K.</b><small>Student, Delhi</small></span><time>18m ago</time></header>
+              <p class="hb-post-text">Anyone else doing the reading habit? Looking for a buddy to share book notes 📚</p>
+              <footer><span>❤ 11</span><span>💬 5 replies</span><b>Respond</b></footer>
+            </article>
+            <nav class="hb-p-nav" aria-hidden="true">
+              <span>🏠<b>Home</b></span><span>📊<b>Progress</b></span><span>🤖<b>AI Plan</b></span><span class="on">👥<b>Community<i></i></b></span>
+            </nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="hb-showcase-notes">
+        <div class="hb-notes-panel is-active" data-hb-notes="onboarding">
+          <p class="hb-notes-kicker">Screen 01 · Onboarding</p>
+          <h3>Promise flexibility before asking for commitment</h3>
+          <ul>
+            <li><b>Value first, form second.</b> The three cards sell the adaptation story — AI roadmap, flexible streaks, community — before any sign-up friction.</li>
+            <li><b>Anti-guilt headline.</b> “Built around your real life — not a perfect one” directly answers the skepticism found in the Awareness phase.</li>
+            <li><b>One black action.</b> Single high-contrast CTA with a quiet “Log in” link below, so new users never feel trapped.</li>
+          </ul>
+        </div>
+        <div class="hb-notes-panel" data-hb-notes="mood" hidden>
+          <p class="hb-notes-kicker">Screen 02 · Mood Check-in</p>
+          <h3>Mood becomes the plan’s input, not a side diary</h3>
+          <ul>
+            <li><b>Four taps, no typing.</b> Low / Okay / Good / Great — a two-second check-in that fits morning &amp; bedtime routines.</li>
+            <li><b>Visible AI reasoning.</b> The insight card explains <i>why</i> today’s plan looks the way it does, building trust in adaptation.</li>
+            <li><b>Support, one tap away.</b> “Talk to a coach” and “Mood history” turn a bad day into a supported day.</li>
+          </ul>
+        </div>
+        <div class="hb-notes-panel" data-hb-notes="dashboard" hidden>
+          <p class="hb-notes-kicker">Screen 03 · Daily Dashboard</p>
+          <h3>Habit management without the dashboard dread</h3>
+          <ul>
+            <li><b>Today, at a glance.</b> Week strip, “3 of 5 done” progress and the habit list answer “how’s my day going?” in seconds.</li>
+            <li><b>Streaks with context.</b> Streak pills reward consistency, while flexible streaks (from the strategy) prevent one miss from wiping progress.</li>
+            <li><b>Calm hierarchy.</b> Large tap targets, warm borders and a single accent colour keep Priya’s “clean UI” bar while Arjun’s micro-milestones stay visible.</li>
+          </ul>
+        </div>
+        <div class="hb-notes-panel" data-hb-notes="community" hidden>
+          <p class="hb-notes-kicker">Screen 04 · Community Feed</p>
+          <h3>Accountability that normalises recovery</h3>
+          <ul>
+            <li><b>Challenges with social proof.</b> “142 people joined · 3 days left” invites participation without leaderboard pressure.</li>
+            <li><b>Recovery stories, front and centre.</b> Priya’s post celebrates continuing after a rough Tuesday — modelling the behaviour the product wants.</li>
+            <li><b>Small interactions.</b> Encourage / Respond keep support lightweight — no feeds to perform in.</li>
+          </ul>
+        </div>
+        <p class="hb-notes-foot">Screens reproduced from the project’s <i>habit_app_ui_screens</i> file, presented at large scale. Dashboard doubles as habit management (create via the AI roadmap flow in §7).</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============ 10 · REFLECTION ============ -->
+<section id="reflection" class="hb-section">
+  <div class="hb-container">
+    <div class="hb-sec-head hb-reveal">
+      <span class="hb-sec-num">10</span>
+      <div>
+        <p class="hb-eyebrow">Reflection</p>
+        <h2>Designing for the <em>bad days</em> taught me the most</h2>
+      </div>
+    </div>
+
+    <div class="hb-reflection-grid">
+      <article class="hb-card hb-reveal">
+        <span class="hb-card-ic">◇</span><h3>Challenges</h3>
+        <ul class="hb-ref-list">
+          <li><b>Motivation vs. guilt.</b> Gamification had to stay — badges and XP genuinely motivate both personas — without becoming another all-or-nothing punishment.</li>
+          <li><b>Depth vs. simplicity.</b> AI roadmaps, mood patterns and community are a lot of system under one calm dashboard; keeping Arjun’s “not a dashboard” bar meant ruthless hierarchy decisions.</li>
+          <li><b>Tone at scale.</b> Encouraging notifications are easy to promise and hard to write — timing, frequency and wording all had to feel human in a flow diagram.</li>
+        </ul>
+      </article>
+      <article class="hb-card hb-reveal">
+        <span class="hb-card-ic">✦</span><h3>Key learnings</h3>
+        <ul class="hb-ref-list">
+          <li><b>Streaks are emotional mechanics, not counters.</b> The same number can motivate or shame depending on what happens when it breaks.</li>
+          <li><b>Flexibility is a retention feature.</b> Recovery mode — and messaging that expects interruptions — is what carries a user past the two-week cliff.</li>
+          <li><b>Mood changes what “a good day” means.</b> Adapting the plan beats lowering the bar: the habit survives because its size flexes.</li>
+          <li><b>Small wins need stage design.</b> Micro-milestones, badges and “3 of 5 today” make progress visible on ordinary days.</li>
+        </ul>
+      </article>
+      <article class="hb-card hb-reveal">
+        <span class="hb-card-ic">↺</span><h3>Decisions I’d defend</h3>
+        <ul class="hb-ref-list">
+          <li><b>Recovery over reset</b> — a missed day triggers support and re-planning, never a zeroed streak.</li>
+          <li><b>Roadmap over blank creation</b> — the AI breaks goals into micro-tasks so starting never feels like homework.</li>
+          <li><b>Tone over volume</b> — fewer, kinder, well-timed nudges instead of reminder spam.</li>
+          <li><b>Community as normaliser</b> — real recovery stories in the feed quietly teach users that bad days are part of the process.</li>
+        </ul>
+      </article>
+      <article class="hb-card hb-reveal">
+        <span class="hb-card-ic">✧</span><h3>Future improvements</h3>
+        <ul class="hb-ref-list">
+          <li><b>Validate recovery mode with real users</b> — prototype the Disruption → Re-engagement path and watch whether flexible streaks actually change week-three behaviour.</li>
+          <li><b>Test the adaptive AI plans</b> against real student routines (exam weeks, irregular shifts) and tune how aggressively the plan bends.</li>
+          <li><b>Extend the screen set</b> — dedicated habit-creation and roadmap screens beyond the current four core screens.</li>
+          <li><b>Accessibility pass</b> — strengthen gold-on-cream contrast, enlarge mood targets, and support reduced-motion preferences throughout.</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="hb-closing hb-reveal">
+      <svg viewBox="0 0 28 28" width="44" height="44" fill="none" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="8" fill="#1a1a1a"/><circle cx="14" cy="14" r="9" fill="#FFD700"/><path d="M10.5 14.2l2.6 2.6 4.6-5" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <p class="hb-closing-text">HAABIT was designed for the days that don’t go to plan — <em>because those are the days that decide whether a habit sticks.</em></p>
+      <div class="hb-closing-actions">
+        <a class="hb-btn hb-btn--dark" href="index.html#projects">← Back to all projects</a>
+        <a class="hb-btn hb-btn--ghost" href="#overview">Back to top ↑</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="hb-footer">
+  <div class="hb-container hb-footer-inner">
+    <span>HAABIT — UX Study · CA1 · Design Studio</span>
+    <span>Saihaj Dheer · 12301117</span>
+    <a href="index.html">saihajdheer.vercel.app</a>
+  </div>
+</footer>
+</body>
+</html>

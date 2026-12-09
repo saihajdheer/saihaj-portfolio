@@ -12,7 +12,7 @@
   var fileName = (window.location.pathname.split('/').pop() || '').toLowerCase();
   var isHomePage = fileName === '' || fileName === 'index.html' || fileName === 'saihaj_portfolio_mobile.html';
   var isAboutPage = fileName === 'about.html';
-  var isCaseStudyPage = fileName === 'dyslexai_case_study.html';
+  var isCaseStudyPage = fileName === 'dyslexai_case_study.html' || fileName === 'haabit_case_study.html';
 
   function ready(fn) {
     if (document.readyState === 'loading') {
