@@ -82,10 +82,9 @@
           '<span class="sd-brand-mark">' +
             '<picture>' +
               '<source type="image/webp" srcset="assets/Saihaj-logo-128.webp 1x, assets/Saihaj-logo-256.webp 2x">' +
-              '<img src="assets/Saihaj%20logo.png" alt="" width="42" height="42">' +
+              '<img src="assets/Saihaj%20logo.png" alt="" width="32" height="32">' +
             '</picture>' +
           '</span>' +
-          '<span class="sd-brand-name">Saihaj Dheer</span>' +
         '</a>' +
         '<div class="sd-nav-menu" id="sdNavMenu">' +
           linkMarkup +
@@ -192,7 +191,7 @@
       var mainEl = document.getElementById('main');
       if (mainEl && window.getComputedStyle(mainEl).display === 'none') return;
 
-      var navLine = window.innerWidth <= 900 ? 108 : 132;
+      var navLine = window.innerWidth <= 900 ? 84 : 92;
       var key = sections[0].key;
 
       sections.forEach(function (item) {
