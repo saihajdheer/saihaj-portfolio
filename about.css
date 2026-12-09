@@ -609,7 +609,7 @@ button, input, textarea { font: inherit; color: inherit; }
   flex: 0 0 auto;
   width: clamp(168px, 20vw, 228px);
   background: #fff;
-  padding: 10px 10px 12px;
+  padding: 10px;
   border-radius: 3px;
   box-shadow: var(--shadow-md);
   transform: translateY(var(--lift, 0px)) rotate(var(--tilt, -2deg));
@@ -662,16 +662,27 @@ button, input, textarea { font: inherit; color: inherit; }
 }
 
 .lc-card figcaption {
+  /* Compact caption overlay at the foot of the photo — hover only.
+     The photo fills the whole card; no blank strip underneath. */
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
   font-family: var(--font-hand);
-  font-size: 20px;
+  font-size: 17px;
   font-weight: 700;
-  color: var(--pink-dark);
+  color: #fff;
   text-align: center;
-  line-height: 1.15;
-  padding-top: 9px;
-  /* Caption stays hidden (space reserved, no layout shift) until hover */
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 14px 6px 6px;
+  border-radius: 0 0 2px 2px;
+  background: linear-gradient(to top, rgba(199, 54, 91, 0.82), rgba(199, 54, 91, 0));
+  pointer-events: none;
   opacity: 0;
-  transform: translateY(5px);
+  transform: translateY(6px);
   transition: opacity 0.35s ease, transform 0.35s ease;
 }
 
@@ -685,7 +696,7 @@ button, input, textarea { font: inherit; color: inherit; }
 @media (max-width: 760px) {
   .lc-set { gap: 16px; padding-right: 16px; }
   .lc-card { width: clamp(148px, 42vw, 186px); }
-  .lc-card figcaption { font-size: 18px; }
+  .lc-card figcaption { font-size: 15px; padding: 11px 5px 5px; }
   .lc-viewport { padding: 20px 0 22px; }
 }
 
