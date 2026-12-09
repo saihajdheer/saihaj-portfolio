@@ -304,11 +304,12 @@
     }
 
     .hero-title h1 {
-      font-size: clamp(20px, 2.8vw, 34px);
-      font-weight: 900;
+      font-family: 'Inter Tight', 'Inter', sans-serif;
+      font-size: clamp(40px, 4.4vw, 62px);
+      font-weight: 700;
       color: #1a1a1a;
-      letter-spacing: -1.5px;
-      line-height: 1.15;
+      letter-spacing: -0.035em;
+      line-height: 1.02;
     }
 
     .hero-title h1 .pk {
