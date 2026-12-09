@@ -631,12 +631,19 @@ button, input, textarea { font: inherit; color: inherit; }
   transform: translateX(-50%) rotate(-2deg);
   width: 58px;
   height: 19px;
-  background: var(--tape);
+  background: linear-gradient(100deg, rgba(232, 88, 122, 0.30), rgba(248, 187, 205, 0.55) 45%, rgba(232, 88, 122, 0.26));
   opacity: 0.9;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
-  border-left: 2px dashed rgba(255, 255, 255, 0.4);
-  border-right: 2px dashed rgba(255, 255, 255, 0.4);
+  box-shadow: 0 1px 4px rgba(232, 88, 122, 0.10);
+  border-left: 2px dashed rgba(255, 255, 255, 0.45);
+  border-right: 2px dashed rgba(255, 255, 255, 0.45);
   z-index: 3;
+  transition: background 0.35s ease, box-shadow 0.35s ease, opacity 0.35s ease;
+}
+
+.lc-card:hover .lc-tape {
+  background: linear-gradient(100deg, rgba(232, 88, 122, 0.52), rgba(250, 199, 214, 0.78) 45%, rgba(232, 88, 122, 0.46));
+  opacity: 1;
+  box-shadow: 0 2px 8px rgba(232, 88, 122, 0.22);
 }
 
 .lc-photo {
@@ -658,19 +665,21 @@ button, input, textarea { font: inherit; color: inherit; }
   font-family: var(--font-hand);
   font-size: 20px;
   font-weight: 700;
-  color: #2c2926;
+  color: var(--pink-dark);
   text-align: center;
   line-height: 1.15;
   padding-top: 9px;
+  /* Caption stays hidden (space reserved, no layout shift) until hover */
+  opacity: 0;
+  transform: translateY(5px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
 }
 
-.lc-hint {
-  text-align: center;
-  font-family: var(--font-hand);
-  font-size: 17px;
-  color: #8a7f76;
-  margin-top: 2px;
-  transform: rotate(-1deg);
+.lc-card:hover figcaption,
+.lc-card:focus-within figcaption,
+.lc-card:active figcaption {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 @media (max-width: 760px) {
