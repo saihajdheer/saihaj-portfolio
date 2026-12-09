@@ -140,6 +140,8 @@ button, input, textarea { font: inherit; color: inherit; }
   flex-shrink: 0;
 }
 
+.nav-logo-picture { display: block; flex-shrink: 0; line-height: 0; }
+
 .nav-logo {
   width: 34px;
   height: 34px;
