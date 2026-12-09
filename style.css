@@ -1494,7 +1494,7 @@
   position: relative;
 }
 .pb-title { text-align: center; margin-bottom: 24px; }
-.pb-title h2 { font-family:'Inter',sans-serif; font-size:clamp(28px,4vw,42px); font-weight:900; color:#1a1a1a; letter-spacing:-1px; }
+.pb-title h2 { font-family:'Inter Tight','Inter',sans-serif !important; font-size:clamp(40px,4.4vw,62px); font-weight:700 !important; color:#1a1a1a; letter-spacing:-0.035em; line-height:1.02; }
 .pb-title p { font-family:'Inter Tight',sans-serif !important; font-size:16px; color:#888; margin-top:8px; }
 
 /* ── MAIN ROW: [strip] [camera+polaroid] [strip] ── */
@@ -1852,11 +1852,12 @@ h1, h2, h3, h4, h5, h6, .hero-title h1, .pb-title h2, .about-me-headline, .about
 }
 
 .pg-header h2 {
-  font-family: 'Inter Tight', sans-serif !important;
-  font-size: clamp(28px, 4vw, 42px);
-  font-weight: 900;
+  font-family: 'Inter Tight', 'Inter', sans-serif !important;
+  font-size: clamp(40px, 4.4vw, 62px);
+  font-weight: 700 !important;
   color: #1a1a1a;
-  letter-spacing: -1px;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
 }
 
 .pg-header p {

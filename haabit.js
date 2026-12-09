@@ -210,25 +210,45 @@
     var tabs = document.querySelectorAll('[data-hb-screen-tab]');
     var screens = document.querySelectorAll('[data-hb-screen]');
     var notes = document.querySelectorAll('[data-hb-notes]');
+    var row = document.getElementById('hbMockupRow');
     if (!tabs.length || !screens.length) return;
+
+    function select(key, scrollToScreen) {
+      tabs.forEach(function (t) {
+        var on = t.getAttribute('data-hb-screen-tab') === key;
+        t.classList.toggle('is-active', on);
+        t.setAttribute('aria-selected', String(on));
+      });
+      screens.forEach(function (s) {
+        var on = s.getAttribute('data-hb-screen') === key;
+        s.classList.toggle('is-active', on);
+        s.setAttribute('aria-pressed', String(on));
+        if (on && scrollToScreen && row) {
+          var target = s.offsetLeft - row.offsetLeft - Math.max(0, (row.clientWidth - s.offsetWidth) / 2);
+          row.scrollTo({ left: Math.max(0, target), behavior: reducedMotion ? 'auto' : 'smooth' });
+        }
+      });
+      notes.forEach(function (n) {
+        var show = n.getAttribute('data-hb-notes') === key;
+        n.classList.toggle('is-active', show);
+        if (show) n.removeAttribute('hidden'); else n.setAttribute('hidden', '');
+      });
+    }
+
     tabs.forEach(function (tab) {
       tab.addEventListener('click', function () {
-        var key = tab.getAttribute('data-hb-screen-tab');
-        tabs.forEach(function (t) {
-          var on = t.getAttribute('data-hb-screen-tab') === key;
-          t.classList.toggle('is-active', on);
-          t.setAttribute('aria-selected', String(on));
-        });
-        screens.forEach(function (s) {
-          var show = s.getAttribute('data-hb-screen') === key;
-          s.classList.toggle('is-active', show);
-          if (show) s.removeAttribute('hidden'); else s.setAttribute('hidden', '');
-        });
-        notes.forEach(function (n) {
-          var show = n.getAttribute('data-hb-notes') === key;
-          n.classList.toggle('is-active', show);
-          if (show) n.removeAttribute('hidden'); else n.setAttribute('hidden', '');
-        });
+        select(tab.getAttribute('data-hb-screen-tab'), true);
+      });
+    });
+    screens.forEach(function (screen) {
+      screen.addEventListener('click', function () {
+        select(screen.getAttribute('data-hb-screen'), false);
+      });
+      screen.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter' || ev.key === ' ') {
+          ev.preventDefault();
+          select(screen.getAttribute('data-hb-screen'), false);
+        }
       });
     });
   }
