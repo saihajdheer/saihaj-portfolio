@@ -2,7 +2,7 @@
    LIFE-BEYOND POLAROID PHOTO CAROUSEL — shared by About page + homepage
    (About "#life-beyond" section and homepage About Me "home-life-section")
    Auto-marquee + drag/swipe behaviour lives in site-ui.js (initLifeCarousels).
-   Photos are 960x720 rectangle PNGs in assets/not-designing/.
+   Photos are 720x960 portrait-rectangle PNGs in assets/not-designing/.
    Captions are hidden until hover/focus; the photo fills the whole card.
    ========================================================================== */
 .life-carousel-section {
@@ -86,7 +86,7 @@
 .lc-card {
   position: relative;
   flex: 0 0 auto;
-  width: clamp(224px, 26vw, 312px);
+  width: clamp(200px, 22vw, 272px);
   background: #fff;
   padding: 10px;
   border-radius: 3px;
@@ -129,7 +129,7 @@
   overflow: hidden;
   border-radius: 2px;
   background: #f7efe9;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 3 / 4;
 }
 
 .lc-photo img {
@@ -179,7 +179,7 @@
   }
 
   .lc-card {
-    width: clamp(198px, 62vw, 256px);
+    width: clamp(176px, 54vw, 224px);
   }
 
   .lc-card figcaption {
