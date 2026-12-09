@@ -65,7 +65,7 @@
     var links = [
       { key: 'home', label: 'Home', href: isHomePage ? '#home' : 'index.html' },
       { key: 'projects', label: 'Projects', href: isHomePage ? '#projects' : 'index.html#projects' },
-      { key: 'about', label: 'About', href: 'about.html' },
+      { key: 'about', label: 'About', href: isHomePage ? '#about' : (isAboutPage ? '#intro' : 'index.html#about') },
       { key: 'playground', label: 'Playground', href: isHomePage ? '#playground' : 'index.html#playground' }
     ];
 
@@ -170,6 +170,7 @@
     var initialKey = isAboutPage ? 'about' : (isCaseStudyPage ? 'projects' : 'home');
     if (isHomePage) {
       if (window.location.hash === '#projects') initialKey = 'projects';
+      if (window.location.hash === '#about') initialKey = 'about';
       if (window.location.hash === '#playground') initialKey = 'playground';
     }
     setActive(initialKey);
@@ -179,6 +180,7 @@
     var sections = [
       { key: 'home', el: document.getElementById('home') },
       { key: 'projects', el: document.getElementById('projects') },
+      { key: 'about', el: document.getElementById('about') },
       { key: 'playground', el: document.getElementById('playground') }
     ].filter(function (item) { return !!item.el; });
 
