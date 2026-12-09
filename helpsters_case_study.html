@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Helpsters — Your Homework Buddy | Case Study</title>
+<meta name="description" content="Helpsters is a homework companion app designed for children with dyslexia — read-aloud instructions, step-by-step tasks, visual aids and gamified practice. A UX case study by Saihaj Dheer.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Inter+Tight:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;900&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Gurmukhi:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site-ui.css">
+<link rel="stylesheet" href="behance-cases.css">
+<script src="site-ui.js" defer></script>
+<script src="behance-cases.js" defer></script>
+</head>
+<body class="sd-has-nav sd-case-study bc-body bc-helpsters">
+<a href="index.html#projects" class="back-btn">&larr; Back to Portfolio</a>
+
+<div class="bc-subnav" role="navigation" aria-label="Helpsters case study sections">
+  <div class="bc-subnav-inner">
+    <a href="#overview" class="bc-subnav-link" data-bc-section="overview">Overview</a>
+    <a href="#problem" class="bc-subnav-link" data-bc-section="problem">Problem</a>
+    <a href="#research" class="bc-subnav-link" data-bc-section="research">Research</a>
+    <a href="#personas" class="bc-subnav-link" data-bc-section="personas">Personas</a>
+    <a href="#journey" class="bc-subnav-link" data-bc-section="journey">Journey &amp; IA</a>
+    <a href="#system" class="bc-subnav-link" data-bc-section="system">Design System</a>
+    <a href="#screens" class="bc-subnav-link" data-bc-section="screens">Final UI</a>
+    <a href="#reflection" class="bc-subnav-link" data-bc-section="reflection">Reflection</a>
+  </div>
+  <div class="bc-progress" aria-hidden="true"><span id="bcProgressBar"></span></div>
+</div>
+
+<!-- ============ 01 · HERO / OVERVIEW ============ -->
+<header id="overview" class="bc-hero bc-section">
+  <div class="bc-container">
+    <div class="bc-hero-grid">
+      <div class="bc-reveal">
+        <p class="bc-eyebrow">UX Case Study &middot; Homework Helper</p>
+        <h1 class="bc-title">Helpsters — your homework buddy, <em>for dyslexic minds.</em></h1>
+        <p class="bc-hero-sub">&ldquo;Where analog meets digital.&rdquo;</p>
+        <p class="bc-hero-intro">Dyslexia is a learning difference that primarily affects reading, writing and processing language &mdash; it is not linked to intelligence. Helpsters is a supportive homework companion app designed specifically for children with dyslexia: it breaks instructions into manageable steps, reads text aloud, and turns practice into playful, confidence-building games.</p>
+        <div class="bc-hero-actions">
+          <a class="bc-btn bc-btn--dark" href="#screens">View the screens &darr;</a>
+          <a class="bc-btn bc-btn--ghost" href="https://www.behance.net/gallery/227347757/Homework-helping-app-for-Kids" target="_blank" rel="noopener noreferrer">Original Behance board &#8599;</a>
+        </div>
+        <ul class="bc-chip-row">
+          <li>Read-aloud instructions</li>
+          <li>Step-by-step tasks</li>
+          <li>Visual word building</li>
+          <li>Gamified practice</li>
+          <li>Parent &amp; teacher view</li>
+        </ul>
+      </div>
+      <div class="bc-hero-panel bc-reveal">
+        <img src="assets/helpsters/screens/01.webp" width="1400" height="788" fetchpriority="high" alt="Helpsters cover — UX/UI case study, Your Homework Buddy, with two phones showing the monster coaches and the Hi, We are Helpsters onboarding screen">
+      </div>
+    </div>
+
+    <div class="bc-overview bc-reveal">
+      <div class="bc-ov-card">
+        <span class="bc-ov-label">Role</span>
+        <p>UX / UI Design<small>Research to high-fidelity screens</small></p>
+      </div>
+      <div class="bc-ov-card">
+        <span class="bc-ov-label">Primary users</span>
+        <p>Dyslexic children<small>Reading, writing &amp; organisation challenges</small></p>
+      </div>
+      <div class="bc-ov-card">
+        <span class="bc-ov-label">Secondary users</span>
+        <p>Parents &amp; educators<small>Tools to support learning &amp; independence</small></p>
+      </div>
+      <div class="bc-ov-card">
+        <span class="bc-ov-label">Research</span>
+        <p>Instagram &middot; Survey &middot; LinkedIn<small>Children, parents &amp; educators</small></p>
+      </div>
+    </div>
+  </div>
+</header>
+<!-- ============ 02 · PROBLEM ============ -->
+<section id="problem" class="bc-section">
+  <div class="bc-container">
+    <div class="bc-sec-head bc-reveal">
+      <span class="bc-sec-num">02</span>
+      <div>
+        <p class="bc-eyebrow">Problem Identification</p>
+        <h2>Homework feels <em>impossible</em> &mdash; not because of ability.</h2>
+        <p class="bc-sec-lede">Homework is already a challenge for many kids; for those with dyslexia it can feel impossible. They struggle to organise their thoughts and write them down, to read instructions clearly, and to keep up without feeling frustrated or left behind.</p>
+      </div>
+    </div>
+
+    <div class="bc-problem-statement bc-reveal">
+      <span class="bc-ps-label">Problem Statement</span>
+      <p>For children with dyslexia, homework feels overwhelming as they struggle to read instructions, organise thoughts, and write responses. This leads to <b>frustration, slower progress, and reliance on others</b> &mdash; when the support they need is really about <b>access to the task</b>, not ability.</p>
+    </div>
+
+    <blockquote class="bc-pullquote bc-reveal">
+      <p>&ldquo;I just want to read like everyone else.&rdquo;</p>
+      <cite>Leo, 9 &mdash; the primary persona this design is built around</cite>
+    </blockquote>
+
+    <div class="bc-card-grid bc-card-grid--3">
+      <article class="bc-card bc-reveal">
+        <span class="bc-card-num">01</span>
+        <h3>Organise &amp; write down</h3>
+        <p>Thoughts are there, but getting them onto the page &mdash; in order, with spelling intact &mdash; is where the work stalls.</p>
+      </article>
+      <article class="bc-card bc-reveal">
+        <span class="bc-card-num">02</span>
+        <h3>Read the instructions</h3>
+        <p>Dense text blocks the first step before learning even begins. Instructions are the gatekeeper problem.</p>
+      </article>
+      <article class="bc-card bc-reveal">
+        <span class="bc-card-num">03</span>
+        <h3>Keep up, unfrustrated</h3>
+        <p>Slower progress compared to classmates quietly turns into embarrassment, avoidance and lost confidence.</p>
+      </article>
+    </div>
+
+    <figure class="bc-panelfig bc-reveal">
+      <div class="bc-panelwrap">
+        <img loading="lazy" decoding="async" src="assets/helpsters/screens/03.webp" width="1400" height="788" data-bc-lightbox="assets/helpsters/screens/03.webp" alt="Helpsters problem statement and solution board — problem on blue, solution on yellow with word-building phones showing JAM and CAT">
+      </div>
+      <figcaption><b>Problem &amp; solution, as framed on the original board</b><span>Primary users: dyslexic children facing reading, writing and organisational challenges. Secondary users: parents and educators seeking effective tools to support learning and independence.</span></figcaption>
+    </figure>
+
+    <figure class="bc-panelfig bc-reveal">
+      <div class="bc-panelwrap">
+        <img loading="lazy" decoding="async" src="assets/helpsters/screens/02.webp" width="1400" height="788" data-bc-lightbox="assets/helpsters/screens/02.webp" alt="Helpsters introduction board explaining dyslexia and the three struggles: organise thoughts, read instructions, keep up without frustration">
+      </div>
+      <figcaption><b>Introduction</b><span>&ldquo;It is not linked to intelligence but stems from differences in how the brain processes written and spoken language.&rdquo;</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 03 · RESEARCH ============ -->
+<section id="research" class="bc-section bc-section--tint">
+  <div class="bc-container">
+    <div class="bc-sec-head bc-reveal">
+      <span class="bc-sec-num">03</span>
+      <div>
+        <p class="bc-eyebrow">Research &amp; Discovery</p>
+        <h2>We asked the people <em>living it.</em></h2>
+        <p class="bc-sec-lede">Quantitative outreach ran through Instagram, a survey and LinkedIn &mdash; engaging dyslexic individuals, parents and educators. Qualitative questions dug into homework challenges and helpful tools like step-by-step guides, visual aids and gamification, with insights from parents, educators and professionals.</p>
+      </div>
+    </div>
+
+    <div class="bc-stats">
+      <article class="bc-stat bc-reveal">
+        <span class="bc-stat-num">87.5%</span>
+        <h3>Impact without assistance</h3>
+        <p>of respondents believe dyslexia has a significant impact on a child&rsquo;s ability to complete homework without assistance.</p>
+      </article>
+      <article class="bc-stat bc-reveal">
+        <span class="bc-stat-num">3</span>
+        <h3>Research channels</h3>
+        <p>Instagram outreach, a Google survey and LinkedIn conversations with students and educators.</p>
+      </article>
+      <article class="bc-stat bc-reveal">
+        <span class="bc-stat-num">5</span>
+        <h3>Key insights</h3>
+        <p>Distilled from the research into the insight cards below &mdash; and directly into the feature set.</p>
+      </article>
+      <article class="bc-stat bc-reveal">
+        <span class="bc-stat-num">4</span>
+        <h3>Recommended aids</h3>
+        <p>Text-to-speech, visual aids, gamified learning and step-by-step guides.</p>
+      </article>
+    </div>
+
+    <div class="bc-card-grid">
+      <article class="bc-card bc-reveal">
+        <span class="bc-card-num">Insight 01</span>
+        <h3>Reading, spelling, writing &mdash; the hardest trio</h3>
+        <p>Dyslexic children struggle most with reading assignments, spelling and writing. The first screen of help has to meet them at the words themselves.</p>
+      </article>
+      <article class="bc-card bc-reveal">
+        <span class="bc-card-num">Insight 02</span>
+        <h3>Motivation is a feature, not a reward</h3>
+        <p>Motivation, emotional reinforcement and highlighting strengths are key to staying engaged. Customisable options for different learning needs are also essential.</p>
+      </article>
+      <article class="bc-card bc-reveal">
+        <span class="bc-card-num">Insight 03</span>
+        <h3>Useful tools &mdash; but it varies by child</h3>
+        <p>Reminders, progress tracking and encouragement are seen as very useful, but their effectiveness may vary by child. One-size-fits-all was ruled out early.</p>
+      </article>
+      <article class="bc-card bc-reveal">
+        <span class="bc-card-num">Insight 04</span>
+        <h3>Impact is significant</h3>
+        <p>87.5% of respondents believe dyslexia has a significant impact on a child&rsquo;s ability to complete homework without assistance.</p>
+      </article>
+      <article class="bc-card bc-reveal">
+        <span class="bc-card-num">Insight 05</span>
+        <h3>What actually helps</h3>
+        <p>The recommended strategies include text-to-speech tools, visual aids, gamified learning and step-by-step guides &mdash; the spine of the Helpsters feature set.</p>
+      </article>
+      <article class="bc-card bc-reveal">
+        <span class="bc-card-num">Method</span>
+        <h3>Quantitative + qualitative</h3>
+        <p>Surveys reached dyslexic students and educators on LinkedIn; Instagram conversations with a dyslexia tutor surfaced concrete asks &mdash; personalised profiles, clear instructions with adjustable font sizes, and parents&rsquo; ability to monitor progress and communicate with users.</p>
+      </article>
+    </div>
+
+    <figure class="bc-panelfig bc-panelfig--tall bc-reveal">
+      <div class="bc-panelwrap">
+        <img loading="lazy" decoding="async" src="assets/helpsters/screens/04.webp" width="1400" height="2485" data-bc-lightbox="assets/helpsters/screens/04.webp" alt="Helpsters research board — quantitative outreach via Instagram, survey and LinkedIn, qualitative question summary and five insight cards">
+      </div>
+      <figcaption><b>Research board</b><span>Quantitative outreach and qualitative questions, ending in five insight cards that shaped the product.</span></figcaption>
+    </figure>
+  </div>
+</section>
+<!-- ============ 04 · PERSONAS & EMPATHY ============ -->
+<section id="personas" class="bc-section">
+  <div class="bc-container">
+    <div class="bc-sec-head bc-reveal">
+      <span class="bc-sec-num">04</span>
+      <div>
+        <p class="bc-eyebrow">User Understanding</p>
+        <h2>Leo needs confidence. <em>Sarah needs a tool she can trust.</em></h2>
+        <p class="bc-sec-lede">Two personas carry the design: Leo, a 9-year-old with moderate dyslexia who is overwhelmed by text and afraid of being seen as &ldquo;dumb&rdquo;; and Sarah, his mother, who searches for resources, sits with him step-by-step, and wants one reliable tool instead of fragmented options.</p>
+      </div>
+    </div>
+
+    <div class="bc-card-grid">
+      <article class="bc-card bc-reveal">
+        <span class="bc-card-num">Primary Persona</span>
+        <h3>Leo &mdash; 9 years, Grade 4</h3>
+        <p><b>Pain points:</b> overwhelmed by text, struggles with instructions, mixes up letters (b/d, p/q), difficulty with spelling, fear of being seen as &ldquo;dumb.&rdquo;</p>
+        <p style="margin-top:12px"><b>Preferences:</b> visual learning, games and hands-on activities, colour-coding, simplified instructions, intuitive technology, positive reinforcement.</p>
+        <p class="bc-quote">&ldquo;I just want to read like everyone else.&rdquo;</p>
+      </article>
+      <article class="bc-card bc-reveal">
+        <span class="bc-card-num">Secondary Persona</span>
+        <h3>Sarah &mdash; Parent</h3>
+        <p><b>Pain points:</b> lack of resources, time-consuming adaptations, anxiety about Leo falling behind, wants a single, reliable tool.</p>
+        <p style="margin-top:12px"><b>Goals:</b> a reliable tool for Leo&rsquo;s learning, keep him from falling behind, monitor progress effectively, reduce his frustration.</p>
+        <p class="bc-quote">&ldquo;I just want Leo to have the tools he needs to succeed.&rdquo;</p>
+      </article>
+    </div>
+
+    <div class="bc-duo">
+      <figure class="bc-panelfig bc-reveal">
+        <div class="bc-panelwrap">
+          <img loading="lazy" decoding="async" src="assets/helpsters/screens/05.webp" width="1400" height="2203" data-bc-lightbox="assets/helpsters/screens/05.webp" alt="Helpsters user personas board — Leo, 9, dyslexic, and Sarah, his parent, with pain points, goals, preferences and insights">
+        </div>
+        <figcaption><b>User personas</b><span>Leo (primary) and Sarah (secondary), with behaviours, pain points, goals and design insights.</span></figcaption>
+      </figure>
+      <figure class="bc-panelfig bc-reveal">
+        <div class="bc-panelwrap">
+          <img loading="lazy" decoding="async" src="assets/helpsters/screens/06.webp" width="1400" height="1940" data-bc-lightbox="assets/helpsters/screens/06.webp" alt="Helpsters empathy maps for Leo and Sarah — says, thinks, does and feels quadrants">
+        </div>
+        <figcaption><b>Empathy maps</b><span>Says / Thinks / Does / Feel for both Leo and Sarah &mdash; Leo&rsquo;s frustration and embarrassment, Sarah&rsquo;s anxiety and hope.</span></figcaption>
+      </figure>
+    </div>
+
+    <p class="bc-note bc-reveal"><b>Design implication:</b> Leo thrives in visually guided learning, needs a step-by-step homework aid, and responds to gamification. Sarah needs visual aids, an easy-to-use tool, emotional support and progress tracking. The app therefore serves two audiences at once &mdash; the child playing, and the parent watching progress.</p>
+  </div>
+</section>
+
+<!-- ============ 05 · JOURNEY, IDEATION, IA & WIREFRAMES ============ -->
+<section id="journey" class="bc-section bc-section--tint">
+  <div class="bc-container">
+    <div class="bc-sec-head bc-reveal">
+      <span class="bc-sec-num">05</span>
+      <div>
+        <p class="bc-eyebrow">User Journey &amp; Pain Points</p>
+        <h2>From &ldquo;I give up&rdquo; to <em>&ldquo;I did it!&rdquo;</em></h2>
+        <p class="bc-sec-lede">Leo&rsquo;s homework journey dips hard before it turns: dread at starting, &ldquo;I can&rsquo;t even read this,&rdquo; spelling everything wrong, &ldquo;I give up!&rdquo; &mdash; then the turning point: &ldquo;Wait&hellip; the app can read it for me? Now I get it!&rdquo; and finally, &ldquo;I did it! And I didn&rsquo;t even get mad!&rdquo;</p>
+      </div>
+    </div>
+
+    <figure class="bc-panelfig bc-reveal">
+      <div class="bc-panelwrap">
+        <img loading="lazy" decoding="async" src="assets/helpsters/screens/07.webp" width="1400" height="788" data-bc-lightbox="assets/helpsters/screens/07.webp" alt="Helpsters journey map — emotional curve from homework dread through frustration to the app reading text aloud and finishing with confidence">
+      </div>
+      <figcaption><b>User journey map</b><span>The emotional curve Leo travels before and after the app can read instructions aloud.</span></figcaption>
+    </figure>
+
+    <div class="bc-sec-head bc-reveal" style="margin-top:72px">
+      <span class="bc-sec-num">06</span>
+      <div>
+        <p class="bc-eyebrow">Ideation &amp; Feature Selection</p>
+        <h2>Brainstormed wide, <em>clustered tight.</em></h2>
+        <p class="bc-sec-lede">A brainstorm around the homework-assistance app &mdash; personalised learning plans, gamified learning, visual aids, speech-based search, smart progress tracking, customisation &amp; accessibility, collaboration and consistency between school and home &mdash; was sorted into five affinity clusters that became the feature shortlist.</p>
+      </div>
+    </div>
+
+    <div class="bc-card-grid bc-card-grid--3">
+      <article class="bc-card bc-reveal">
+        <span class="bc-card-num">Cluster A</span>
+        <h3>Homework Assistance</h3>
+        <p>Text-to-speech, speech-to-text, step-by-step task breakdown, time management tools, distraction-free mode.</p>
+      </article>
+      <article class="bc-card bc-reveal">
+        <span class="bc-card-num">Cluster B</span>
+        <h3>Gamified Learning</h3>
+        <p>Interactive games, positive learning encouragement, memory focus, increasing attention span, the Homework Buddy.</p>
+      </article>
+      <article class="bc-card bc-reveal">
+        <span class="bc-card-num">Cluster C</span>
+        <h3>Visual Learning Aids</h3>
+        <p>Colour-coded texts, animated instructions, customisable fonts and text size, flowcharts.</p>
+      </article>
+      <article class="bc-card bc-reveal">
+        <span class="bc-card-num">Cluster D</span>
+        <h3>Customisation &amp; Accessibility</h3>
+        <p>Parent&ndash;tutor collaboration, offline mode, speech-based learning.</p>
+      </article>
+      <article class="bc-card bc-reveal">
+        <span class="bc-card-num">Cluster E</span>
+        <h3>Smart Progress Tracking</h3>
+        <p>Parent dashboard, tutor dashboard, AI-based learning, mood tracker.</p>
+      </article>
+      <article class="bc-card bc-reveal">
+        <span class="bc-card-num">Selected</span>
+        <h3>What made the cut</h3>
+        <p>Read-aloud + step-by-step guidance, visual word building, a choose-your-coach buddy, assignments by subject, badges &amp; leaderboards, and a parent progress view.</p>
+      </article>
+    </div>
+
+    <div class="bc-duo">
+      <figure class="bc-panelfig bc-reveal">
+        <div class="bc-panelwrap">
+          <img loading="lazy" decoding="async" src="assets/helpsters/screens/08.webp" width="1400" height="788" data-bc-lightbox="assets/helpsters/screens/08.webp" alt="Helpsters brainstorming board — ideas radiating from a lightbulb into gamified learning, visual aids, speech search, progress tracking and customisation">
+        </div>
+        <figcaption><b>Brainstorming</b><span>Eight directions from one bulb: assistance, gamification, visuals, speech, tracking, customisation, collaboration, consistency.</span></figcaption>
+      </figure>
+      <figure class="bc-panelfig bc-reveal">
+        <div class="bc-panelwrap">
+          <img loading="lazy" decoding="async" src="assets/helpsters/screens/09.webp" width="1400" height="788" data-bc-lightbox="assets/helpsters/screens/09.webp" alt="Helpsters affinity mapping board with five clusters: homework assistance, gamified learning, visual learning aids, customisation and accessibility, smart progress tracking">
+        </div>
+        <figcaption><b>Affinity mapping</b><span>Ideas grouped into five clusters &mdash; the shortlist the IA and screens were built from.</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="bc-sec-head bc-reveal" style="margin-top:72px">
+      <span class="bc-sec-num">07</span>
+      <div>
+        <p class="bc-eyebrow">Information Architecture &amp; Wireframing</p>
+        <h2>Two dashboards, <em>one welcome screen.</em></h2>
+        <p class="bc-sec-lede">The IA splits after the Welcome Screen into a child&rsquo;s Home Dashboard &mdash; profile settings, assignments, rewards &amp; progress, a relaxation &amp; break zone, and all assignments with learning tools &mdash; and a Parent/Teacher Dashboard with connected-child profiles, an assignment control panel and create-new-assignment flows.</p>
+      </div>
+    </div>
+
+    <figure class="bc-panelfig bc-reveal">
+      <div class="bc-panelwrap">
+        <img loading="lazy" decoding="async" src="assets/helpsters/screens/10.webp" width="1400" height="788" data-bc-lightbox="assets/helpsters/screens/10.webp" alt="Helpsters information architecture — Welcome Screen branching into child home dashboard and parent/teacher dashboard with their features">
+      </div>
+      <figcaption><b>Information architecture</b><span>Child view (assignments, rewards, relaxation zone, flashcards) beside the parent/teacher view (progress reports, communication, settings &amp; accessibility).</span></figcaption>
+    </figure>
+
+    <figure class="bc-panelfig bc-reveal">
+      <div class="bc-panelwrap">
+        <img loading="lazy" decoding="async" src="assets/helpsters/screens/11.webp" width="1400" height="788" data-bc-lightbox="assets/helpsters/screens/11.webp" alt="Helpsters low-fidelity wireframes — splash, onboarding, lesson steps, word building, rewards and profile screens in grey boxes">
+      </div>
+      <figcaption><b>Wireframes</b><span>Low-fidelity structure for splash, onboarding, lesson flow (&ldquo;Select the answer&rdquo;, &ldquo;Repeat the sound&rdquo;), rewards and profiles.</span></figcaption>
+    </figure>
+  </div>
+</section>
+<!-- ============ 06 · DESIGN SYSTEM ============ -->
+<section id="system" class="bc-section">
+  <div class="bc-container">
+    <div class="bc-sec-head bc-reveal">
+      <span class="bc-sec-num">08</span>
+      <div>
+        <p class="bc-eyebrow">Visual Identity &amp; Design System</p>
+        <h2>Monsters, colour-coding <em>&amp; friendly type.</em></h2>
+        <p class="bc-sec-lede">The style guide pairs a monster mood board with a candy colour system on a warm cream base. Typography sets Comic Sans for playful headings and Lexend for highly legible body text &mdash; readability first, playfulness everywhere else. Select any swatch to copy its hex.</p>
+      </div>
+    </div>
+
+    <figure class="bc-panelfig bc-panelfig--mid bc-reveal">
+      <div class="bc-panelwrap">
+        <img loading="lazy" decoding="async" src="assets/helpsters/screens/12.webp" width="1400" height="1342" data-bc-lightbox="assets/helpsters/screens/12.webp" alt="Helpsters style guide — mood board of monster characters, badges and playful kids app screens, with Comic Sans and Lexend typography">
+      </div>
+      <figcaption><b>Style guide &amp; mood board</b><span>Monster mascots, reward badges and bright kids-app references; Comic Sans headings with Lexend body text.</span></figcaption>
+    </figure>
+
+    <div class="bc-swatches bc-reveal" style="grid-template-columns:repeat(3,1fr)">
+      <div class="bc-swatch" data-bc-hex="#FFFAE6" role="button" tabindex="0" aria-label="Copy hex FFFAE6">
+        <div class="bc-swatch-chip" style="background:#FFFAE6"></div>
+        <div class="bc-swatch-body"><b>Cream &middot; Primary</b><span>#FFFAE6</span></div>
+      </div>
+      <div class="bc-swatch" data-bc-hex="#DC7BFF" role="button" tabindex="0" aria-label="Copy hex DC7BFF">
+        <div class="bc-swatch-chip" style="background:#DC7BFF"></div>
+        <div class="bc-swatch-body"><b>Grape</b><span>#DC7BFF</span></div>
+      </div>
+      <div class="bc-swatch" data-bc-hex="#FDB0B6" role="button" tabindex="0" aria-label="Copy hex FDB0B6">
+        <div class="bc-swatch-chip" style="background:#FDB0B6"></div>
+        <div class="bc-swatch-body"><b>Blush</b><span>#FDB0B6</span></div>
+      </div>
+      <div class="bc-swatch" data-bc-hex="#E96692" role="button" tabindex="0" aria-label="Copy hex E96692">
+        <div class="bc-swatch-chip" style="background:#E96692"></div>
+        <div class="bc-swatch-body"><b>Berry</b><span>#E96692</span></div>
+      </div>
+      <div class="bc-swatch" data-bc-hex="#D3F63A" role="button" tabindex="0" aria-label="Copy hex D3F63A">
+        <div class="bc-swatch-chip" style="background:#D3F63A"></div>
+        <div class="bc-swatch-body"><b>Lime</b><span>#D3F63A</span></div>
+      </div>
+      <div class="bc-swatch" data-bc-hex="#F6C456" role="button" tabindex="0" aria-label="Copy hex F6C456">
+        <div class="bc-swatch-chip" style="background:#F6C456"></div>
+        <div class="bc-swatch-body"><b>Marigold</b><span>#F6C456</span></div>
+      </div>
+      <div class="bc-swatch" data-bc-hex="#74D5FF" role="button" tabindex="0" aria-label="Copy hex 74D5FF">
+        <div class="bc-swatch-chip" style="background:#74D5FF"></div>
+        <div class="bc-swatch-body"><b>Sky</b><span>#74D5FF</span></div>
+      </div>
+      <div class="bc-swatch" data-bc-hex="#D93939" role="button" tabindex="0" aria-label="Copy hex D93939">
+        <div class="bc-swatch-chip" style="background:#D93939"></div>
+        <div class="bc-swatch-body"><b>Coral Red</b><span>#D93939</span></div>
+      </div>
+      <div class="bc-swatch" data-bc-hex="#000000" role="button" tabindex="0" aria-label="Copy hex 000000">
+        <div class="bc-swatch-chip" style="background:#000000"></div>
+        <div class="bc-swatch-body"><b>Ink</b><span>#000000</span></div>
+      </div>
+    </div>
+    <p class="bc-note bc-reveal" id="bcSwatchFeedback" style="margin-top:0">Select any swatch to copy its hex value. White #FFFFFF carries the screens themselves.</p>
+
+    <div class="bc-card-grid" style="margin-top:36px">
+      <article class="bc-card bc-reveal">
+        <h3>Colour as coding</h3>
+        <p>Subjects, coaches and states each get their own colour &mdash; purple Finn, blue Max, pink Luna &mdash; so a child can navigate by colour before they can navigate by text. That is the &ldquo;colour-coded texts&rdquo; cluster from affinity mapping, made literal.</p>
+      </article>
+      <article class="bc-card bc-reveal">
+        <h3>Type for the task</h3>
+        <p>Comic Sans brings the playful, hand-drawn headings; Lexend carries instructions and lesson text, chosen for legibility. Font and audio preferences sit in the child&rsquo;s profile settings in the IA.</p>
+      </article>
+    </div>
+
+    <figure class="bc-panelfig bc-reveal">
+      <div class="bc-panelwrap">
+        <img loading="lazy" decoding="async" src="assets/helpsters/screens/13.webp" width="1400" height="876" data-bc-lightbox="assets/helpsters/screens/13.webp" alt="Helpsters colour palette board — cream primary with purple, pink, magenta, lime, marigold, sky and red secondary colours">
+      </div>
+      <figcaption><b>Colour palette</b><span>Cream #FFFAE6 as the primary canvas; seven secondary colours plus red, black and white.</span></figcaption>
+    </figure>
+
+    <figure class="bc-panelfig bc-reveal">
+      <div class="bc-panelwrap">
+        <img loading="lazy" decoding="async" src="assets/helpsters/screens/14.webp" width="1400" height="876" data-bc-lightbox="assets/helpsters/screens/14.webp" alt="Helpsters components board — monster coach cards Finn, Luna, Max and Zappy, eyes, arms, number tiles and progress elements">
+      </div>
+      <figcaption><b>Components &amp; coaches</b><span>Reusable monster parts and coach cards &mdash; Finn, Luna, Max and Zappy &mdash; that follow the child through every lesson.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 07 · FINAL UI ============ -->
+<section id="screens" class="bc-section bc-section--tint">
+  <div class="bc-container">
+    <div class="bc-sec-head bc-reveal">
+      <span class="bc-sec-num">09</span>
+      <div>
+        <p class="bc-eyebrow">Final UI &amp; Product Experience</p>
+        <h2>Five flows, <em>one friendly monster.</em></h2>
+        <p class="bc-sec-lede">The complete UI board, exactly as designed &mdash; splash screens, onboarding, login &amp; set-up, personalised home and assignments, word-building lessons, and the emotion/motivation moments that turn mistakes into encouragement. Select the board to view it larger.</p>
+      </div>
+    </div>
+
+    <div class="bc-flow bc-reveal">
+      <div class="bc-flow-step"><b>01</b>Splash screens</div><span class="bc-flow-arrow">&rarr;</span>
+      <div class="bc-flow-step"><b>02</b>Onboarding</div><span class="bc-flow-arrow">&rarr;</span>
+      <div class="bc-flow-step"><b>03</b>Login &amp; set-up</div><span class="bc-flow-arrow">&rarr;</span>
+      <div class="bc-flow-step"><b>04</b>Choose your coach</div><span class="bc-flow-arrow">&rarr;</span>
+      <div class="bc-flow-step"><b>05</b>Assignments</div><span class="bc-flow-arrow">&rarr;</span>
+      <div class="bc-flow-step"><b>06</b>Rewards</div>
+    </div>
+
+    <figure class="bc-panelfig bc-panelfig--tall bc-reveal">
+      <div class="bc-panelwrap">
+        <img loading="lazy" decoding="async" src="assets/helpsters/screens/15.webp" width="1400" height="4067" data-bc-lightbox="assets/helpsters/screens/15.webp" alt="Helpsters UI screens board — splash screens, onboarding, login and set-up, choose your coach, personalised home with subjects and leaderboard, assignment word building, and emotion and motivation screens">
+      </div>
+      <figcaption><b>UI screens &mdash; the full board</b><span>Splash &rarr; Onboarding &rarr; Login / Set up &rarr; Personalisation &rarr; Assignment &rarr; Emotion / Motivation.</span></figcaption>
+    </figure>
+
+    <div class="bc-card-grid" style="margin-top:44px">
+      <article class="bc-card bc-reveal">
+        <span class="bc-card-num">Flow 01&ndash;02</span>
+        <h3>Splash &amp; onboarding</h3>
+        <p>&ldquo;Hi &mdash; We are Helpsters, your homework buddy.&rdquo; Big monster faces first, words second: extra practice, progress tracking and rewards; &ldquo;Just scan your homework, and Helpster will help you solve it!&rdquo;; and a parent opt-in to stay updated on progress.</p>
+      </article>
+      <article class="bc-card bc-reveal">
+        <span class="bc-card-num">Flow 03</span>
+        <h3>Login, set-up &amp; choose your coach</h3>
+        <p>A short learner profile (name, age, class, language preference), sign-in, then <b>&ldquo;Choose Your Coach&rdquo;</b> &mdash; Finn the curious one and friends become the child&rsquo;s companion through every lesson.</p>
+      </article>
+      <article class="bc-card bc-reveal">
+        <span class="bc-card-num">Flow 04</span>
+        <h3>Personalisation</h3>
+        <p>Home greets the learner by name, surfaces &ldquo;Let AI Monster help you&rdquo; and practice time, and files assignments by subject &mdash; English, Maths, EVS, Hindi. Leaderboard, achievements (monthly badges) and a profile with streaks and XP keep motivation visible.</p>
+      </article>
+      <article class="bc-card bc-reveal">
+        <span class="bc-card-num">Flow 05</span>
+        <h3>Assignment &amp; emotion</h3>
+        <p>Lessons are visual and stepwise: select the answer (4+3), build words letter by letter (B-A-T, C-A-T) with pictures. Encouragement is designed in &mdash; &ldquo;Tap on the word to learn pronunciation&rdquo;, &ldquo;Oops! Try Again&rdquo;, &ldquo;Yayyyy!!! Perfect lesson!&rdquo; and a congratulatory achievement medal.</p>
+      </article>
+    </div>
+  </div>
+</section>
+<!-- ============ 08 · PROTOTYPE & REFLECTION ============ -->
+<section id="reflection" class="bc-section">
+  <div class="bc-container">
+    <div class="bc-sec-head bc-reveal">
+      <span class="bc-sec-num">10</span>
+      <div>
+        <p class="bc-eyebrow">Prototype &amp; Reflection</p>
+        <h2>Try it, then <em>what I&rsquo;d push further.</em></h2>
+        <p class="bc-sec-lede">The screens above are linked into a clickable Figma prototype. Helpsters is presented here from its designed board and screens &mdash; the honest next step is validation with dyslexic children, parents and educators.</p>
+      </div>
+    </div>
+
+    <figure class="bc-panelfig bc-panelfig--mid bc-reveal">
+      <div class="bc-panelwrap">
+        <img loading="lazy" decoding="async" src="assets/helpsters/screens/16.webp" width="1400" height="876" data-bc-lightbox="assets/helpsters/screens/16.webp" alt="Helpsters prototyping board with the Figma prototype link and a QR code to scan">
+      </div>
+      <figcaption><b>Prototyping</b><span>The clickable Figma prototype, linked and QR-coded on the original board.</span></figcaption>
+    </figure>
+
+    <div class="bc-reveal" style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:40px">
+      <a class="bc-btn bc-btn--dark" href="https://www.figma.com/proto/2r7CCszKI8jPxCZqKvGGdT/Design-Studio-2?page-id=665%3A2647&node-id=665-6588&viewport=469%2C55%2C0.09&t=dVvpIFxmYwqAHHv-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=665%3A6588&show-proto-sidebar=1" target="_blank" rel="noopener noreferrer">Open the Figma prototype &#8599;</a>
+      <a class="bc-btn bc-btn--ghost" href="https://www.behance.net/gallery/227347757/Homework-helping-app-for-Kids" target="_blank" rel="noopener noreferrer">Original Behance board &#8599;</a>
+    </div>
+
+    <div class="bc-ref-grid">
+      <article class="bc-ref-card bc-reveal">
+        <h3>What worked</h3>
+        <ul class="bc-ref-list">
+          <li><b>Research shaped features directly</b> &mdash; text-to-speech, visual aids, step-by-step guides and gamification came from the five insights, not from assumptions.</li>
+          <li><b>Motivation designed as a core loop</b> &mdash; coaches, badges, leaderboards and gentle &ldquo;Oops! Try Again&rdquo; states keep encouragement at every step.</li>
+          <li><b>Two-audience IA</b> &mdash; the child&rsquo;s playful dashboard and the parent/teacher dashboard both have a clear home from the first sitemap.</li>
+          <li><b>Colour-coding as navigation</b> &mdash; subjects and coaches are identifiable by colour before they are readable as text.</li>
+        </ul>
+      </article>
+      <article class="bc-ref-card bc-reveal">
+        <h3>What I&rsquo;d explore next</h3>
+        <ul class="bc-ref-list">
+          <li><b>Validate with real families</b> &mdash; the research itself warned effectiveness varies by child; testing which aids help whom is the honest next step.</li>
+          <li><b>Deeper customisation</b> &mdash; font/audio preferences from the IA, and the offline mode and parent&ndash;tutor collaboration from affinity mapping.</li>
+          <li><b>Relaxation &amp; break zone</b> &mdash; breathing exercises, short stories and fun games already sit in the IA, waiting for their screens.</li>
+          <li><b>Scan-to-solve depth</b> &mdash; the onboarding promise (&ldquo;scan your homework&rdquo;) deserves a full flow of its own.</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="bc-closing bc-reveal" style="margin-top:44px">
+      <p class="bc-closing-text">&ldquo;Making homework feel less overwhelming and more engaging &mdash; one small, monster-led step at a time.&rdquo;</p>
+      <figure class="bc-panelfig bc-panelfig--mid" style="text-align:left;margin-bottom:28px">
+        <div class="bc-panelwrap">
+          <img loading="lazy" decoding="async" src="assets/helpsters/screens/17.webp" width="1400" height="788" data-bc-lightbox="assets/helpsters/screens/17.webp" alt="Helpsters thank-you board — Thankyou! Saihaj Dheer, with the five monster coaches Finn, Luna, Max, Zappy lined up below">
+        </div>
+        <figcaption><b>Thank you</b><span>Saihaj Dheer &mdash; with Finn, Luna, Max and Zappy, the coaches.</span></figcaption>
+      </figure>
+      <div class="bc-closing-actions">
+        <a class="bc-btn bc-btn--dark" href="eventastic_case_study.html">Next project: Eventastic &rarr;</a>
+        <a class="bc-btn bc-btn--ghost" href="#overview">Back to top &uarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="bc-footer">
+  <div class="bc-container bc-footer-inner">
+    <span>Helpsters &mdash; UX case study</span>
+    <span>Designed by Saihaj Dheer</span>
+    <a href="index.html">saihajdheer.vercel.app</a>
+  </div>
+</footer>
+
+<div class="bc-lightbox" id="bcLightbox" hidden role="dialog" aria-modal="true" aria-label="Panel preview">
+  <button type="button" class="bc-lightbox-close" aria-label="Close preview">&times;</button>
+  <div class="bc-lightbox-inner">
+    <img class="bc-lightbox-img" src="" alt="">
+    <p class="bc-lightbox-caption"></p>
+  </div>
+</div>
+
+</body>
+</html>

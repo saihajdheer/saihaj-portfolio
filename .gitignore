@@ -15,3 +15,8 @@ assets/edge-profile/
 
 .vercel
 .env*
+
+# Behance research originals (web-optimized derivatives live in screens/)
+assets/helpsters/raw/
+assets/eventastic/raw/
+assets/asmun/raw/

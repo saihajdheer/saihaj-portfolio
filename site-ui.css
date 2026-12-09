@@ -557,8 +557,8 @@ html.sd-loader-skip #main {
 
 /* Hero headline + Selected Work / Take a Memory / Playground use the
    "I'm Saihaj Dheer" heading treatment (#about .about-intro-name in
-   style.css). Only the important words are highlighted. */
-.hero-title h1,
+   style.css). Only the important words are highlighted. The hero
+   headline runs a smaller size so it sits quietly above the scene. */
 .pb-title h2,
 .pg-header h2 {
   font-family: 'Inter Tight', 'Inter', sans-serif !important;
@@ -569,6 +569,15 @@ html.sd-loader-skip #main {
   line-height: 1.02 !important;
 }
 
+.hero-title h1 {
+  font-family: 'Inter Tight', 'Inter', sans-serif !important;
+  font-style: normal !important;
+  font-size: clamp(28px, 3vw, 44px) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.03em !important;
+  line-height: 1.05 !important;
+}
+
 .hero-title h1 .pk {
   font-family: inherit !important;
   font-style: normal !important;
@@ -577,7 +586,11 @@ html.sd-loader-skip #main {
 }
 
 @media (max-width: 768px) {
-  .hero-title h1,
+  .hero-title h1 {
+    font-size: 29px !important;
+    letter-spacing: -0.025em !important;
+    line-height: 1.08 !important;
+  }
   .pb-title h2,
   .pg-header h2 {
     font-size: 36px !important;
