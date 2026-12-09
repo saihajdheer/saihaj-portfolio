@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SaathiCare — Care Feels Better Together | Case Study</title>
+<meta name="description" content="SaathiCare is a mobile elder-care coordination experience — medications, care tasks, appointments, medical records and a family care circle in one calm place. A UX case study by Saihaj Dheer.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Inter+Tight:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;900&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Gurmukhi:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site-ui.css">
+<link rel="stylesheet" href="saathicare.css">
+<script src="site-ui.js" defer></script>
+<script src="saathicare.js" defer></script>
+</head>
+<body class="sd-has-nav sd-case-study saathicare-body">
+<a href="index.html#projects" class="back-btn">← Back to Portfolio</a>
+
+<div class="sc-subnav" role="navigation" aria-label="SaathiCare case study sections">
+  <div class="sc-subnav-inner">
+    <a href="#overview" class="sc-subnav-link" data-sc-section="overview">Overview</a>
+    <a href="#problem" class="sc-subnav-link" data-sc-section="problem">Problem</a>
+    <a href="#solution" class="sc-subnav-link" data-sc-section="solution">Solution</a>
+    <a href="#records" class="sc-subnav-link" data-sc-section="records">Records &amp; Visits</a>
+    <a href="#family" class="sc-subnav-link" data-sc-section="family">Family</a>
+    <a href="#system" class="sc-subnav-link" data-sc-section="system">Design System</a>
+    <a href="#screens" class="sc-subnav-link" data-sc-section="screens">Final Screens</a>
+    <a href="#reflection" class="sc-subnav-link" data-sc-section="reflection">Reflection</a>
+  </div>
+  <div class="sc-progress" aria-hidden="true"><span id="scProgressBar"></span></div>
+</div>
+
+<!-- ============ 01 · HERO / OVERVIEW ============ -->
+<header id="overview" class="sc-hero sc-section">
+  <div class="sc-container">
+    <div class="sc-hero-grid">
+      <div class="sc-reveal">
+        <p class="sc-eyebrow">UX Case Study · Elder Care</p>
+        <h1 class="sc-title">Care feels better <em>together.</em></h1>
+        <p class="sc-hero-sub">“Keep your loved one's care organised, connected and close — all in one place.”</p>
+        <p class="sc-hero-intro">SaathiCare is a mobile care-coordination experience for families looking after an older parent at home. One shared view of the day — medicines, care tasks, appointments, medical records and who in the family is on what — so nothing depends on one person's memory or chat history.</p>
+        <div class="sc-hero-actions">
+          <a class="sc-btn sc-btn--dark" href="#screens">View the screens ↓</a>
+          <a class="sc-btn sc-btn--ghost" href="index.html#projects">← All projects</a>
+        </div>
+        <ul class="sc-chip-row">
+          <li>Medications &amp; doses</li>
+          <li>Daily care tasks</li>
+          <li>Appointments</li>
+          <li>Medical records</li>
+          <li>Family handover</li>
+        </ul>
+      </div>
+      <div class="sc-hero-phones sc-reveal" aria-label="SaathiCare onboarding and home screens">
+        <div class="sc-hero-phonewrap sc-hero-phonewrap--front">
+          <img class="sc-phone-img" src="assets/saathicare/screens/onboarding.jpg" alt="SaathiCare onboarding screen with an elderly man and his daughter smiling together — Care feels better together">
+        </div>
+        <div class="sc-hero-phonewrap sc-hero-phonewrap--right">
+          <img class="sc-phone-img" src="assets/saathicare/screens/home.jpg" alt="SaathiCare home dashboard greeting Khushi, showing Mr. Sharma's profile, today's care progress and the next pending dose">
+        </div>
+      </div>
+    </div>
+
+    <div class="sc-overview sc-reveal">
+      <div class="sc-ov-card">
+        <span class="sc-ov-label">Role</span>
+        <p>UX / UI Design<small>End-to-end mobile app screens</small></p>
+      </div>
+      <div class="sc-ov-card">
+        <span class="sc-ov-label">Category</span>
+        <p>Elder care<small>Family care coordination</small></p>
+      </div>
+      <div class="sc-ov-card">
+        <span class="sc-ov-label">Platform</span>
+        <p>Mobile app<small>Five-tab navigation</small></p>
+      </div>
+      <div class="sc-ov-card">
+        <span class="sc-ov-label">Care circle</span>
+        <p>Khushi · Amit · Raj<small>Daughter, son &amp; brother — one patient</small></p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ 02 · PROBLEM ============ -->
+<section id="problem" class="sc-section">
+  <div class="sc-container">
+    <div class="sc-sec-head sc-reveal">
+      <span class="sc-sec-num">02</span>
+      <div>
+        <p class="sc-eyebrow">Problem Identification</p>
+        <h2>Care was everywhere. <em>Nothing remembered it.</em></h2>
+        <p class="sc-sec-lede">Looking after a parent at home means remembering dozens of small things every day — and that memory usually lives with one person. When they are busy, travelling or simply tired, the details scatter across calls, chats and camera rolls.</p>
+      </div>
+    </div>
+
+    <blockquote class="sc-pullquote sc-reveal">
+      <p>“Dad's morning dose, the cardiology visit and the last blood report — three people knew three different pieces, in three different apps.”</p>
+      <cite>The everyday reality this concept is designed for</cite>
+    </blockquote>
+
+    <div class="sc-card-grid">
+      <article class="sc-card sc-reveal">
+        <span class="sc-card-num">01</span>
+        <h3>Doses live in memory &amp; chats</h3>
+        <p>Reminders get buried in family chats, and nobody can tell at a glance whether a dose was taken, is still pending, or was missed. The primary caregiver carries the whole schedule in their head.</p>
+      </article>
+      <article class="sc-card sc-reveal">
+        <span class="sc-card-num">02</span>
+        <h3>Appointments are easy to miss</h3>
+        <p>A visit is more than a date — it is a doctor, a hospital, a floor, a time, and who is accompanying him. Those details usually live across calls and forwarded messages, revealed too late.</p>
+      </article>
+      <article class="sc-card sc-reveal">
+        <span class="sc-card-num">03</span>
+        <h3>Reports are buried on phones</h3>
+        <p>Prescriptions and lab reports end up in camera rolls and download folders. At the clinic, finding the right report takes longer than the conversation it was meant to support.</p>
+      </article>
+      <article class="sc-card sc-reveal">
+        <span class="sc-card-num">04</span>
+        <h3>Nobody knows who did what</h3>
+        <p>One sibling completes a morning task, another repeats it — or nobody does. Without a shared record of responsibilities and handovers, family care becomes duplicated effort and quiet blame.</p>
+      </article>
+    </div>
+
+    <div class="sc-problem-statement sc-reveal">
+      <span class="sc-ps-label">Problem Statement</span>
+      <p>How might we give one family a single, calm view of an elder's day — medicines, tasks, visits and records — so anyone in the circle can see what is done, what is next, and who is on it?</p>
+    </div>
+  </div>
+</section>
+<!-- ============ 03 · SOLUTION ============ -->
+<section id="solution" class="sc-section sc-section--tint">
+  <div class="sc-container">
+    <div class="sc-sec-head sc-reveal">
+      <span class="sc-sec-num">03</span>
+      <div>
+        <p class="sc-eyebrow">The Solution</p>
+        <h2>One calm view of <em>Dad's day.</em></h2>
+        <p class="sc-sec-lede">SaathiCare organises everything around today. Home opens with a greeting, the patient, today's progress and the next pending dose — the three things a family actually checks, in the first three seconds.</p>
+      </div>
+    </div>
+
+    <div class="sc-feature sc-reveal">
+      <div class="sc-shot-wrap">
+        <img class="sc-shot" loading="lazy" src="assets/saathicare/screens/home.jpg" alt="SaathiCare home screen: Good Morning Khushi, Mr. Sharma's profile, Today's Care progress and an up-next Metformin dose with Taken, Pending, Missed and Skipped states">
+      </div>
+      <div class="sc-feature-copy">
+        <p class="sc-f-kicker">Home · Today's Care</p>
+        <h3>“Good morning, Khushi — here's Dad's day.”</h3>
+        <p>The dashboard answers <b>who, how far, and what's next</b> before anything else. The patient sits at the top with a switcher for families caring for more than one elder, and today's progress is always visible.</p>
+        <ul class="sc-points">
+          <li><b>Today's Care progress</b> — tasks completed, tasks remaining, one calm progress bar.</li>
+          <li><b>Up next, pending</b> — the next dose front and centre, with <b>Taken · Pending · Missed · Skipped</b> states anyone can set.</li>
+          <li><b>Quick access</b> — Medications and Appointments one tap away, because those are the two things checked most.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sc-feature sc-feature--flip sc-reveal">
+      <div class="sc-shot-wrap">
+        <img class="sc-shot" loading="lazy" src="assets/saathicare/screens/care-tasks.jpg" alt="SaathiCare Care Tasks screen with daily overview counts, a week strip, task categories and today's task checklist">
+      </div>
+      <div class="sc-feature-copy">
+        <p class="sc-f-kicker">Care Tasks</p>
+        <h3>Daily care as a gentle checklist</h3>
+        <p>Care is broken into the day's small jobs and shown as a checklist the whole family can see — <b>completed, pending, or awaiting confirmation</b> — instead of living in one person's memory.</p>
+        <ul class="sc-points">
+          <li><b>Daily overview</b> — today's counts at the top, scheduled tasks for the day called out.</li>
+          <li><b>Categories that match real care</b> — All, Medication, Meals &amp; hydration, Health checks.</li>
+          <li><b>Recurring tasks</b> — the rhythm of care (morning dose, lunch, walks) set once, repeated daily.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sc-feature sc-reveal">
+      <div class="sc-shot-wrap">
+        <img class="sc-shot" loading="lazy" src="assets/saathicare/screens/medications.jpg" alt="SaathiCare Medications screen with today's medication summary, a week strip and the morning schedule showing Metformin 500 mg as taken">
+      </div>
+      <div class="sc-feature-copy">
+        <p class="sc-f-kicker">Medications</p>
+        <h3>Every dose, accounted for</h3>
+        <p>Medicines get their own first-class screen because a missed dose is where elder care quietly goes wrong. The schedule is grouped by time of day and <b>names who is responsible</b> for each dose.</p>
+        <ul class="sc-points">
+          <li><b>Today's medications</b> — confirmed taken, upcoming, and awaiting confirmation, counted honestly.</li>
+          <li><b>A schedule by the day's rhythm</b> — “Metformin 500 mg · 8:00 AM · after breakfast · responsible: Khushi”.</li>
+          <li><b>Missed is a state, not a failure</b> — families mark what actually happened instead of hiding it.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sc-signals sc-reveal">
+      <div class="sc-signal">
+        <span class="sc-signal-num">4</span>
+        <h3>Dose states</h3>
+        <p>Taken · Pending · Missed · Skipped — reality, recorded without judgement.</p>
+      </div>
+      <div class="sc-signal">
+        <span class="sc-signal-num">2 / 4</span>
+        <h3>Today's care</h3>
+        <p>Tasks completed shown on Home, so progress is visible to the whole circle.</p>
+      </div>
+      <div class="sc-signal">
+        <span class="sc-signal-num">5</span>
+        <h3>Tab destinations</h3>
+        <p>Home · Care · Records · Family · Profile — the whole day, five doors.</p>
+      </div>
+      <div class="sc-signal">
+        <span class="sc-signal-num">3 unread</span>
+        <h3>Care updates</h3>
+        <p>The morning notification feed leads with what changed overnight.</p>
+      </div>
+    </div>
+    <p class="sc-note sc-reveal"><b>An honest note:</b> the figures above are read from the screens themselves — they describe what the product surfaces, not measured outcomes. SaathiCare is presented here as a designed product experience, not as a tested or launched service.</p>
+  </div>
+</section>
+
+<!-- ============ 04 · RECORDS, VISITS & UPDATES ============ -->
+<section id="records" class="sc-section">
+  <div class="sc-container">
+    <div class="sc-sec-head sc-reveal">
+      <span class="sc-sec-num">04</span>
+      <div>
+        <p class="sc-eyebrow">Records, Visits &amp; Updates</p>
+        <h2>Everything medical, <em>findable in seconds.</em></h2>
+        <p class="sc-sec-lede">Records organised the way they actually arrive — by type, newest first — plus the visit details and family updates that used to hide in chats.</p>
+      </div>
+    </div>
+
+    <div class="sc-feature sc-reveal">
+      <div class="sc-shot-wrap">
+        <img class="sc-shot" loading="lazy" src="assets/saathicare/screens/records.jpg" alt="SaathiCare Medical Records screen with search, categories for prescriptions, lab reports, scan reports and discharge summaries, and recent documents">
+      </div>
+      <div class="sc-feature-copy">
+        <p class="sc-f-kicker">Medical Records</p>
+        <h3>Reports by type, newest first</h3>
+        <p>Instead of a camera roll, records are filed into the four kinds of paper families actually collect — <b>prescriptions, lab reports, scan reports and discharge summaries</b> — with a chronological list of recent documents on top.</p>
+        <ul class="sc-points">
+          <li><b>Search first</b> — “reports, prescriptions…” are one query away at the clinic desk.</li>
+          <li><b>Recent documents</b> — Complete Blood Count and Blood Sugar Report, previewable in one tap.</li>
+          <li><b>Upload is a primary action</b> — whoever receives a report files it for everyone, immediately.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sc-feature sc-feature--flip sc-reveal">
+      <div class="sc-shot-wrap">
+        <img class="sc-shot" loading="lazy" src="assets/saathicare/screens/health-info.jpg" alt="SaathiCare Health Information screen with Mr. Sharma's personal information, emergency contact, blood group, conditions and penicillin allergy">
+      </div>
+      <div class="sc-feature-copy">
+        <p class="sc-f-kicker">Health Information</p>
+        <h3>One screen that answers the clinic</h3>
+        <p>The patient profile collects what is asked at every reception desk and emergency: <b>blood group, emergency contact, address, conditions and allergies</b> — here, Type 2 Diabetes, Hypertension and a penicillin allergy.</p>
+        <ul class="sc-points">
+          <li><b>Personal information</b> — date of birth, gender, blood group, emergency contact, address.</li>
+          <li><b>Clinical background</b> — known conditions and allergies, impossible to miss.</li>
+          <li><b>Current medications</b> — the same schedule the family manages every day, kept in sync.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sc-feature sc-reveal">
+      <div class="sc-shot-wrap">
+        <img class="sc-shot" loading="lazy" src="assets/saathicare/screens/appointments.jpg" alt="SaathiCare Appointments screen with a November 2026 calendar and an upcoming cardiology visit with Dr. Mehta at City Hospital, assigned to Amit">
+      </div>
+      <div class="sc-feature-copy">
+        <p class="sc-f-kicker">Appointments</p>
+        <h3>The visit, with everything attached</h3>
+        <p>A month calendar marks scheduled days, and the next visit carries <b>doctor, department, hospital, time, where in the building, and who is accompanying</b> — the details that usually surface in the car on the way.</p>
+        <ul class="sc-points">
+          <li><b>Calendar first</b> — scheduled days are dotted at a glance, month by month.</li>
+          <li><b>Upcoming visits</b> — “Dr. Mehta · Cardiology · City Hospital · 21 November, 10:30 AM · Heart Centre, 2nd Floor · Assigned to: Amit”.</li>
+          <li><b>One-tap add</b> — new appointments enter the shared calendar, not one phone.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sc-feature sc-feature--flip sc-reveal">
+      <div class="sc-shot-wrap">
+        <img class="sc-shot" loading="lazy" src="assets/saathicare/screens/notifications.jpg" alt="SaathiCare Notifications screen grouped by Today and Earlier, with a medication reminder, a new lab report from Amit, tomorrow's appointment and a family handover note">
+      </div>
+      <div class="sc-feature-copy">
+        <p class="sc-f-kicker">Notifications</p>
+        <h3>Updates the whole family can read</h3>
+        <p>Notifications behave like a shared family feed, not a private alarm: doses due, reports uploaded, visits tomorrow, tasks completed, handover notes — <b>grouped by day and filterable by type</b>.</p>
+        <ul class="sc-points">
+          <li><b>Today / Earlier</b> — the overnight changes lead, unread count up front.</li>
+          <li><b>Filters by kind</b> — Medications, Appointments, Family Updates.</li>
+          <li><b>Handover notes included</b> — “Raj shared an update for the next caregiver”, preserved in the feed.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============ 05 · FAMILY CARE CIRCLE ============ -->
+<section id="family" class="sc-section sc-section--tint">
+  <div class="sc-container">
+    <div class="sc-sec-head sc-reveal">
+      <span class="sc-sec-num">05</span>
+      <div>
+        <p class="sc-eyebrow">Family Care Circle</p>
+        <h2>Care works better <em>together.</em></h2>
+        <p class="sc-sec-lede">The Family tab turns “someone should do it” into a named person, a named task and a visible status. Access is managed by the primary caregiver, so the circle stays small, trusted and clear.</p>
+      </div>
+    </div>
+
+    <div class="sc-family-grid">
+      <article class="sc-member sc-reveal">
+        <div class="sc-member-avatar">K</div>
+        <h3>Khushi</h3>
+        <p class="sc-member-role">Daughter · Primary Caregiver</p>
+        <p>Available today. Owns the morning medication and the overall plan — the person the app greets first, because the plan usually runs through her.</p>
+      </article>
+      <article class="sc-member sc-reveal">
+        <div class="sc-member-avatar">A</div>
+        <h3>Amit</h3>
+        <p class="sc-member-role">Son · Caregiver</p>
+        <p>Available after 6 PM. Covers the blood pressure check and upload duty — evenings and reports run through him.</p>
+      </article>
+      <article class="sc-member sc-reveal">
+        <div class="sc-member-avatar">R</div>
+        <h3>Raj</h3>
+        <p class="sc-member-role">Brother · Co-caregiver</p>
+        <p>Away until Friday. Still part of the circle for lunch and hydration today, and leaves the handover note for whoever is next.</p>
+      </article>
+    </div>
+
+    <div class="sc-feature sc-reveal" style="margin-top:64px">
+      <div class="sc-shot-wrap">
+        <img class="sc-shot" loading="lazy" src="assets/saathicare/screens/family-care.jpg" alt="SaathiCare Family Care screen with the Family Care Circle — Khushi, Amit and Raj — and today's responsibilities assigned to family with statuses">
+      </div>
+      <div class="sc-feature-copy">
+        <p class="sc-f-kicker">Assigned to Family</p>
+        <h3>Who's on it, in plain sight</h3>
+        <p>Each responsibility carries a name, a due time and a status — <b>Morning medication (Khushi, 8:00 AM, Completed)</b>, <b>Blood pressure check (Amit, 10:00 AM, Pending)</b>, <b>Lunch and hydration (Raj, 1:00 PM, Awaiting)</b>.</p>
+        <ul class="sc-points">
+          <li><b>Availability is visible</b> — nobody assigns the 8 AM dose to the person who starts work at 8.</li>
+          <li><b>Invite Member</b> — the circle grows by invitation from the primary caregiver, not by accident.</li>
+          <li><b>Handover is a feature</b> — notes for the next caregiver live in the same feed as doses and reports.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 · DESIGN SYSTEM ============ -->
+<section id="system" class="sc-section">
+  <div class="sc-container">
+    <div class="sc-sec-head sc-reveal">
+      <span class="sc-sec-num">06</span>
+      <div>
+        <p class="sc-eyebrow">Visual Identity &amp; Design System</p>
+        <h2>Calm, clinical, <em>unmistakably blue.</em></h2>
+        <p class="sc-sec-lede">A single trustworthy blue carries the product — deep enough for headers and patient identity, bright enough for progress and action. Everything else stays white, grey and quiet. Select any swatch to copy its hex.</p>
+      </div>
+    </div>
+
+    <div class="sc-swatches sc-reveal">
+      <div class="sc-swatch" data-sc-hex="#123C57" role="button" tabindex="0" aria-label="Copy hex 123C57">
+        <div class="sc-swatch-chip" style="background:#123C57"></div>
+        <div class="sc-swatch-body"><b>Deep</b><span>#123C57</span></div>
+      </div>
+      <div class="sc-swatch" data-sc-hex="#146C9C" role="button" tabindex="0" aria-label="Copy hex 146C9C">
+        <div class="sc-swatch-chip" style="background:#146C9C"></div>
+        <div class="sc-swatch-body"><b>Primary</b><span>#146C9C</span></div>
+      </div>
+      <div class="sc-swatch" data-sc-hex="#1B8AC4" role="button" tabindex="0" aria-label="Copy hex 1B8AC4">
+        <div class="sc-swatch-chip" style="background:#1B8AC4"></div>
+        <div class="sc-swatch-body"><b>Bright</b><span>#1B8AC4</span></div>
+      </div>
+      <div class="sc-swatch" data-sc-hex="#F2F7FA" role="button" tabindex="0" aria-label="Copy hex F2F7FA">
+        <div class="sc-swatch-chip" style="background:#F2F7FA"></div>
+        <div class="sc-swatch-body"><b>Mist</b><span>#F2F7FA</span></div>
+      </div>
+      <div class="sc-swatch" data-sc-hex="#171717" role="button" tabindex="0" aria-label="Copy hex 171717">
+        <div class="sc-swatch-chip" style="background:#171717"></div>
+        <div class="sc-swatch-body"><b>Ink</b><span>#171717</span></div>
+      </div>
+    </div>
+    <p class="sc-note sc-reveal" id="scSwatchFeedback" style="margin-top:0">Select any swatch to copy its hex value.</p>
+
+    <div class="sc-card-grid" style="margin-top:36px">
+      <article class="sc-card sc-reveal">
+        <h3>Navigation: five doors, always visible</h3>
+        <p style="margin-bottom:18px">Home · Care · Records · Family · Profile stay pinned at the bottom with large icons and labels — reachable one-handed, readable at a glance, identical on every screen.</p>
+        <div class="sc-navrow">
+          <span class="sc-navpill is-on">⌂ Home</span>
+          <span class="sc-navpill">♡ Care</span>
+          <span class="sc-navpill">▤ Records</span>
+          <span class="sc-navpill">👥 Family</span>
+          <span class="sc-navpill">○ Profile</span>
+        </div>
+      </article>
+      <article class="sc-card sc-reveal">
+        <h3>Status is written, not just coloured</h3>
+        <p>Dose and task states — Taken, Pending, Missed, Skipped, Completed, Awaiting confirmation — are always labelled in text. Colour supports the words; it never replaces them, so a state survives a glance, a reflex or colour-vision difference.</p>
+      </article>
+      <article class="sc-card sc-reveal">
+        <h3>Legible for older eyes and busy hands</h3>
+        <p>Large headings, generous line-height and soft card surfaces keep clinical information calm. The patient is named on every screen (the switcher card), so the family never has to ask “whose records am I looking at?”</p>
+      </article>
+      <article class="sc-card sc-reveal">
+        <h3>Today first, archive second</h3>
+        <p>Every screen leads with the present — today's care, next dose, upcoming visit, recent documents — and files the past underneath. Care is a daily rhythm, so the interface is one too.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 07 · FINAL SCREENS ============ -->
+<section id="screens" class="sc-section sc-section--tint">
+  <div class="sc-container">
+    <div class="sc-sec-head sc-reveal">
+      <span class="sc-sec-num">07</span>
+      <div>
+        <p class="sc-eyebrow">Final UI &amp; Product Experience</p>
+        <h2>Nine screens, <em>one shared day.</em></h2>
+        <p class="sc-sec-lede">The complete SaathiCare screen set, exactly as designed — select any screen to view it larger.</p>
+      </div>
+    </div>
+
+    <div class="sc-gallery">
+      <figure class="sc-reveal">
+        <div class="sc-g-imgwrap"><img loading="lazy" src="assets/saathicare/screens/onboarding.jpg" data-sc-lightbox="assets/saathicare/screens/onboarding.jpg" alt="SaathiCare onboarding screen — Care feels better together, with Get Started"></div>
+        <figcaption><b>Onboarding</b><span>The promise in one screen: organised, connected and close — all in one place.</span></figcaption>
+      </figure>
+      <figure class="sc-reveal">
+        <div class="sc-g-imgwrap"><img loading="lazy" src="assets/saathicare/screens/home.jpg" data-sc-lightbox="assets/saathicare/screens/home.jpg" alt="SaathiCare home dashboard with today's care progress and the next pending dose"></div>
+        <figcaption><b>Home — Today's Care</b><span>Patient, progress and the next dose, before anything else.</span></figcaption>
+      </figure>
+      <figure class="sc-reveal">
+        <div class="sc-g-imgwrap"><img loading="lazy" src="assets/saathicare/screens/care-tasks.jpg" data-sc-lightbox="assets/saathicare/screens/care-tasks.jpg" alt="SaathiCare Care Tasks screen with daily overview and task categories"></div>
+        <figcaption><b>Care Tasks</b><span>The day's jobs as a shared, gentle checklist.</span></figcaption>
+      </figure>
+      <figure class="sc-reveal">
+        <div class="sc-g-imgwrap"><img loading="lazy" src="assets/saathicare/screens/medications.jpg" data-sc-lightbox="assets/saathicare/screens/medications.jpg" alt="SaathiCare Medications screen with today's summary and morning schedule"></div>
+        <figcaption><b>Medications</b><span>Every dose accounted for, by time of day and by person.</span></figcaption>
+      </figure>
+      <figure class="sc-reveal">
+        <div class="sc-g-imgwrap"><img loading="lazy" src="assets/saathicare/screens/appointments.jpg" data-sc-lightbox="assets/saathicare/screens/appointments.jpg" alt="SaathiCare Appointments screen with calendar and upcoming cardiology visit"></div>
+        <figcaption><b>Appointments</b><span>The visit with doctor, place, time and companion attached.</span></figcaption>
+      </figure>
+      <figure class="sc-reveal">
+        <div class="sc-g-imgwrap"><img loading="lazy" src="assets/saathicare/screens/records.jpg" data-sc-lightbox="assets/saathicare/screens/records.jpg" alt="SaathiCare Medical Records screen with categories and recent documents"></div>
+        <figcaption><b>Medical Records</b><span>Prescriptions, lab and scan reports filed by type.</span></figcaption>
+      </figure>
+      <figure class="sc-reveal">
+        <div class="sc-g-imgwrap"><img loading="lazy" src="assets/saathicare/screens/health-info.jpg" data-sc-lightbox="assets/saathicare/screens/health-info.jpg" alt="SaathiCare Health Information screen with personal and clinical background"></div>
+        <figcaption><b>Health Information</b><span>Conditions, allergies and emergency contact in one place.</span></figcaption>
+      </figure>
+      <figure class="sc-reveal">
+        <div class="sc-g-imgwrap"><img loading="lazy" src="assets/saathicare/screens/family-care.jpg" data-sc-lightbox="assets/saathicare/screens/family-care.jpg" alt="SaathiCare Family Care screen with the care circle and assigned responsibilities"></div>
+        <figcaption><b>Family Care Circle</b><span>Named people, named tasks, visible statuses.</span></figcaption>
+      </figure>
+      <figure class="sc-reveal">
+        <div class="sc-g-imgwrap"><img loading="lazy" src="assets/saathicare/screens/notifications.jpg" data-sc-lightbox="assets/saathicare/screens/notifications.jpg" alt="SaathiCare Notifications screen with today's care updates and a family handover note"></div>
+        <figcaption><b>Notifications</b><span>A shared family feed of doses, reports and handovers.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 08 · REFLECTION ============ -->
+<section id="reflection" class="sc-section">
+  <div class="sc-container">
+    <div class="sc-sec-head sc-reveal">
+      <span class="sc-sec-num">08</span>
+      <div>
+        <p class="sc-eyebrow">Reflection &amp; Learnings</p>
+        <h2>What the screens <em>taught me.</em></h2>
+        <p class="sc-sec-lede">SaathiCare began as a filing problem and turned into a coordination problem. The most useful shift was designing for the family's day together — not for the data.</p>
+      </div>
+    </div>
+
+    <div class="sc-ref-grid">
+      <article class="sc-ref-card sc-reveal">
+        <h3>What worked</h3>
+        <ul class="sc-ref-list">
+          <li><b>Organising around “today”</b> — progress and the next dose before archives made the app feel calm instead of clinical.</li>
+          <li><b>Making dose states explicit</b> — Taken, Pending, Missed and Skipped removed the ambiguity families silently argue over.</li>
+          <li><b>Naming the responsible person</b> on every task turned shared care from a vague promise into assigned, visible work.</li>
+          <li><b>Filing records by type</b> mirrored how reports actually arrive, so the library matched the family's mental model.</li>
+        </ul>
+      </article>
+      <article class="sc-ref-card sc-reveal">
+        <h3>What I'd explore next</h3>
+        <ul class="sc-ref-list">
+          <li><b>A patient-facing mode</b> — larger type and simpler actions for Mr. Sharma himself, not only for his caregivers.</li>
+          <li><b>Missed-dose escalation</b> — who gets notified, after how long, and what happens next, designed end-to-end.</li>
+          <li><b>Refill awareness</b> — medicine strips running out is where schedules quietly break; the app could watch for it.</li>
+          <li><b>Real-world validation</b> — this concept is presented from its designed screens; testing with real families is the honest next step.</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="sc-closing sc-reveal" style="margin-top:44px">
+      <svg viewBox="0 0 28 28" width="44" height="44" fill="none" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="8" fill="#123C57"/><path d="M14 22s-6.5-4.2-6.5-8.2C7.5 11.4 9.2 10 11 10c1.4 0 2.4.7 3 1.7.6-1 1.6-1.7 3-1.7 1.8 0 3.5 1.4 3.5 3.8C20.5 17.8 14 22 14 22z" fill="#1B8AC4"/></svg>
+      <p class="sc-closing-text">Care was never one person's job. <em>SaathiCare just makes it everyone's view.</em></p>
+      <div class="sc-closing-actions">
+        <a class="sc-btn sc-btn--dark" href="index.html#projects">← Back to all projects</a>
+        <a class="sc-btn sc-btn--ghost" href="#overview">Back to top ↑</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="sc-footer">
+  <div class="sc-container sc-footer-inner">
+    <span>SaathiCare — UX case study</span>
+    <span>Designed by Saihaj Dheer</span>
+    <a href="index.html">saihajdheer.vercel.app</a>
+  </div>
+</footer>
+
+<div class="sc-lightbox" id="scLightbox" hidden role="dialog" aria-modal="true" aria-label="Screen preview">
+  <button type="button" class="sc-lightbox-close" aria-label="Close preview">×</button>
+  <div class="sc-lightbox-inner">
+    <img class="sc-lightbox-img" src="" alt="">
+    <p class="sc-lightbox-caption"></p>
+  </div>
+</div>
+</body>
+</html>

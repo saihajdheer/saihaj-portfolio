@@ -504,6 +504,26 @@ html { scroll-behavior: smooth; }
 .hb-notes-panel li b { color: var(--hb-ink); }
 .hb-notes-foot { font-size: 13.5px; line-height: 1.65; color: var(--hb-muted); border-top: 1px solid var(--hb-line); padding-top: 18px; margin: 0; }
 
+/* ---------- Full screen library (exported UI screens) ---------- */
+.hb-screen-lib { margin-top: 76px; }
+.hb-screen-lib-head { max-width: 760px; margin-bottom: 34px; }
+.hb-screen-lib-head h3 { font-family: 'Inter Tight', sans-serif; font-size: clamp(26px, 3vw, 36px); font-weight: 800; letter-spacing: -0.02em; margin: 0 0 12px; }
+.hb-screen-lib-head p { font-size: 16px; line-height: 1.68; color: var(--hb-muted); margin: 0; }
+.hb-screen-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px 20px; }
+.hb-screen-grid figure { margin: 0; }
+.hb-screen-grid .hb-screen-imgwrap {
+  background: #fff; border: 1px solid var(--hb-line); border-radius: 22px;
+  padding: 14px; overflow: hidden; transition: border-color 0.25s ease, transform 0.25s ease;
+}
+.hb-screen-grid figure:hover .hb-screen-imgwrap { border-color: var(--hb-line-dark); transform: translateY(-4px); }
+.hb-screen-grid img { display: block; width: 100%; height: auto; }
+.hb-screen-grid figcaption { padding: 12px 2px 0; }
+.hb-screen-grid figcaption b { font-family: 'Inter Tight', sans-serif; font-size: 14.5px; display: block; margin-bottom: 3px; }
+.hb-screen-grid figcaption span { font-size: 12.5px; line-height: 1.55; color: var(--hb-muted); display: block; }
+
+@media (max-width: 1080px) { .hb-screen-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 700px) { .hb-screen-grid { grid-template-columns: repeat(2, 1fr); } }
+
 /* ---------- Reflection / closing / footer ---------- */
 .hb-reflection-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 34px; }
 .hb-ref-list { margin: 0; padding-left: 19px; }
