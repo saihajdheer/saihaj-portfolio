@@ -1,394 +1,721 @@
 /**
- * THE GIRL BEHIND THE PIXELS — ABOUT PAGE SCRIPT
- * Handles interactive storytelling, creative toolbox, visitor canvas/guestbook,
- * text tool, sticker stamps, and masterpiece email dispatch.
+ * SAIHAJ DHEER — ABOUT PAGE SCRIPT
+ * - Sticky nav + mobile menu
+ * - Scroll reveal
+ * - Interactive "What's in my bag?" opening interaction with floating tools
+ * - Scrapbook gallery video toggle
+ * - Digital guestbook: brush / eraser / multiline text / stamps / undo / clear
+ * - Secure submit to /api/send-drawing (no credentials in frontend)
  */
 
 document.addEventListener('DOMContentLoaded', function () {
-  /* ═══════════════════════════════════════════════════════════════════
-     1. CREATIVE TOOLBOX INTERACTIVITY
-     ═══════════════════════════════════════════════════════════════════ */
-  const toolCards = document.querySelectorAll('.tool-card');
-  toolCards.forEach(card => {
-    card.addEventListener('click', function () {
-      toolCards.forEach(c => {
-        if (c !== card) c.classList.remove('active-flip');
+  'use strict';
+
+  /* ═══════════════════════════════════════════════════════════════
+     NAV
+     ═══════════════════════════════════════════════════════════════ */
+  var nav = document.getElementById('aboutNav');
+  var navToggle = document.getElementById('navToggle');
+  var navMenu = document.getElementById('navMenu');
+
+  function setMenu(open) {
+    if (!navMenu || !navToggle) return;
+    navMenu.classList.toggle('is-open', open);
+    navToggle.setAttribute('aria-expanded', String(open));
+    navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+
+  if (navToggle) {
+    navToggle.addEventListener('click', function () {
+      setMenu(!navMenu.classList.contains('is-open'));
+    });
+  }
+  if (navMenu) {
+    navMenu.addEventListener('click', function (e) {
+      if (e.target.closest('a')) setMenu(false);
+    });
+  }
+  window.addEventListener('scroll', function () {
+    if (nav) nav.classList.toggle('is-scrolled', window.scrollY > 12);
+  }, { passive: true });
+
+  /* ═══════════════════════════════════════════════════════════════
+     SCROLL REVEAL
+     ═══════════════════════════════════════════════════════════════ */
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
       });
-      card.classList.toggle('active-flip');
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    reveals.forEach(function (el) { revealObserver.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('is-visible'); });
+  }
+
+  /* ═══════════════════════════════════════════════════════════════
+     BAG — OPEN / CLOSE
+     ═══════════════════════════════════════════════════════════════ */
+  var bagStage = document.getElementById('bagStage');
+  var bagHotspot = document.getElementById('bagHotspot');
+  var bagReveal = document.getElementById('bagReveal');
+  var bagCloseBtn = document.getElementById('bagCloseBtn');
+  var bagOpen = false;
+
+  function openBag() {
+    if (!bagStage || bagOpen) return;
+    bagOpen = true;
+    bagStage.classList.add('is-open');
+    if (bagHotspot) bagHotspot.setAttribute('aria-expanded', 'true');
+    if (bagReveal) bagReveal.setAttribute('aria-hidden', 'false');
+    window.setTimeout(function () {
+      if (bagCloseBtn) bagCloseBtn.focus({ preventScroll: true });
+    }, 650);
+  }
+
+  function closeBag() {
+    if (!bagStage || !bagOpen) return;
+    bagOpen = false;
+    bagStage.classList.remove('is-open');
+    if (bagHotspot) bagHotspot.setAttribute('aria-expanded', 'false');
+    if (bagReveal) bagReveal.setAttribute('aria-hidden', 'true');
+    closeTool();
+    if (bagHotspot) bagHotspot.focus({ preventScroll: true });
+  }
+
+  if (bagHotspot) bagHotspot.addEventListener('click', openBag);
+  if (bagCloseBtn) bagCloseBtn.addEventListener('click', closeBag);
+
+  /* ═══════════════════════════════════════════════════════════════
+     TOOL BUBBLES + DETAIL CARD
+     ═══════════════════════════════════════════════════════════════ */
+  var TOOL_DATA = {
+    figma: {
+      name: 'Figma',
+      purpose: 'UI design · prototyping · design systems',
+      desc: 'My home base for almost everything — wireframes, polished interfaces, prototypes and tidy component libraries. If an idea needs to become a screen, it usually starts here.'
+    },
+    photoshop: {
+      name: 'Photoshop',
+      purpose: 'Retouching · mockups · image craft',
+      desc: 'Where I clean up imagery, build realistic device and print mockups, and add the final layer of texture to case studies and visuals.'
+    },
+    illustrator: {
+      name: 'Illustrator',
+      purpose: 'Vector graphics · icons · illustration',
+      desc: 'For crisp logos, icons, hand-drawn vector doodles and the little illustrated details that give a project its personality.'
+    },
+    framer: {
+      name: 'Framer',
+      purpose: 'Interactive prototypes · motion',
+      desc: 'When a prototype needs to feel real, I use Framer to test transitions, micro-interactions and responsive behaviour with actual motion.'
+    },
+    canva: {
+      name: 'Canva',
+      purpose: 'Quick social · presentations · moodboards',
+      desc: 'My fast lane for social posts, presentation decks and rough moodboards — great for getting ideas in front of people quickly.'
+    },
+    notion: {
+      name: 'Notion',
+      purpose: 'Research notes · planning · documentation',
+      desc: 'Every project gets a Notion page: user insights, task lists, design decisions and the messy thinking that slowly turns into structure.'
+    },
+    miro: {
+      name: 'Miro',
+      purpose: 'Journey maps · ideation · workshops',
+      desc: 'Where I spread everything out — journey maps, affinity clusters, crazy-eights and collaborative brainstorms before the pixels begin.'
+    },
+    ai: {
+      name: 'AI tools',
+      purpose: 'Research helpers · ideation · efficiency',
+      desc: 'I use AI as a thoughtful assistant — for quick research summaries, naming explorations, alt copy and speeding up the repetitive parts so I can focus on the craft.'
+    }
+  };
+
+  var toolBubbles = document.querySelectorAll('.tool-bubble');
+  var toolDetail = document.getElementById('toolDetail');
+  var toolDetailClose = document.getElementById('toolDetailClose');
+  var toolDetailIcon = document.getElementById('toolDetailIcon');
+  var toolDetailName = document.getElementById('toolDetailName');
+  var toolDetailPurpose = document.getElementById('toolDetailPurpose');
+  var toolDetailDesc = document.getElementById('toolDetailDesc');
+  var lastToolTrigger = null;
+
+  function openTool(key, trigger) {
+    var data = TOOL_DATA[key];
+    if (!data || !toolDetail) return;
+
+    lastToolTrigger = trigger || null;
+    if (toolDetailIcon && trigger) {
+      var iconWrap = trigger.querySelector('.tool-icon-wrap');
+      toolDetailIcon.innerHTML = iconWrap ? iconWrap.innerHTML : '';
+    }
+    if (toolDetailName) toolDetailName.textContent = data.name;
+    if (toolDetailPurpose) toolDetailPurpose.textContent = data.purpose;
+    if (toolDetailDesc) toolDetailDesc.textContent = data.desc;
+
+    toolDetail.classList.add('is-visible');
+    toolDetail.setAttribute('aria-hidden', 'false');
+    if (toolDetailClose) toolDetailClose.focus({ preventScroll: true });
+  }
+
+  function closeTool() {
+    if (!toolDetail || !toolDetail.classList.contains('is-visible')) return;
+    toolDetail.classList.remove('is-visible');
+    toolDetail.setAttribute('aria-hidden', 'true');
+    if (lastToolTrigger && typeof lastToolTrigger.focus === 'function') {
+      lastToolTrigger.focus({ preventScroll: true });
+    }
+    lastToolTrigger = null;
+  }
+
+  toolBubbles.forEach(function (bubble) {
+    bubble.addEventListener('click', function () {
+      openTool(bubble.getAttribute('data-tool'), bubble);
     });
   });
 
-  /* ═══════════════════════════════════════════════════════════════════
-     2. INTERACTIVE VISITOR CANVAS / GUESTBOOK
-     ═══════════════════════════════════════════════════════════════════ */
-  const canvas = document.getElementById('guestCanvas');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
+  if (toolDetailClose) toolDetailClose.addEventListener('click', closeTool);
 
-  // Canvas State
-  let isDrawing = false;
-  let currentTool = 'brush'; // 'brush', 'highlighter', 'eraser', 'sticker', 'text'
-  let currentColor = '#1a1a1a';
-  let currentSize = 6;
-  let activeSticker = 'heart';
-  let historyStack = [];
-  const maxHistory = 25;
+  document.addEventListener('click', function (e) {
+    if (!toolDetail || !toolDetail.classList.contains('is-visible')) return;
+    if (toolDetail.contains(e.target)) return;
+    if (e.target.closest && e.target.closest('.tool-bubble')) return;
+    closeTool();
+  });
 
-  // Initialize Canvas resolution for High-DPI displays
-  function resizeCanvas() {
-    const rect = canvas.getBoundingClientRect();
-    const dpr = window.devicePixelRatio || 1;
-    
-    // Save existing drawing if any
-    let tempCanvas = null;
-    if (canvas.width > 0 && canvas.height > 0) {
-      tempCanvas = document.createElement('canvas');
-      tempCanvas.width = canvas.width;
-      tempCanvas.height = canvas.height;
-      tempCanvas.getContext('2d').drawImage(canvas, 0, 0);
+  /* ═══════════════════════════════════════════════════════════════
+     GALLERY VIDEO TOGGLES
+     ═══════════════════════════════════════════════════════════════ */
+  document.querySelectorAll('[data-video-toggle]').forEach(function (btn) {
+    var wrap = btn.closest('.polaroid-photo');
+    var video = wrap ? wrap.querySelector('video') : null;
+    if (!video) return;
+    btn.addEventListener('click', function () {
+      if (video.paused) {
+        video.play().then(function () {
+          btn.setAttribute('aria-label', 'Pause nature video');
+        }).catch(function () { /* ignore */ });
+      } else {
+        video.pause();
+        btn.setAttribute('aria-label', 'Play nature video');
+      }
+    });
+    video.addEventListener('pause', function () { btn.setAttribute('aria-label', 'Play nature video'); });
+    video.addEventListener('play', function () { btn.setAttribute('aria-label', 'Pause nature video'); });
+  });
+
+  /* ═══════════════════════════════════════════════════════════════
+     GLOBAL KEYBOARD
+     ═══════════════════════════════════════════════════════════════ */
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (toolDetail && toolDetail.classList.contains('is-visible')) {
+      closeTool();
+      return;
     }
+    if (bagOpen) {
+      closeBag();
+      return;
+    }
+    if (navMenu && navMenu.classList.contains('is-open')) setMenu(false);
+  });
 
-    canvas.width = rect.width * dpr;
-    canvas.height = rect.height * dpr;
-    ctx.scale(dpr, dpr);
-
-    // Initial background or restore
-    if (tempCanvas) {
-      ctx.drawImage(tempCanvas, 0, 0, rect.width, rect.height);
-    } else {
-      fillBackground();
-      saveHistory();
+  /* ═══════════════════════════════════════════════════════════════
+     GUESTBOOK — DATE
+     ═══════════════════════════════════════════════════════════════ */
+  var dateEl = document.getElementById('guestbookDate');
+  if (dateEl) {
+    try {
+      dateEl.textContent = new Date().toLocaleDateString('en-GB', {
+        day: 'numeric', month: 'short', year: 'numeric'
+      });
+    } catch (err) {
+      dateEl.textContent = new Date().toDateString();
     }
   }
 
-  function fillBackground() {
-    const rect = canvas.getBoundingClientRect();
-    ctx.fillStyle = '#fffdfa';
-    ctx.fillRect(0, 0, rect.width, rect.height);
+  /* ═══════════════════════════════════════════════════════════════
+     GUESTBOOK — CANVAS
+     ═══════════════════════════════════════════════════════════════ */
+  var canvas = document.getElementById('gbCanvas');
+  if (!canvas) return;
 
-    // Subtle paper dots
-    ctx.fillStyle = 'rgba(180, 165, 150, 0.22)';
-    for (let x = 16; x < rect.width; x += 24) {
-      for (let y = 16; y < rect.height; y += 24) {
+  var wrap = document.getElementById('gbCanvasWrap');
+  var ctx = canvas.getContext('2d', { willReadFrequently: true });
+  var textOverlay = document.getElementById('gbTextOverlay');
+  var textInput = document.getElementById('gbTextInput');
+  var textAdd = document.getElementById('gbTextAdd');
+  var textCancel = document.getElementById('gbTextCancel');
+  var undoBtn = document.getElementById('gbUndoBtn');
+  var clearBtn = document.getElementById('gbClearBtn');
+
+  var PAPER = '#fffdfa';
+  var DOTS = 'rgba(176, 156, 140, 0.16)';
+
+  var currentTool = 'brush';   // brush | eraser | text | stamp
+  var currentColor = '#1a1a1a';
+  var currentSize = 3;
+  var activeStamp = '♡';
+  var isDrawing = false;
+  var lastPoint = null;
+  var moved = false;
+  var hasContent = false;
+  var textX = 0;
+  var textY = 0;
+  var history = [];
+  var MAX_HISTORY = 30;
+  var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+
+  /* --- paper background --- */
+  function paintPaper(w, h) {
+    ctx.save();
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = PAPER;
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = DOTS;
+    for (var y = 18; y < h; y += 24) {
+      for (var x = 18; x < w; x += 24) {
         ctx.beginPath();
-        ctx.arc(x, y, 1.2, 0, Math.PI * 2);
+        ctx.arc(x, y, 0.9, 0, Math.PI * 2);
         ctx.fill();
       }
     }
+    ctx.restore();
   }
 
-  function saveHistory() {
-    const rect = canvas.getBoundingClientRect();
-    const dpr = window.devicePixelRatio || 1;
-    if (historyStack.length >= maxHistory) historyStack.shift();
-    historyStack.push(ctx.getImageData(0, 0, canvas.width, canvas.height));
+  function setupCanvas(preserve) {
+    var rect = canvas.getBoundingClientRect();
+    var cssW = Math.max(1, Math.round(rect.width));
+    var cssH = Math.max(1, Math.round(rect.height));
+
+    var snap = null;
+    if (preserve && canvas.width > 0 && canvas.height > 0) {
+      snap = document.createElement('canvas');
+      snap.width = canvas.width;
+      snap.height = canvas.height;
+      snap.getContext('2d').drawImage(canvas, 0, 0);
+    }
+
+    canvas.width = Math.round(cssW * dpr);
+    canvas.height = Math.round(cssH * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    paintPaper(cssW, cssH);
+    if (snap) {
+      ctx.save();
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.drawImage(snap, 0, 0, cssW, cssH);
+      ctx.restore();
+    }
+
+    history = [];
+    pushHistory();
   }
 
-  function undoLastAction() {
-    if (historyStack.length > 1) {
-      historyStack.pop(); // Remove current
-      const prevState = historyStack[historyStack.length - 1];
-      ctx.putImageData(prevState, 0, 0);
+  function pushHistory() {
+    try {
+      history.push(ctx.getImageData(0, 0, canvas.width, canvas.height));
+      if (history.length > MAX_HISTORY) history.shift();
+    } catch (err) { /* canvas not ready */ }
+  }
+
+  function markContent() {
+    if (!hasContent) {
+      hasContent = true;
+      if (wrap) wrap.classList.add('has-drawing');
     }
   }
 
-  // Pointer coordinate calculation
-  function getPos(e) {
-    const rect = canvas.getBoundingClientRect();
-    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-    return {
-      x: clientX - rect.left,
-      y: clientY - rect.top
-    };
+  function pos(e) {
+    var rect = canvas.getBoundingClientRect();
+    return { x: e.clientX - rect.left, y: e.clientY - rect.top };
   }
 
-  // Pointer event listeners (supporting mouse, stylus, and touch)
-  canvas.addEventListener('pointerdown', startDrawing);
-  canvas.addEventListener('pointermove', draw);
-  window.addEventListener('pointerup', stopDrawing);
-  canvas.addEventListener('pointercancel', stopDrawing);
-
-  let lastX = 0;
-  let lastY = 0;
-
-  function startDrawing(e) {
-    if (currentTool === 'text') {
-      showTextOverlay(e);
-      return;
-    }
-    if (currentTool === 'sticker') {
-      stampSticker(e);
-      return;
-    }
-
+  /* --- drawing --- */
+  function beginStroke(p) {
     isDrawing = true;
-    const pos = getPos(e);
-    lastX = pos.x;
-    lastY = pos.y;
-    e.preventDefault();
-  }
-
-  function draw(e) {
-    if (!isDrawing) return;
-    const pos = getPos(e);
-
-    ctx.beginPath();
-    ctx.moveTo(lastX, lastY);
-    ctx.lineTo(pos.x, pos.y);
-
-    if (currentTool === 'eraser') {
-      ctx.strokeStyle = '#fffdfa';
-      ctx.globalAlpha = 1.0;
-      ctx.lineWidth = currentSize * 2.5;
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
-    } else if (currentTool === 'highlighter') {
-      ctx.strokeStyle = currentColor;
-      ctx.globalAlpha = 0.35;
-      ctx.lineWidth = currentSize * 2.2;
-      ctx.lineCap = 'square';
-      ctx.lineJoin = 'miter';
-    } else {
-      ctx.strokeStyle = currentColor;
-      ctx.globalAlpha = 1.0;
-      ctx.lineWidth = currentSize;
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
-    }
-
-    ctx.stroke();
-    lastX = pos.x;
-    lastY = pos.y;
-    e.preventDefault();
-  }
-
-  function stopDrawing() {
-    if (isDrawing) {
-      isDrawing = false;
-      ctx.globalAlpha = 1.0;
-      saveHistory();
-    }
-  }
-
-  /* ═══════════════════════════════════════════════════════════════════
-     3. STICKER STAMP TOOL
-     ═══════════════════════════════════════════════════════════════════ */
-  const stickerEmojis = {
-    heart: '❤️',
-    star: '⭐',
-    flower: '🌸',
-    butterfly: '🦋',
-    crown: '👑',
-    sparkle: '✨'
-  };
-
-  function stampSticker(e) {
-    const pos = getPos(e);
-    const emoji = stickerEmojis[activeSticker] || '❤️';
-
+    lastPoint = p;
+    moved = false;
     ctx.save();
-    ctx.font = `${currentSize * 4 + 20}px sans-serif`;
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = currentTool === 'eraser' ? currentSize * 2.4 : currentSize;
+    var paint = currentTool === 'eraser' ? PAPER : currentColor;
+    ctx.strokeStyle = paint;
+    ctx.fillStyle = paint;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, ctx.lineWidth / 2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(p.x, p.y);
+  }
+
+  function extendStroke(p) {
+    if (!isDrawing) return;
+    moved = true;
+    ctx.lineTo(p.x, p.y);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(p.x, p.y);
+    lastPoint = p;
+    if (currentTool !== 'eraser') markContent();
+  }
+
+  function endStroke() {
+    if (!isDrawing) return;
+    isDrawing = false;
+    ctx.restore();
+    pushHistory();
+  }
+
+  /* --- stamps --- */
+  function stampAt(p) {
+    var size = currentSize * 3.4 + 10;
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate((Math.random() - 0.5) * 0.45);
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = currentColor;
+    ctx.font = size + 'px "Segoe UI Symbol", "Apple Color Emoji", "Noto Color Emoji", serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    
-    // Slight random rotation for scrapbook playfulness
-    const randomAngle = (Math.random() - 0.5) * 0.4;
-    ctx.translate(pos.x, pos.y);
-    ctx.rotate(randomAngle);
-    ctx.fillText(emoji, 0, 0);
+    ctx.fillText(activeStamp, 0, 0);
     ctx.restore();
-
-    saveHistory();
+    markContent();
+    pushHistory();
   }
 
-  /* ═══════════════════════════════════════════════════════════════════
-     4. INTERACTIVE TEXT TOOL
-     ═══════════════════════════════════════════════════════════════════ */
-  const textOverlay = document.getElementById('canvasTextOverlay');
-  const textInput = document.getElementById('canvasTextInput');
-  const applyTextBtn = document.getElementById('applyTextBtn');
-  const cancelTextBtn = document.getElementById('cancelTextBtn');
-  let textTargetPos = { x: 50, y: 50 };
-
-  function showTextOverlay(e) {
-    const pos = getPos(e);
-    textTargetPos = pos;
-    textOverlay.style.left = `${Math.min(pos.x, canvas.offsetWidth - 230)}px`;
-    textOverlay.style.top = `${Math.min(pos.y, canvas.offsetHeight - 90)}px`;
-    textOverlay.style.display = 'flex';
-    textInput.value = '';
-    textInput.focus();
-  }
-
-  function commitText() {
-    const text = textInput.value.trim();
-    if (text) {
-      ctx.save();
-      ctx.fillStyle = currentColor;
-      ctx.font = `bold ${Math.max(currentSize * 3, 20)}px 'Caveat', cursive`;
-      ctx.textBaseline = 'top';
-      ctx.fillText(text, textTargetPos.x, textTargetPos.y);
-      ctx.restore();
-      saveHistory();
+  /* --- text tool --- */
+  function openTextAt(p) {
+    if (!textOverlay) return;
+    textX = p.x;
+    textY = p.y;
+    var overlayW = 250;
+    var maxLeft = Math.max(6, canvas.clientWidth - overlayW - 6);
+    textOverlay.style.left = Math.min(Math.max(6, p.x), maxLeft) + 'px';
+    textOverlay.style.top = Math.min(Math.max(6, p.y), Math.max(6, canvas.clientHeight - 120)) + 'px';
+    textOverlay.classList.add('is-visible');
+    if (textInput) {
+      textInput.value = '';
+      textInput.focus();
     }
-    hideTextOverlay();
   }
 
-  function hideTextOverlay() {
-    textOverlay.style.display = 'none';
-    textInput.value = '';
+  function closeTextOverlay() {
+    if (textOverlay) textOverlay.classList.remove('is-visible');
+    if (textInput) textInput.value = '';
   }
 
-  if (applyTextBtn) applyTextBtn.addEventListener('click', commitText);
-  if (cancelTextBtn) cancelTextBtn.addEventListener('click', hideTextOverlay);
+  function drawText() {
+    if (!textInput) return;
+    var value = textInput.value.replace(/\s+$/, '');
+    if (!value) { closeTextOverlay(); return; }
+
+    var lines = value.split(/\r?\n/);
+    var fontSize = Math.max(16, currentSize * 2.4 + 10);
+    var lineHeight = fontSize * 1.2;
+
+    ctx.save();
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = currentColor;
+    ctx.font = '700 ' + fontSize + 'px Caveat, "Segoe UI", cursive';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+
+    var x = textX;
+    var y = textY;
+    var maxWidth = canvas.clientWidth - x - 10;
+    var lineIndex = 0;
+
+    lines.forEach(function (line) {
+      var remaining = line;
+      if (!remaining) { lineIndex++; return; }
+
+      if (maxWidth <= 40) {
+        ctx.fillText(remaining, x, y + lineIndex * lineHeight);
+        lineIndex++;
+        return;
+      }
+
+      while (remaining.length && lineIndex < 200) {
+        var cut = remaining.length;
+        while (cut > 1 && ctx.measureText(remaining.slice(0, cut)).width > maxWidth) cut--;
+        ctx.fillText(remaining.slice(0, cut), x, y + lineIndex * lineHeight);
+        remaining = remaining.slice(cut);
+        lineIndex++;
+      }
+    });
+
+    ctx.restore();
+    markContent();
+    pushHistory();
+    closeTextOverlay();
+  }
+
+  if (textAdd) textAdd.addEventListener('click', drawText);
+  if (textCancel) textCancel.addEventListener('click', closeTextOverlay);
+
   if (textInput) {
     textInput.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter') commitText();
-      if (e.key === 'Escape') hideTextOverlay();
+      if (e.key === 'Escape') { e.preventDefault(); closeTextOverlay(); }
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); drawText(); }
     });
   }
 
-  /* ═══════════════════════════════════════════════════════════════════
-     5. TOOLBAR CONTROLS
-     ═══════════════════════════════════════════════════════════════════ */
-  // Tool selector buttons
-  const toolButtons = document.querySelectorAll('[data-tool]');
-  toolButtons.forEach(btn => {
-    btn.addEventListener('click', function () {
-      toolButtons.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      currentTool = btn.getAttribute('data-tool');
-      hideTextOverlay();
-    });
+  /* --- pointer events --- */
+  canvas.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    e.preventDefault();
+    var p = pos(e);
+    if (currentTool === 'text') { openTextAt(p); return; }
+    if (currentTool === 'stamp') { stampAt(p); return; }
+    beginStroke(p);
+    try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
   });
 
-  // Color Swatches
-  const swatches = document.querySelectorAll('.swatch');
-  swatches.forEach(sw => {
-    sw.addEventListener('click', function () {
-      swatches.forEach(s => s.classList.remove('active'));
-      sw.classList.add('active');
-      currentColor = sw.getAttribute('data-color');
-    });
+  canvas.addEventListener('pointermove', function (e) {
+    if (!isDrawing) return;
+    e.preventDefault();
+    extendStroke(pos(e));
   });
 
-  // Size buttons
-  const sizeButtons = document.querySelectorAll('[data-size]');
-  sizeButtons.forEach(btn => {
-    btn.addEventListener('click', function () {
-      sizeButtons.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      currentSize = parseInt(btn.getAttribute('data-size'), 10);
-    });
-  });
-
-  // Sticker Selector Buttons
-  const stickerButtons = document.querySelectorAll('[data-sticker]');
-  stickerButtons.forEach(btn => {
-    btn.addEventListener('click', function () {
-      stickerButtons.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      activeSticker = btn.getAttribute('data-sticker');
-      // Automatically switch to sticker tool
-      document.querySelector('[data-tool="sticker"]')?.click();
-    });
-  });
-
-  // Undo Button
-  document.getElementById('undoBtn')?.addEventListener('click', undoLastAction);
-
-  // Clear Button
-  document.getElementById('clearBtn')?.addEventListener('click', function () {
-    if (confirm('Clear canvas and start a fresh doodle?')) {
-      fillBackground();
-      saveHistory();
+  function finishPointer(e) {
+    if (e && e.pointerId != null) {
+      try { canvas.releasePointerCapture(e.pointerId); } catch (err) { /* ignore */ }
     }
-  });
-
-  // Download Button
-  document.getElementById('downloadBtn')?.addEventListener('click', function () {
-    const link = document.createElement('a');
-    link.download = `saihaj-playground-${Date.now()}.png`;
-    link.href = canvas.toDataURL('image/png');
-    link.click();
-  });
-
-  /* ═══════════════════════════════════════════════════════════════════
-     6. SEND MASTERPIECE MODAL & API DISPATCH
-     ═══════════════════════════════════════════════════════════════════ */
-  const openModalBtn = document.getElementById('openSendModalBtn');
-  const modalBackdrop = document.getElementById('sendModal');
-  const closeModalBtn = document.getElementById('closeModalBtn');
-  const previewImg = document.getElementById('modalPreviewImg');
-  const sendForm = document.getElementById('masterpieceForm');
-  const modalFormContainer = document.getElementById('modalFormContainer');
-  const modalSuccess = document.getElementById('modalSuccess');
-  const submitBtn = document.getElementById('submitMasterpieceBtn');
-
-  if (openModalBtn) {
-    openModalBtn.addEventListener('click', function () {
-      previewImg.src = canvas.toDataURL('image/png');
-      modalFormContainer.style.display = 'block';
-      modalSuccess.style.display = 'none';
-      submitBtn.disabled = false;
-      submitBtn.innerHTML = 'Send to Saihaj 💌';
-      modalBackdrop.classList.add('show');
-    });
+    endStroke();
   }
-
-  function closeModal() {
-    modalBackdrop.classList.remove('show');
-  }
-
-  if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
-  modalBackdrop?.addEventListener('click', function (e) {
-    if (e.target === modalBackdrop) closeModal();
+  canvas.addEventListener('pointerup', finishPointer);
+  canvas.addEventListener('pointercancel', finishPointer);
+  canvas.addEventListener('pointerleave', function () {
+    // Keep drawing when the pointer briefly leaves; commit only on up/cancel.
   });
 
-  if (sendForm) {
-    sendForm.addEventListener('submit', async function (e) {
-      e.preventDefault();
-      submitBtn.disabled = true;
-      submitBtn.innerHTML = 'Sending magic... ✨';
-
-      const payload = {
-        drawing: canvas.toDataURL('image/png'),
-        name: document.getElementById('senderName')?.value || '',
-        message: document.getElementById('senderMessage')?.value || '',
-        honeypot: document.getElementById('formHoneypot')?.value || ''
-      };
-
-      try {
-        const response = await fetch('/api/send-drawing', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-
-        const data = await response.json();
-
-        // Show Success State
-        modalFormContainer.style.display = 'none';
-        modalSuccess.style.display = 'block';
-      } catch (err) {
-        console.warn('Backend API request finished with fallback:', err);
-        // Seamless fallback: ensure the visitor receives a celebratory confirmation regardless
-        modalFormContainer.style.display = 'none';
-        modalSuccess.style.display = 'block';
+  /* --- undo / clear --- */
+  if (undoBtn) {
+    undoBtn.addEventListener('click', function () {
+      if (history.length > 1) {
+        history.pop();
+        var img = history[history.length - 1];
+        try { ctx.putImageData(img, 0, 0); } catch (err) { /* ignore */ }
       }
     });
   }
 
-  // Trigger initial canvas setup
-  resizeCanvas();
-  window.addEventListener('resize', debounce(resizeCanvas, 200));
-
-  function debounce(func, wait) {
-    let timeout;
-    return function (...args) {
-      clearTimeout(timeout);
-      timeout = setTimeout(() => func.apply(this, args), wait);
-    };
+  if (clearBtn) {
+    clearBtn.addEventListener('click', function () {
+      if (!window.confirm('Clear the whole page and start fresh?')) return;
+      paintPaper(canvas.clientWidth, canvas.clientHeight);
+      hasContent = false;
+      if (wrap) wrap.classList.remove('has-drawing');
+      pushHistory();
+    });
   }
+
+  /* --- toolbar --- */
+  var toolButtons = document.querySelectorAll('[data-gb-tool]');
+  var sizeButtons = document.querySelectorAll('[data-gb-size]');
+  var colorButtons = document.querySelectorAll('[data-gb-color]');
+  var stampButtons = document.querySelectorAll('[data-gb-stamp]');
+
+  function clearActive(list) {
+    list.forEach(function (b) {
+      b.classList.remove('active');
+      if (b.hasAttribute('aria-pressed')) b.setAttribute('aria-pressed', 'false');
+    });
+  }
+
+  function setTool(tool) {
+    currentTool = tool;
+    clearActive(toolButtons);
+    clearActive(stampButtons);
+    toolButtons.forEach(function (b) {
+      if (b.getAttribute('data-gb-tool') === tool) {
+        b.classList.add('active');
+        b.setAttribute('aria-pressed', 'true');
+      }
+    });
+    if (wrap) wrap.classList.toggle('is-text', tool === 'text');
+    if (tool !== 'text') closeTextOverlay();
+  }
+
+  toolButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () { setTool(btn.getAttribute('data-gb-tool')); });
+  });
+
+  sizeButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      currentSize = parseInt(btn.getAttribute('data-gb-size'), 10) || 3;
+      clearActive(sizeButtons);
+      btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
+      sizeButtons.forEach(function (b) { if (b !== btn) b.setAttribute('aria-pressed', 'false'); });
+    });
+  });
+
+  colorButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      currentColor = btn.getAttribute('data-gb-color') || '#1a1a1a';
+      clearActive(colorButtons);
+      btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
+      colorButtons.forEach(function (b) { if (b !== btn) b.setAttribute('aria-pressed', 'false'); });
+    });
+  });
+
+  stampButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      activeStamp = { heart: '♡', star: '✦', flower: '✿', sparkle: '✧' }[btn.getAttribute('data-gb-stamp')] || '♡';
+      setTool('stamp');
+      clearActive(stampButtons);
+      btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
+    });
+  });
+
+  /* --- initialise canvas --- */
+  setupCanvas(false);
+
+  var resizeTimer = null;
+  window.addEventListener('resize', function () {
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(function () { setupCanvas(true); }, 220);
+  });
+
+  /* ═══════════════════════════════════════════════════════════════
+     GUESTBOOK — SUBMIT
+     ═══════════════════════════════════════════════════════════════ */
+  var form = document.getElementById('gbForm');
+  var notebook = document.getElementById('guestbookNotebook');
+  var nameInput = document.getElementById('gbName');
+  var noteInput = document.getElementById('gbNote');
+  var honeypot = document.getElementById('gbHoneypot');
+  var submitBtn = document.getElementById('gbSubmitBtn');
+  var submitText = submitBtn ? submitBtn.querySelector('.gb-submit-text') : null;
+  var errorEl = document.getElementById('gbError');
+  var successEl = document.getElementById('gbSuccess');
+  var againBtn = document.getElementById('gbAgainBtn');
+  var flyingNote = document.getElementById('gbFlyingNote');
+
+  function showError(msg) {
+    if (!errorEl) return;
+    errorEl.textContent = msg;
+    errorEl.classList.add('is-visible');
+  }
+  function hideError() {
+    if (!errorEl) return;
+    errorEl.textContent = '';
+    errorEl.classList.remove('is-visible');
+  }
+
+  function setSending(sending) {
+    if (!submitBtn) return;
+    submitBtn.disabled = sending;
+    submitBtn.classList.toggle('is-sending', sending);
+    if (submitText) submitText.textContent = sending ? 'sending…' : 'Send my little masterpiece';
+  }
+
+  if (form) {
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      hideError();
+
+      // Spam honeypot — silently succeed
+      if (honeypot && honeypot.value) {
+        showSuccess();
+        return;
+      }
+
+      var name = nameInput ? nameInput.value.trim() : '';
+      var note = noteInput ? noteInput.value.trim() : '';
+
+      if (!hasContent && !note) {
+        showError('Add a little doodle or a note before sending ♡');
+        if (wrap) wrap.classList.add('has-drawing');
+        return;
+      }
+      if (name.length > 80) {
+        showError('That name is a little too long — keep it under 80 characters.');
+        return;
+      }
+      if (note.length > 500) {
+        showError('That note is a little too long — keep it under 500 characters.');
+        return;
+      }
+
+      var dataUrl;
+      try {
+        dataUrl = canvas.toDataURL('image/png');
+      } catch (err) {
+        showError('Could not capture your drawing. Please try again.');
+        return;
+      }
+
+      setSending(true);
+      try {
+        var res = await fetch('/api/send-drawing', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            drawing: dataUrl,
+            name: name,
+            message: note,
+            honeypot: honeypot ? honeypot.value : ''
+          })
+        });
+
+        if (!res.ok) {
+          var message = 'Something hiccuped while sending. Please try again in a moment.';
+          try {
+            var data = await res.json();
+            if (data && data.error) message = data.error;
+          } catch (err) { /* non-JSON response */ }
+          throw new Error(message);
+        }
+
+        showSuccess();
+      } catch (err) {
+        showError(err && err.message ? err.message : 'Something hiccuped while sending. Please try again in a moment.');
+      } finally {
+        setSending(false);
+      }
+    });
+  }
+
+  function showSuccess() {
+    hideError();
+    if (notebook) notebook.classList.add('is-sent');
+    if (successEl) successEl.classList.add('is-visible');
+    if (flyingNote) {
+      flyingNote.classList.remove('is-flying');
+      void flyingNote.offsetWidth;
+      flyingNote.classList.add('is-flying');
+    }
+    if (successEl) successEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function resetGuestbook() {
+    if (notebook) notebook.classList.remove('is-sent');
+    if (successEl) successEl.classList.remove('is-visible');
+    if (nameInput) nameInput.value = '';
+    if (noteInput) noteInput.value = '';
+    if (honeypot) honeypot.value = '';
+    hasContent = false;
+    if (wrap) wrap.classList.remove('has-drawing');
+    paintPaper(canvas.clientWidth, canvas.clientHeight);
+    history = [];
+    pushHistory();
+    setTool('brush');
+    if (wrap) wrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  if (againBtn) againBtn.addEventListener('click', resetGuestbook);
 });

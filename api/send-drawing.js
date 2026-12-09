@@ -32,6 +32,12 @@ module.exports = async (req, res) => {
     if (!drawing || typeof drawing !== 'string' || !drawing.startsWith('data:image/')) {
       return res.status(400).json({ error: 'A valid drawing image is required.' });
     }
+    if (!/^data:image\/(png|jpe?g|webp);base64,/i.test(drawing)) {
+      return res.status(400).json({ error: 'Please send a PNG, JPG or WebP drawing.' });
+    }
+    if (drawing.length > 4 * 1024 * 1024) {
+      return res.status(413).json({ error: 'That drawing is a little too large — try a smaller canvas.' });
+    }
 
     // Sanitize optional fields
     const visitorName = (name && typeof name === 'string') 
