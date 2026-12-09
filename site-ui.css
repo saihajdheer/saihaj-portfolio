@@ -447,7 +447,7 @@ html.sd-loader-skip #main {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: clamp(160px, 26vh, 240px);
+  min-height: clamp(150px, 24vh, 225px);
 }
 
 .sd-loader-greeting {
@@ -485,6 +485,10 @@ html.sd-loader-skip #main {
   line-height: 0.92;
 }
 
+.sd-loader-word[lang="en"] {
+  font-weight: 700;
+}
+
 .sd-loader-word[lang="hi"] {
   font-family: 'Noto Sans Devanagari', 'Inter', sans-serif;
   font-size: clamp(42px, 7.4vw, 92px);
@@ -513,26 +517,11 @@ html.sd-loader-skip #main {
   text-transform: uppercase;
 }
 
-.sd-loader-caption {
-  margin-top: 14px;
-  color: #766a63;
-  font-family: var(--sd-serif);
-  font-size: clamp(18px, 2.2vw, 25px);
-  font-style: italic;
-  font-weight: 500;
-  line-height: 1.3;
-}
-
-.sd-loader-caption .sd-heart {
-  color: var(--sd-pink);
-  font-style: normal;
-}
-
 .sd-loader-dots {
   display: flex;
   justify-content: center;
   gap: 7px;
-  margin-top: 26px;
+  margin-top: 16px;
 }
 
 .sd-loader-dots i {
