@@ -4,13 +4,32 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Saihaj Dheer is a UI/UX designer crafting playful, human-first digital experiences. Explore selected work, the playground and her story.">
   <script>
     if (window.innerWidth > 768) {
       window.location.replace("index.html");
     }
   </script>
+  <script>
+    (function () {
+      try {
+        if (window.sessionStorage.getItem('sd-greeting-seen-v1') ||
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.classList.add('sd-loader-skip');
+        } else {
+          document.documentElement.classList.add('sd-loader-active');
+        }
+      } catch (error) {
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.classList.add('sd-loader-active');
+        }
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Inter:wght@300;400;500;700;900&family=Caveat:wght@400;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Inter:wght@300;400;500;600;700;900&family=Caveat:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Gurmukhi:wght@400;500;600;700&display=swap"
     rel="stylesheet">
   <title>Saihaj Dheer — UI/UX Designer</title>
   <style>
@@ -730,7 +749,7 @@
       object-fit: cover;
     }
 
-    .pc-handle-txt h4 {
+    .pc-handle-txt h3 {
       font-size: 12px;
       font-weight: 700;
       color: #111;
@@ -1253,29 +1272,30 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="site-ui.css">
+  <script src="site-ui.js" defer></script>
 </head>
 
-<body>
+<body class="sd-has-nav">
 
-  <!-- SPLASH -->
-  <div id="splash">
-    <div class="name-row">
-      <span class="letter" data-i="0">S</span><span class="letter pk" data-i="1">A</span>
-      <span class="letter" data-i="2">I</span><span class="letter pk" data-i="3">H</span>
-      <span class="letter" data-i="4">A</span><span class="letter" data-i="5">J</span>
-      <span class="sp-gap"></span>
-      <span class="letter" data-i="6">D</span><span class="letter pk" data-i="7">H</span>
-      <span class="letter" data-i="8">E</span><span class="letter" data-i="9">E</span>
-      <span class="letter pk" data-i="10">R</span>
+  <!-- MULTILINGUAL LOADER -->
+  <div id="splash" class="sd-loader" role="status" aria-label="Loading Saihaj Dheer's portfolio">
+    <div class="sd-loader-inner">
+      <div class="sd-loader-stage" id="sdLoaderStage" aria-hidden="true">
+        <div class="sd-loader-greeting is-in">
+          <span class="sd-loader-word" lang="en">Hello!</span>
+          <span class="sd-loader-lang">English</span>
+        </div>
+      </div>
+      <p class="sd-loader-caption">A little hello, in four different ways <span class="sd-heart">♡</span></p>
+      <div class="sd-loader-dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i></div>
     </div>
-    <svg id="usvg" width="560" height="22" viewBox="0 0 560 22">
-      <path id="upath" d="M20 14 Q280 4 540 14" stroke="#e8587a" stroke-width="3.5" stroke-linecap="round"
-        fill="none" />
-    </svg>
-    <p class="splash-sub" id="splashSub">ui/ux designer</p>
   </div>
+  <noscript>
+    <style>#splash{display:none!important}#main{display:block!important}</style>
+  </noscript>
 
-  <div id="main">
+  <div id="main" role="main">
 
     <nav>
       <!-- Logo → scroll to top -->
@@ -1540,7 +1560,7 @@
         <div class="pc-handle">
           <img class="pc-avatar" src="assets/saihaj about me image.jpeg" alt="Avatar">
           <div class="pc-handle-txt">
-            <h4>@saihaj-dheer</h4>
+            <h3>@saihaj-dheer</h3>
             <p>UI/UX Design</p>
           </div>
         </div>
@@ -2255,7 +2275,7 @@
 }
 </style>
 
-<footer class="site-footer">
+<footer class="site-footer" id="contact">
   <div class="footer-quirk">Still here? We'd probably work well together.</div>
   <div class="social-links">
     <a href="https://www.instagram.com/saihajdesigns/?hl=en" target="_blank" class="social-link ig" title="Instagram">
@@ -2358,40 +2378,7 @@
           }
 
           /* ── SPLASH ANIMATION ── */
-          window.addEventListener('load', function () {
-            var letters = document.querySelectorAll('.letter');
-            var sub = document.getElementById('splashSub');
-            var usvg = document.getElementById('usvg');
-            var upath = document.getElementById('upath');
-            var splash = document.getElementById('splash');
-            var main = document.getElementById('main');
-
-            letters.forEach(function (l, i) {
-              setTimeout(function () { l.classList.add('show'); }, 200 + i * 110);
-            });
-            var after = 200 + (letters.length - 1) * 110;
-
-            setTimeout(function () {
-              usvg.classList.add('vis');
-              var s = null;
-              (function anim(ts) {
-                if (!s) s = ts;
-                var p = Math.min((ts - s) / 700, 1);
-                upath.style.strokeDashoffset = String(560 * (1 - p));
-                if (p < 1) requestAnimationFrame(anim);
-              })(performance.now());
-            }, after + 200);
-
-            setTimeout(function () { sub.classList.add('show'); }, after + 420);
-
-            setTimeout(function () {
-              splash.style.opacity = '0';
-              setTimeout(function () {
-                splash.style.display = 'none';
-                main.style.display = 'block';
-              }, 700);
-            }, after + 1800);
-          });
+          /* Splash / loader is handled by the shared site-ui.js component. */
 
           /* ── MODAL ── */
           window.openModal = function () { document.getElementById('modal').classList.add('open'); };

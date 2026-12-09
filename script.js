@@ -334,40 +334,6 @@
           }
 
           /* â”€â”€ SPLASH ANIMATION â”€â”€ */
-          window.addEventListener('load', function () {
-            var letters = document.querySelectorAll('.letter');
-            var sub = document.getElementById('splashSub');
-            var usvg = document.getElementById('usvg');
-            var upath = document.getElementById('upath');
-            var splash = document.getElementById('splash');
-            var main = document.getElementById('main');
-
-            letters.forEach(function (l, i) {
-              setTimeout(function () { l.classList.add('show'); }, 200 + i * 110);
-            });
-            var after = 200 + (letters.length - 1) * 110;
-
-            setTimeout(function () {
-              usvg.classList.add('vis');
-              var s = null;
-              (function anim(ts) {
-                if (!s) s = ts;
-                var p = Math.min((ts - s) / 700, 1);
-                upath.style.strokeDashoffset = String(560 * (1 - p));
-                if (p < 1) requestAnimationFrame(anim);
-              })(performance.now());
-            }, after + 200);
-
-            setTimeout(function () { sub.classList.add('show'); }, after + 420);
-
-            setTimeout(function () {
-              splash.style.opacity = '0';
-              setTimeout(function () {
-                splash.style.display = 'none';
-                main.style.display = 'block';
-              }, 700);
-            }, after + 1800);
-          });
 
           /* â”€â”€ MODAL â”€â”€ */
           window.openModal = function () { document.getElementById('modal').classList.add('open'); };

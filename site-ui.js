@@ -1,0 +1,353 @@
+/**
+ * SAIHAJ DHEER - SHARED SITE UI
+ * Reusable floating navbar, active-page states and multilingual homepage loader.
+ * No dependencies. Loaded with defer on every page.
+ */
+
+(function () {
+  'use strict';
+
+  var SEEN_KEY = 'sd-greeting-seen-v1';
+  var root = document.documentElement;
+  var fileName = (window.location.pathname.split('/').pop() || '').toLowerCase();
+  var isHomePage = fileName === '' || fileName === 'index.html' || fileName === 'saihaj_portfolio_mobile.html';
+  var isAboutPage = fileName === 'about.html';
+  var isCaseStudyPage = fileName === 'dyslexai_case_study.html';
+
+  function ready(fn) {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', fn, { once: true });
+    } else {
+      fn();
+    }
+  }
+
+  function prefersReducedMotion() {
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+
+  /* ------------------------------------------------------------------------
+     Legacy navigation cleanup
+     ------------------------------------------------------------------------ */
+
+  function markLegacyNavigation() {
+    var selectors = [
+      { selector: '.about-nav', className: 'sd-legacy-nav' },
+      { selector: '#main > nav', className: 'sd-legacy-nav' },
+      { selector: 'body > nav', className: 'sd-legacy-nav' },
+      { selector: '#mobileMenuOverlay', className: 'sd-legacy-overlay' }
+    ];
+
+    selectors.forEach(function (item) {
+      document.querySelectorAll(item.selector).forEach(function (el) {
+        if (el.classList.contains('sd-nav') || el.closest('.sd-nav')) return;
+        el.classList.add(item.className);
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Navbar
+     ------------------------------------------------------------------------ */
+
+  function getContactHref() {
+    if (document.getElementById('connect')) return '#connect';
+    if (document.getElementById('contact')) return '#contact';
+    return 'index.html#contact';
+  }
+
+  function buildNavbar() {
+    if (document.querySelector('.sd-nav')) return;
+
+    document.body.classList.add('sd-has-nav');
+
+    var contactHref = getContactHref();
+    var links = [
+      { key: 'home', label: 'Home', href: isHomePage ? '#home' : 'index.html' },
+      { key: 'projects', label: 'Projects', href: isHomePage ? '#projects' : 'index.html#projects' },
+      { key: 'about', label: 'About', href: 'about.html' },
+      { key: 'playground', label: 'Playground', href: isHomePage ? '#playground' : 'index.html#playground' }
+    ];
+
+    var linkMarkup = links.map(function (link) {
+      return '<a class="sd-nav-link" data-nav-key="' + link.key + '" href="' + link.href + '">' + link.label + '</a>';
+    }).join('');
+
+    var nav = document.createElement('nav');
+    nav.className = 'sd-nav';
+    nav.setAttribute('aria-label', 'Primary');
+    nav.innerHTML =
+      '<div class="sd-nav-shell">' +
+        '<a class="sd-brand" href="' + (isHomePage ? '#home' : 'index.html') + '" aria-label="Saihaj Dheer - home">' +
+          '<span class="sd-brand-mark">' +
+            '<picture>' +
+              '<source type="image/webp" srcset="assets/Saihaj-logo-128.webp 1x, assets/Saihaj-logo-256.webp 2x">' +
+              '<img src="assets/Saihaj%20logo.png" alt="" width="42" height="42">' +
+            '</picture>' +
+          '</span>' +
+          '<span class="sd-brand-name">Saihaj Dheer</span>' +
+        '</a>' +
+        '<div class="sd-nav-menu" id="sdNavMenu">' +
+          linkMarkup +
+          '<a class="sd-cta sd-cta-mobile" href="' + contactHref + '">Get in Touch' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>' +
+          '</a>' +
+        '</div>' +
+        '<div class="sd-nav-actions">' +
+          '<a class="sd-cta sd-cta-desktop" href="' + contactHref + '">Get in Touch' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>' +
+          '</a>' +
+          '<button class="sd-menu-toggle" id="sdMenuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sdNavMenu">' +
+            '<span></span><span></span><span></span>' +
+          '</button>' +
+        '</div>' +
+      '</div>';
+
+    var scrim = document.createElement('div');
+    scrim.className = 'sd-nav-scrim';
+    scrim.id = 'sdNavScrim';
+    scrim.setAttribute('aria-hidden', 'true');
+
+    var skipLink = document.querySelector('body > .skip-link');
+    var referenceNode = skipLink ? skipLink.nextSibling : document.body.firstChild;
+    document.body.insertBefore(scrim, referenceNode);
+    document.body.insertBefore(nav, referenceNode);
+
+    var toggle = nav.querySelector('#sdMenuToggle');
+    var menu = nav.querySelector('#sdNavMenu');
+
+    function setMenu(open) {
+      nav.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      scrim.classList.toggle('is-visible', open);
+      document.body.classList.toggle('sd-menu-open', open);
+    }
+
+    function setActive(key) {
+      nav.querySelectorAll('.sd-nav-link').forEach(function (link) {
+        var active = link.getAttribute('data-nav-key') === key;
+        link.classList.toggle('is-active', active);
+        if (active) {
+          link.setAttribute('aria-current', 'page');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+    }
+
+    toggle.addEventListener('click', function () {
+      setMenu(!nav.classList.contains('is-open'));
+    });
+
+    menu.addEventListener('click', function (event) {
+      if (event.target.closest('a')) setMenu(false);
+    });
+
+    scrim.addEventListener('click', function () {
+      setMenu(false);
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && nav.classList.contains('is-open')) {
+        setMenu(false);
+        toggle.focus();
+      }
+    });
+
+    document.addEventListener('click', function (event) {
+      if (window.innerWidth > 900 || !nav.classList.contains('is-open')) return;
+      if (!nav.contains(event.target)) setMenu(false);
+    });
+
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 900 && nav.classList.contains('is-open')) setMenu(false);
+    });
+
+    window.addEventListener('scroll', function () {
+      nav.classList.toggle('is-scrolled', window.scrollY > 8);
+    }, { passive: true });
+
+    var initialKey = isAboutPage ? 'about' : (isCaseStudyPage ? 'projects' : 'home');
+    if (isHomePage) {
+      if (window.location.hash === '#projects') initialKey = 'projects';
+      if (window.location.hash === '#playground') initialKey = 'playground';
+    }
+    setActive(initialKey);
+
+    if (!isHomePage) return;
+
+    var sections = [
+      { key: 'home', el: document.getElementById('home') },
+      { key: 'projects', el: document.getElementById('projects') },
+      { key: 'playground', el: document.getElementById('playground') }
+    ].filter(function (item) { return !!item.el; });
+
+    if (!sections.length) return;
+
+    var currentKey = initialKey;
+    var scheduled = false;
+
+    function updateActiveSection() {
+      var mainEl = document.getElementById('main');
+      if (mainEl && window.getComputedStyle(mainEl).display === 'none') return;
+
+      var navLine = window.innerWidth <= 900 ? 108 : 132;
+      var key = sections[0].key;
+
+      sections.forEach(function (item) {
+        if (item.el.getBoundingClientRect().top <= navLine) key = item.key;
+      });
+
+      if (window.scrollY > 2 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 80) {
+        key = 'playground';
+      }
+
+      if (key !== currentKey) {
+        currentKey = key;
+        setActive(key);
+      }
+    }
+
+    function requestSectionUpdate() {
+      if (scheduled) return;
+      scheduled = true;
+      window.requestAnimationFrame(function () {
+        scheduled = false;
+        updateActiveSection();
+      });
+    }
+
+    window.addEventListener('scroll', requestSectionUpdate, { passive: true });
+    window.addEventListener('resize', requestSectionUpdate);
+    window.addEventListener('hashchange', requestSectionUpdate);
+    window.addEventListener('load', requestSectionUpdate);
+    window.addEventListener('sd-content-ready', requestSectionUpdate);
+    window.setTimeout(requestSectionUpdate, 150);
+    updateActiveSection();
+  }
+
+  /* ------------------------------------------------------------------------
+     Multilingual loader
+     ------------------------------------------------------------------------ */
+
+  function initLoader() {
+    var splash = document.getElementById('splash');
+    if (!splash) return;
+
+    var main = document.getElementById('main');
+    var seen = false;
+
+    try {
+      seen = window.sessionStorage.getItem(SEEN_KEY) === '1';
+    } catch (error) {
+      seen = false;
+    }
+
+    function showPage() {
+      splash.style.display = 'none';
+      splash.setAttribute('aria-hidden', 'true');
+      if (main) main.style.display = 'block';
+      root.classList.add('sd-loader-skip');
+      root.classList.remove('sd-loader-active');
+      window.dispatchEvent(new Event('sd-content-ready'));
+    }
+
+    if (seen || prefersReducedMotion() || root.classList.contains('sd-loader-skip')) {
+      showPage();
+      return;
+    }
+
+    var stage = document.getElementById('sdLoaderStage');
+    var dots = splash.querySelectorAll('.sd-loader-dots i');
+    if (!stage) {
+      showPage();
+      return;
+    }
+
+    var greetings = [
+      { word: 'Hello!', lang: 'en', language: 'English' },
+      { word: '\u0928\u092e\u0938\u094d\u0924\u0947!', lang: 'hi', language: 'Hindi' },
+      { word: '\u0a38\u0a24\u0a3f \u0a38\u0a4d\u0a30\u0a40 \u0a05\u0a15\u0a3e\u0a32!', lang: 'pa', language: 'Punjabi' },
+      { word: 'Hallo!', lang: 'de', language: 'German' }
+    ];
+
+    stage.innerHTML = greetings.map(function (greeting) {
+      return '<div class="sd-loader-greeting">' +
+        '<span class="sd-loader-word" lang="' + greeting.lang + '">' + greeting.word + '</span>' +
+        '<span class="sd-loader-lang">' + greeting.language + '</span>' +
+      '</div>';
+    }).join('');
+
+    var greetingsNodes = stage.querySelectorAll('.sd-loader-greeting');
+    var finished = false;
+
+    function finish() {
+      if (finished) return;
+      finished = true;
+
+      try {
+        window.sessionStorage.setItem(SEEN_KEY, '1');
+      } catch (error) {
+        /* Session storage can be unavailable in strict privacy modes. */
+      }
+
+      splash.classList.add('is-leaving');
+      if (main) main.style.display = 'block';
+      root.classList.remove('sd-loader-active');
+      window.dispatchEvent(new Event('sd-content-ready'));
+
+      if (window.location.hash) {
+        window.requestAnimationFrame(function () {
+          var hashTarget = document.getElementById(window.location.hash.slice(1));
+          if (hashTarget) hashTarget.scrollIntoView();
+        });
+      }
+
+      window.setTimeout(function () {
+        splash.style.display = 'none';
+        splash.setAttribute('aria-hidden', 'true');
+      }, 760);
+    }
+
+    function showGreeting(index) {
+      if (finished) return;
+
+      if (index >= greetingsNodes.length) {
+        finish();
+        return;
+      }
+
+      if (dots[index]) dots[index].classList.add('is-on');
+
+      var node = greetingsNodes[index];
+      node.classList.add('is-in');
+
+      window.setTimeout(function () {
+        node.classList.remove('is-in');
+        node.classList.add('is-out');
+
+        window.setTimeout(function () {
+          showGreeting(index + 1);
+        }, 255);
+      }, 645);
+    }
+
+    root.classList.add('sd-loader-active');
+    if (main) main.style.display = 'none';
+    window.setTimeout(function () {
+      showGreeting(0);
+    }, 160);
+
+    /* Safety net: never trap the page behind the loader. */
+    window.setTimeout(function () {
+      finish();
+    }, 6200);
+  }
+
+  ready(function () {
+    markLegacyNavigation();
+    buildNavbar();
+    initLoader();
+  });
+})();
