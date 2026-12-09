@@ -66,7 +66,7 @@
         });
       });
     }, { rootMargin: '-38% 0px -52% 0px' });
-    ['overview', 'problem', 'research', 'personas', 'journey', 'strategy', 'architecture', 'system', 'final-ui', 'reflection'].forEach(function (id) {
+    ['overview', 'problem', 'research', 'personas', 'journey', 'opportunity', 'ideation', 'architecture', 'wireframes', 'system', 'final-ui', 'reflection'].forEach(function (id) {
       var el = document.getElementById(id);
       if (el) sectionObserver.observe(el);
     });
