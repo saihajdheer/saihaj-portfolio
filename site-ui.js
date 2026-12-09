@@ -12,7 +12,9 @@
   var fileName = (window.location.pathname.split('/').pop() || '').toLowerCase();
   var isHomePage = fileName === '' || fileName === 'index.html' || fileName === 'saihaj_portfolio_mobile.html';
   var isAboutPage = fileName === 'about.html';
-  var isCaseStudyPage = fileName === 'dyslexai_case_study.html' || fileName === 'haabit_case_study.html';
+  // Any case-study page (dyslexai / haabit / saathicare / helpsters /
+  // eventastic / asmun, and future ones) highlights "Projects" in the navbar.
+  var isCaseStudyPage = fileName.indexOf('_case_study') !== -1;
 
   function ready(fn) {
     if (document.readyState === 'loading') {
@@ -346,9 +348,87 @@
     }, 6200);
   }
 
+  /* ------------------------------------------------------------------------
+     Life-beyond polaroid carousel — shared by the About page and the
+     homepage About Me section. Auto-marquee + drag/swipe/keyboard.
+     Markup/styles: see life-carousel.css (.lc-viewport > .lc-track > .lc-set x2)
+     ------------------------------------------------------------------------ */
+  function initLifeCarousels() {
+    var viewports = document.querySelectorAll('.lc-viewport');
+    if (!viewports.length) return;
+
+    var reduced = prefersReducedMotion();
+
+    viewports.forEach(function (viewport) {
+      var track = viewport.querySelector('.lc-track');
+      if (!track) return;
+      var set = track.querySelector('.lc-set');
+
+      var offset = 0;
+      var speed = 45; /* px per second */
+      var hover = false;
+      var drag = false;
+      var lastX = 0;
+      var lastT = 0;
+
+      function apply() {
+        var w = set ? set.offsetWidth : 0;
+        if (w > 0) offset = ((offset % w) + w) % w;
+        track.style.transform = 'translate3d(' + (-offset) + 'px,0,0)';
+      }
+
+      function tick(ts) {
+        if (lastT) {
+          var dt = Math.min(100, ts - lastT) / 1000;
+          if (!hover && !drag && !reduced && !document.hidden) {
+            offset += speed * dt;
+          }
+          apply();
+        }
+        lastT = ts;
+        window.requestAnimationFrame(tick);
+      }
+      window.requestAnimationFrame(tick);
+
+      viewport.addEventListener('mouseenter', function () { hover = true; });
+      viewport.addEventListener('mouseleave', function () { hover = false; });
+      viewport.addEventListener('focusin', function () { hover = true; });
+      viewport.addEventListener('focusout', function () { hover = false; });
+
+      viewport.addEventListener('pointerdown', function (e) {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        drag = true;
+        lastX = e.clientX;
+        viewport.classList.add('is-dragging');
+        try { viewport.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+      });
+      viewport.addEventListener('pointermove', function (e) {
+        if (!drag) return;
+        var dx = e.clientX - lastX;
+        lastX = e.clientX;
+        offset -= dx;
+        apply();
+      });
+      function endDrag() {
+        drag = false;
+        viewport.classList.remove('is-dragging');
+      }
+      viewport.addEventListener('pointerup', endDrag);
+      viewport.addEventListener('pointercancel', endDrag);
+
+      viewport.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') { offset += 120; apply(); e.preventDefault(); }
+        else if (e.key === 'ArrowLeft') { offset -= 120; apply(); e.preventDefault(); }
+      });
+
+      window.addEventListener('resize', apply);
+    });
+  }
+
   ready(function () {
     markLegacyNavigation();
     buildNavbar();
     initLoader();
+    initLifeCarousels();
   });
 })();

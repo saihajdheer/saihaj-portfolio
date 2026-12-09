@@ -209,72 +209,8 @@ document.addEventListener('DOMContentLoaded', function () {
     video.addEventListener('play', function () { btn.setAttribute('aria-label', 'Pause nature video'); });
   });
 
-  /* ═══════════════════════════════════════════════════════════════
-     LIFE-BEYOND POLAROID CAROUSEL — auto marquee + drag / swipe
-     ═══════════════════════════════════════════════════════════════ */
-  var lcViewport = document.getElementById('lcViewport');
-  var lcTrack = document.getElementById('lcTrack');
-  if (lcViewport && lcTrack) {
-    var lcSet = lcTrack.querySelector('.lc-set');
-    var lcOffset = 0;
-    var lcSpeed = 45; /* px per second */
-    var lcHover = false;
-    var lcDrag = false;
-    var lcLastX = 0;
-    var lcLastT = 0;
-    var lcReduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-
-    function lcApply() {
-      var w = lcSet ? lcSet.offsetWidth : 0;
-      if (w > 0) lcOffset = ((lcOffset % w) + w) % w;
-      lcTrack.style.transform = 'translate3d(' + (-lcOffset) + 'px,0,0)';
-    }
-    function lcTick(ts) {
-      if (lcLastT) {
-        var dt = Math.min(100, ts - lcLastT) / 1000;
-        if (!lcHover && !lcDrag && !lcReduced && !document.hidden) {
-          lcOffset += lcSpeed * dt;
-        }
-        lcApply();
-      }
-      lcLastT = ts;
-      window.requestAnimationFrame(lcTick);
-    }
-    window.requestAnimationFrame(lcTick);
-
-    lcViewport.addEventListener('mouseenter', function () { lcHover = true; });
-    lcViewport.addEventListener('mouseleave', function () { lcHover = false; });
-    lcViewport.addEventListener('focusin', function () { lcHover = true; });
-    lcViewport.addEventListener('focusout', function () { lcHover = false; });
-
-    lcViewport.addEventListener('pointerdown', function (e) {
-      if (e.pointerType === 'mouse' && e.button !== 0) return;
-      lcDrag = true;
-      lcLastX = e.clientX;
-      lcViewport.classList.add('is-dragging');
-      try { lcViewport.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
-    });
-    lcViewport.addEventListener('pointermove', function (e) {
-      if (!lcDrag) return;
-      var dx = e.clientX - lcLastX;
-      lcLastX = e.clientX;
-      lcOffset -= dx;
-      lcApply();
-    });
-    function lcEndDrag() {
-      lcDrag = false;
-      lcViewport.classList.remove('is-dragging');
-    }
-    lcViewport.addEventListener('pointerup', lcEndDrag);
-    lcViewport.addEventListener('pointercancel', lcEndDrag);
-
-    lcViewport.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight') { lcOffset += 120; lcApply(); e.preventDefault(); }
-      else if (e.key === 'ArrowLeft') { lcOffset -= 120; lcApply(); e.preventDefault(); }
-    });
-
-    window.addEventListener('resize', lcApply);
-  }
+  /* Life-beyond polaroid carousel is handled by the shared
+     site-ui.js (initLifeCarousels) so About + homepage share it. */
 
   /* ═══════════════════════════════════════════════════════════════
      GLOBAL KEYBOARD
