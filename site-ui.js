@@ -424,10 +424,52 @@
     });
   }
 
+  /* ------------------------------------------------------------------------
+     Let's Connect — bag tools pop out around the tote on hover/focus.
+     CSS handles :hover/:focus-visible; this adds a JS fallback class
+     (pointerenter/focus) plus tap-to-toggle for touch, so the badges
+     reliably appear everywhere. Markup: .connect-visual > .home-bag-tool
+     ------------------------------------------------------------------------ */
+  function initConnectBagTools() {
+    var visuals = document.querySelectorAll('[data-connect-bag]');
+    if (!visuals.length) return;
+
+    visuals.forEach(function (visual) {
+      function setOn(on) {
+        visual.classList.toggle('is-hovered', on);
+        visual.setAttribute('aria-expanded', on ? 'true' : 'false');
+      }
+      function toggle() {
+        setOn(!visual.classList.contains('is-hovered'));
+      }
+
+      visual.addEventListener('pointerenter', function (e) {
+        if (e.pointerType === 'touch') return; /* touch uses tap-to-toggle below */
+        setOn(true);
+      });
+      visual.addEventListener('pointerleave', function (e) {
+        if (e.pointerType === 'touch') return;
+        setOn(false);
+      });
+      visual.addEventListener('focus', function () { setOn(true); });
+      visual.addEventListener('blur', function () { setOn(false); });
+
+      /* Tap/click toggles only on devices without a real hover */
+      visual.addEventListener('click', function () {
+        if (window.matchMedia && window.matchMedia('(hover: none)').matches) toggle();
+      });
+      visual.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+        else if (e.key === 'Escape') setOn(false);
+      });
+    });
+  }
+
   ready(function () {
     markLegacyNavigation();
     buildNavbar();
     initLoader();
     initLifeCarousels();
+    initConnectBagTools();
   });
 })();
