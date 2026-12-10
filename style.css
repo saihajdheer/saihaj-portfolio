@@ -1627,7 +1627,8 @@
   opacity: 0;
   transform: translateY(10px) scale(0.5) rotate(-8deg);
   transition: opacity 0.35s ease var(--d, 0s), transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0s);
-  pointer-events: none;
+  pointer-events: auto;
+  cursor: pointer;
 }
 
 .home-bag-tool svg { width: 24px; height: 24px; display: block; }
@@ -1637,6 +1638,40 @@
 .home-bag-card:focus-visible .home-bag-tool {
   opacity: 1;
   transform: translateY(0) scale(1) rotate(0deg);
+}
+
+/* App name pill — shows only on the individual badge being hovered */
+.home-bag-tool-name {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translate(-50%, 4px) scale(0.9);
+  background: #fff;
+  border: 1.5px solid rgba(232, 88, 122, 0.4);
+  color: #3c3633;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  padding: 6px 12px 7px;
+  border-radius: 999px;
+  box-shadow: 0 8px 18px rgba(80, 55, 40, 0.18);
+  opacity: 0;
+  transition: opacity 0.22s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.home-bag-tool:hover .home-bag-tool-name {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+.home-bag-card:hover .home-bag-tool:hover {
+  transform: translateY(-2px) scale(1.14) rotate(0deg);
+  border-color: #e8587a;
+  z-index: 6;
 }
 
 @keyframes homeBagTwinkle {
