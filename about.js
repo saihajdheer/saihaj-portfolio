@@ -167,6 +167,22 @@ document.addEventListener('DOMContentLoaded', function () {
     bubble.addEventListener('click', function () {
       openTool(bubble.getAttribute('data-tool'), bubble);
     });
+
+    /* Hover/focus info-card fallback: mirrors the CSS :hover/:focus-visible
+       reveal with a class so the description card appears reliably even
+       while the bubble's float animation is moving it. */
+    bubble.addEventListener('pointerenter', function () {
+      bubble.classList.add('is-hovered');
+    });
+    bubble.addEventListener('pointerleave', function () {
+      bubble.classList.remove('is-hovered');
+    });
+    bubble.addEventListener('focus', function () {
+      bubble.classList.add('is-hovered');
+    });
+    bubble.addEventListener('blur', function () {
+      bubble.classList.remove('is-hovered');
+    });
   });
 
   if (toolDetailClose) toolDetailClose.addEventListener('click', closeTool);
