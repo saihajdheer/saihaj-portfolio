@@ -332,9 +332,17 @@
     .center-photo {
       position: absolute;
       left: 50%;
-      bottom: -16px;
-      transform: translateX(-50%);
-      width: 330px;
+      /* Vertically centred in the hero scene (below the headline, between
+         the polaroids) instead of anchored to the scene bottom — on tall
+         screens the bottom anchor pushed her hundreds of px below the
+         headline, and on short laptop screens the -16px offset let the
+         portrait spill past the bottom of the initial viewport. */
+      top: 50%;
+      transform: translate(-50%, -50%);
+      /* Original 330px at desktop sizes; scales down with viewport width
+         and height (aspect ratio preserved by height:auto on the img) so
+         she always fits inside the initial viewport. */
+      width: clamp(240px, min(24vw, 44vh), 330px);
       height: auto;
       z-index: 10;
       line-height: 0;
@@ -346,7 +354,16 @@
     }
 
     .center-photo:hover {
-      transform: translateX(-50%) translateY(-6px);
+      transform: translate(-50%, calc(-50% - 6px));
+    }
+
+    /* Shorter laptop viewports: cap the portrait a little smaller so the
+       centred composition keeps clear headroom above the headline and
+       her fading bottom edge stays inside the hero. */
+    @media (min-width: 769px) and (max-height: 820px) {
+      .center-photo {
+        width: clamp(230px, min(23vw, 40vh), 310px);
+      }
     }
 
     .center-photo:hover .photo-hint {
