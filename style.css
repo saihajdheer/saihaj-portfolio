@@ -1869,6 +1869,23 @@
 .connect-social:hover svg { transform: scale(1.15); }
 .connect-social:active { transform: translateY(-1px) scale(0.98); }
 
+/* Brand colours — icon always in brand colour, border/text/shadow match on hover.
+   Order in the panel: LinkedIn, Behance, Instagram, X, Email. */
+.connect-social--linkedin svg { color: #0a66c2; }
+.connect-social--linkedin:hover { border-color: #0a66c2; color: #0a66c2; box-shadow: 0 12px 24px rgba(10, 102, 194, 0.22); }
+
+.connect-social--behance svg { color: #1769ff; }
+.connect-social--behance:hover { border-color: #1769ff; color: #1769ff; box-shadow: 0 12px 24px rgba(23, 105, 255, 0.22); }
+
+.connect-social--instagram svg { color: #e1306c; }
+.connect-social--instagram:hover { border-color: #e1306c; color: #e1306c; box-shadow: 0 12px 24px rgba(225, 48, 108, 0.22); }
+
+.connect-social--x svg { color: #000; }
+.connect-social--x:hover { border-color: #000; color: #000; box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2); }
+
+.connect-social--email svg { color: #f08300; }
+.connect-social--email:hover { border-color: #f08300; color: #f08300; box-shadow: 0 12px 24px rgba(240, 131, 0, 0.22); }
+
 @media (max-width: 900px) {
   .connect-section { padding: 52px 20px 64px; }
   .connect-panel {
