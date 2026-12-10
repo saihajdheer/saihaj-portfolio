@@ -128,8 +128,7 @@ html { scroll-behavior: smooth; }
 .hb-hero-phonewrap--right { transform: rotate(2deg); margin-top: 46px; }
 .hb-hero-phones:hover .hb-hero-phonewrap--front { transform: rotate(-2.4deg) translateY(-4px); }
 .hb-hero-phones:hover .hb-hero-phonewrap--right { transform: rotate(3deg) translateY(4px); }
-.hb-hero-phones .hbapp-phone { zoom: 1.14; }
-.hb-hero-phones .hbapp-phone { pointer-events: none; }
+.hb-hero-phones .hb-real-phone { width: 252px; pointer-events: none; }
 
 .hb-overview { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 72px; border-top: 1px solid var(--hb-line); }
 .hb-ov-card { padding: 24px 22px 0 0; }
@@ -478,6 +477,10 @@ html { scroll-behavior: smooth; }
 .hbapp-postaction { font-size: 8px; color: #888; display: flex; align-items: center; gap: 3px; }
 .hbapp-postbadge { background: #FFF3CC; border-radius: 8px; padding: 4px 8px; display: inline-flex; align-items: center; gap: 4px; font-size: 8px; color: #B8860B; font-weight: 600; margin-bottom: 6px; }
 
+/* ---------- Real exported screens (assets/haabit/screens) ---------- */
+.hb-real-phone { width: 240px; border-radius: 30px; overflow: hidden; background: #fff; border: 2px solid #E8E0D0; box-shadow: 0 8px 32px rgba(180,140,60,0.10); line-height: 0; transition: border-color 0.25s ease, box-shadow 0.25s ease; }
+.hb-real-phone img { display: block; width: 100%; height: auto; }
+
 /* ---------- Mockup lineup (case-study presentation frame) ---------- */
 .hb-mockup-row {
   display: flex; gap: 22px; align-items: flex-start; justify-content: flex-start;
@@ -486,9 +489,9 @@ html { scroll-behavior: smooth; }
 }
 .hb-mockup { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 12px; cursor: pointer; scroll-snap-align: center; border-radius: 38px; transition: transform 0.25s ease; }
 .hb-mockup:hover { transform: translateY(-3px); }
-.hb-mockup .hbapp-phone { zoom: 1.06; transition: border-color 0.25s ease, box-shadow 0.25s ease; }
+.hb-mockup .hb-real-phone { transition: border-color 0.25s ease, box-shadow 0.25s ease; }
 .hb-mockup button, .hb-mockup input { pointer-events: none; }
-.hb-mockup.is-active .hbapp-phone { border-color: #1a1a1a; box-shadow: 0 20px 44px rgba(0,0,0,0.16); }
+.hb-mockup.is-active .hb-real-phone { border-color: #1a1a1a; box-shadow: 0 20px 44px rgba(0,0,0,0.16); }
 .hb-mockup:focus-visible { outline: 2px solid var(--hb-yellow); outline-offset: 4px; }
 .hb-mockup-label { font-family: 'Inter Tight', sans-serif; font-size: 11px; font-weight: 500; color: #888; letter-spacing: 0.06em; text-transform: uppercase; text-align: center; }
 .hb-mockup.is-active .hb-mockup-label { color: var(--hb-ink); font-weight: 700; }
