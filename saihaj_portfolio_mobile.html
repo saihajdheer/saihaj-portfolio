@@ -651,6 +651,28 @@
       display: block;
     }
 
+    /* Uploaded HAABIT/SaathiCare banners: keep their exact 2300/952
+       proportions (no crop) with a smooth hover fade to the hover image. */
+    .mpc-uploaded-wrap {
+      aspect-ratio: 2300 / 952;
+      position: relative;
+    }
+
+    .mpc-uploaded-wrap > img {
+      position: absolute;
+      inset: 0;
+    }
+
+    .mpc-uploaded-wrap .mpc-hover-img {
+      opacity: 0;
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .mobile-project-card:hover .mpc-uploaded-wrap .mpc-hover-img,
+    .mobile-project-card:active .mpc-uploaded-wrap .mpc-hover-img {
+      opacity: 1;
+    }
+
     .mpc-details {
       padding: 20px 16px;
       display: flex;
@@ -1665,8 +1687,9 @@
       <div class="projects-grid">
         <!-- 0. HAABIT Project Card -->
         <a href="haabit_case_study.html" class="mobile-project-card reveal-on-scroll">
-          <div class="mpc-image-wrap">
-            <img src="assets/haabit/haabit-cover-mobile.webp" loading="lazy" decoding="async" alt="HAABIT habit tracking app cover">
+          <div class="mpc-image-wrap mpc-uploaded-wrap">
+            <img src="assets/habbit%20cover.png" loading="lazy" decoding="async" alt="HAABIT habit tracking app cover">
+            <img class="mpc-hover-img" src="assets/habbit%20hover%20(1).png" loading="lazy" decoding="async" alt="" aria-hidden="true">
           </div>
           <div class="mpc-details">
             <span class="mpc-category">UX CASE STUDY ✦ APP</span>
@@ -1678,8 +1701,9 @@
 
         <!-- SaathiCare Project Card -->
         <a href="saathicare_case_study.html" class="mobile-project-card reveal-on-scroll">
-          <div class="mpc-image-wrap">
-            <img src="assets/saathicare/saathicare-cover.webp" loading="lazy" decoding="async" alt="SaathiCare elder-care app cover">
+          <div class="mpc-image-wrap mpc-uploaded-wrap">
+            <img src="assets/saathi%20care%20cover.png" loading="lazy" decoding="async" alt="SaathiCare elder-care app cover">
+            <img class="mpc-hover-img" src="assets/saathi%20care%20hover.png" loading="lazy" decoding="async" alt="" aria-hidden="true">
           </div>
           <div class="mpc-details">
             <span class="mpc-category">UX CASE STUDY ✦ APP</span>
@@ -1819,7 +1843,7 @@
           <figure class="lc-card" style="--tilt:-2deg;--lift:10px">
             <span class="lc-tape" aria-hidden="true"></span>
             <div class="lc-photo"><img src="assets/not-designing/11-events-group-photo.png" width="720" height="960" loading="lazy" decoding="async" draggable="false" alt="Black and white group photograph with friends"></div>
-            <figcaption>the whole gang</figcaption>
+            <figcaption>cute little delegates ♡</figcaption>
           </figure>
           <figure class="lc-card" style="--tilt:2.4deg;--lift:4px">
             <span class="lc-tape" aria-hidden="true"></span>
@@ -1881,7 +1905,7 @@
           <figure class="lc-card" style="--tilt:-2deg;--lift:10px">
             <span class="lc-tape" aria-hidden="true"></span>
             <div class="lc-photo"><img src="assets/not-designing/11-events-group-photo.png" width="720" height="960" loading="lazy" decoding="async" draggable="false" alt=""></div>
-            <figcaption>the whole gang</figcaption>
+            <figcaption>cute little delegates ♡</figcaption>
           </figure>
           <figure class="lc-card" style="--tilt:2.4deg;--lift:4px">
             <span class="lc-tape" aria-hidden="true"></span>
