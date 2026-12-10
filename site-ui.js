@@ -11,7 +11,6 @@
   var root = document.documentElement;
   var fileName = (window.location.pathname.split('/').pop() || '').toLowerCase();
   var isHomePage = fileName === '' || fileName === 'index.html' || fileName === 'saihaj_portfolio_mobile.html';
-  var isAboutPage = fileName === 'about.html';
   // Any case-study page (dyslexai / haabit / saathicare / helpsters /
   // eventastic / asmun, and future ones) highlights "Projects" in the navbar.
   var isCaseStudyPage = fileName.indexOf('_case_study') !== -1;
@@ -67,7 +66,7 @@
     var links = [
       { key: 'home', label: 'Home', href: isHomePage ? '#home' : 'index.html' },
       { key: 'projects', label: 'Projects', href: isHomePage ? '#projects' : 'index.html#projects' },
-      { key: 'about', label: 'About', href: isHomePage ? '#about' : (isAboutPage ? '#intro' : 'index.html#about') },
+      { key: 'about', label: 'About', href: isHomePage ? '#about' : 'index.html#about' },
       { key: 'playground', label: 'Playground', href: isHomePage ? '#playground' : 'index.html#playground' }
     ];
 
@@ -169,7 +168,7 @@
       nav.classList.toggle('is-scrolled', window.scrollY > 8);
     }, { passive: true });
 
-    var initialKey = isAboutPage ? 'about' : (isCaseStudyPage ? 'projects' : 'home');
+    var initialKey = isCaseStudyPage ? 'projects' : 'home';
     if (isHomePage) {
       if (window.location.hash === '#projects') initialKey = 'projects';
       if (window.location.hash === '#about') initialKey = 'about';
