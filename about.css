@@ -648,10 +648,10 @@ button, input, textarea { font: inherit; color: inherit; }
 /* Clickable area over the bag inside the original image */
 .bag-hotspot {
   position: absolute;
-  left: 27%;
-  top: 54%;
-  width: 46%;
-  height: 40%;
+  left: 19%;
+  top: 33%;
+  width: 32%;
+  height: 30%;
   z-index: 5;
   background: transparent;
   border: none;
@@ -945,6 +945,53 @@ button, input, textarea { font: inherit; color: inherit; }
   white-space: nowrap;
 }
 
+/* Laptop + diary that pop out of the opened bag */
+.bag-item {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  opacity: 0;
+  transform: translateY(48px) scale(0.65) rotate(var(--itemrot, 0deg));
+  pointer-events: none;
+}
+
+.bag-item svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 8px 14px rgba(90, 50, 45, 0.18));
+}
+
+.bag-item-label {
+  font-family: var(--font-hand);
+  font-size: 14px;
+  font-weight: 700;
+  color: #c7365b;
+  line-height: 1;
+  background: rgba(255, 253, 251, 0.94);
+  border: 1px dashed rgba(232, 88, 122, 0.55);
+  border-radius: 999px;
+  padding: 3px 11px 4px;
+  margin-top: -6px;
+  box-shadow: 0 4px 10px rgba(90, 50, 45, 0.18);
+}
+
+.bag-item-laptop { left: 14px; top: -66px; width: 120px; --itemrot: -6deg; }
+.bag-item-diary { right: 12px; top: -54px; width: 82px; --itemrot: 7deg; }
+
+.bag-stage.is-open .bag-item-laptop { animation: bagItemPop 0.75s var(--ease-spring) 0.5s forwards; }
+.bag-stage.is-open .bag-item-diary { animation: bagItemPop 0.75s var(--ease-spring) 0.65s forwards; }
+
+@keyframes bagItemPop {
+  0% { opacity: 0; transform: translateY(48px) scale(0.65) rotate(var(--itemrot, 0deg)); }
+  60% { opacity: 1; }
+  78% { transform: translateY(-10px) scale(1.05) rotate(var(--itemrot, 0deg)); }
+  100% { opacity: 1; transform: translateY(0) scale(1) rotate(var(--itemrot, 0deg)); }
+}
+
 /* Floating tools */
 .tools-orbit {
   position: absolute;
@@ -952,6 +999,20 @@ button, input, textarea { font: inherit; color: inherit; }
   z-index: 8;
   pointer-events: none;
 }
+
+/* Dotted doodle arrows from the bag out to each bubble (desktop orbit only) */
+.orbit-arrows {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+  opacity: 0;
+  transition: opacity 0.5s ease 0.35s;
+  pointer-events: none;
+}
+
+.bag-stage.is-open .orbit-arrows { opacity: 1; }
 
 .tool-bubble {
   position: absolute;
@@ -961,7 +1022,7 @@ button, input, textarea { font: inherit; color: inherit; }
   flex-direction: column;
   align-items: center;
   gap: 7px;
-  width: 92px;
+  width: 106px;
   padding: 12px 6px 10px;
   background: rgba(255, 255, 255, 0.94);
   border: 1px solid rgba(215, 200, 190, 0.7);
@@ -991,6 +1052,54 @@ button, input, textarea { font: inherit; color: inherit; }
 }
 
 .tool-bubble:hover .tool-icon-wrap { transform: translateY(-3px) scale(1.06) rotate(-2deg); }
+
+/* Gentle continuous float + hover grow (own layers so they don't fight the pop-in) */
+.tool-hoverzoom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  transition: transform 0.35s var(--ease-spring);
+}
+
+.tool-bubble:hover .tool-hoverzoom,
+.tool-bubble:focus-visible .tool-hoverzoom { transform: scale(1.08); }
+
+.tool-float {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  animation: bubbleFloat 3.4s ease-in-out infinite alternate;
+  animation-delay: calc(var(--delay, 0s) + 0.7s);
+}
+
+@keyframes bubbleFloat {
+  from { transform: translateY(-3px) rotate(-1deg); }
+  to { transform: translateY(4px) rotate(1deg); }
+}
+
+/* Short how-I-use-it line revealed on hover / keyboard focus */
+.tool-desc {
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #97897f;
+  text-align: center;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transform: translateY(3px);
+  transition: opacity 0.3s ease, transform 0.3s ease, max-height 0.3s ease;
+}
+
+.tool-bubble:hover .tool-desc,
+.tool-bubble:focus-visible .tool-desc {
+  opacity: 1;
+  max-height: 52px;
+  transform: translateY(0);
+}
 
 .tool-icon-wrap {
   display: grid;
@@ -1748,6 +1857,7 @@ button, input, textarea { font: inherit; color: inherit; }
   .bag-stage { min-height: 680px; }
   .bag-scene { height: 640px; }
   .reveal-stage { height: 580px; }
+  .orbit-arrows { display: none; }
   .tool-bubble { transform: translate(-50%, -50%) translate(calc(var(--tx) * 0.78), calc(var(--ty) * 0.78)) scale(0.3) rotate(var(--rot)); }
   @keyframes toolPop {
     0% { opacity: 0; transform: translate(-50%, -50%) translate(calc(var(--tx) * 0.12), calc(var(--ty) * 0.12)) scale(0.25) rotate(var(--rot)); }
@@ -1853,6 +1963,10 @@ button, input, textarea { font: inherit; color: inherit; }
   .tool-icon-wrap { width: 44px; height: 44px; border-radius: 12px; }
   .tool-logo { width: 34px; height: 34px; }
   .tool-name { font-size: 10px; }
+  .tool-desc { display: none; }
+  .bag-item-laptop { left: 6px; top: -50px; width: 94px; }
+  .bag-item-diary { right: 4px; top: -42px; width: 66px; }
+  .bag-item-label { font-size: 12px; }
   .bag-close-btn { position: static; transform: none; margin: 16px auto 0; }
   .bag-close-btn:hover { transform: translateY(-2px); }
 

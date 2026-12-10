@@ -96,43 +96,33 @@ document.addEventListener('DOMContentLoaded', function () {
   var TOOL_DATA = {
     figma: {
       name: 'Figma',
-      purpose: 'UI design · prototyping · design systems',
+      purpose: 'UI design · Prototyping · Design systems',
       desc: 'My home base for almost everything — wireframes, polished interfaces, prototypes and tidy component libraries. If an idea needs to become a screen, it usually starts here.'
     },
     photoshop: {
-      name: 'Photoshop',
-      purpose: 'Retouching · mockups · image craft',
+      name: 'Adobe Photoshop',
+      purpose: 'Photo retouching · Mockups · Image editing',
       desc: 'Where I clean up imagery, build realistic device and print mockups, and add the final layer of texture to case studies and visuals.'
     },
     illustrator: {
-      name: 'Illustrator',
-      purpose: 'Vector graphics · icons · illustration',
+      name: 'Adobe Illustrator',
+      purpose: 'Vector icons · Logo & brand marks · Illustration',
       desc: 'For crisp logos, icons, hand-drawn vector doodles and the little illustrated details that give a project its personality.'
-    },
-    framer: {
-      name: 'Framer',
-      purpose: 'Interactive prototypes · motion',
-      desc: 'When a prototype needs to feel real, I use Framer to test transitions, micro-interactions and responsive behaviour with actual motion.'
     },
     canva: {
       name: 'Canva',
-      purpose: 'Quick social · presentations · moodboards',
+      purpose: 'Social media design · Presentations · Moodboards',
       desc: 'My fast lane for social posts, presentation decks and rough moodboards — great for getting ideas in front of people quickly.'
     },
     notion: {
       name: 'Notion',
-      purpose: 'Research notes · planning · documentation',
+      purpose: 'Research organisation · Project planning · Documentation',
       desc: 'Every project gets a Notion page: user insights, task lists, design decisions and the messy thinking that slowly turns into structure.'
     },
-    miro: {
-      name: 'Miro',
-      purpose: 'Journey maps · ideation · workshops',
-      desc: 'Where I spread everything out — journey maps, affinity clusters, crazy-eights and collaborative brainstorms before the pixels begin.'
-    },
     ai: {
-      name: 'AI tools',
-      purpose: 'Research helpers · ideation · efficiency',
-      desc: 'I use AI as a thoughtful assistant — for quick research summaries, naming explorations, alt copy and speeding up the repetitive parts so I can focus on the craft.'
+      name: 'Generative AI / AI Prompting',
+      purpose: 'Prompt engineering · Ideation · Research & copy help',
+      desc: 'My thoughtful sidekick for prompting — brainstorming directions, quick research summaries, naming explorations and first-draft copy, so the repetitive parts move faster and I can focus on the craft.'
     }
   };
 
