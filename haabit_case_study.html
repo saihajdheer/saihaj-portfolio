@@ -21,6 +21,7 @@
     <a href="#overview" class="hb-subnav-link" data-hb-section="overview">Overview</a>
     <a href="#problem" class="hb-subnav-link" data-hb-section="problem">Problem</a>
     <a href="#research" class="hb-subnav-link" data-hb-section="research">Research</a>
+    <a href="#personas" class="hb-subnav-link" data-hb-section="personas">Personas</a>
     <a href="#ideation" class="hb-subnav-link" data-hb-section="ideation">Ideation</a>
     <a href="#system" class="hb-subnav-link" data-hb-section="system">Design System</a>
     <a href="#final-ui" class="hb-subnav-link" data-hb-section="final-ui">Final UI</a>
@@ -120,7 +121,7 @@
       <div>
         <p class="hb-eyebrow">Research &amp; Discovery</p>
         <h2>What the research <em>actually showed</em></h2>
-        <p class="hb-sec-lede">Evidence comes from the persona, empathy-map and journey deliverables — qualitative, no invented percentages or testing outcomes.</p>
+        <p class="hb-sec-lede"><b>Research methodology:</b> qualitative synthesis from persona, empathy-map and journey deliverables — no sample-size survey dataset or usability-test outcomes are claimed.</p>
       </div>
     </div>
     <div class="hb-signal-grid">
@@ -144,91 +145,99 @@
       <span><b>Solution</b> mood-aware flexibility</span><i aria-hidden="true">→</i>
       <span><b>Rationale</b> continue, not restart</span>
     </div>
-    <details class="hb-details hb-reveal">
-      <summary>Personas &amp; empathy maps</summary>
-      <div class="hb-details-body">
-        <!-- ============ PERSONAS (moved from #personas) ============ -->
-        <div class="hb-tabs hb-reveal" role="tablist" aria-label="Choose persona">
-          <button type="button" class="hb-tab is-active" data-hb-tab="arjun" role="tab" aria-selected="true">Arjun — the student</button>
-          <button type="button" class="hb-tab" data-hb-tab="priya" role="tab" aria-selected="false">Priya — the young professional</button>
-        </div>
-
-        <!-- ARJUN -->
-        <div class="hb-persona-panel is-active" data-hb-panel="arjun" role="tabpanel">
-          <div class="hb-persona-grid">
-            <article class="hb-persona-card hb-reveal">
-              <div class="hb-persona-top">
-                <img src="assets/haabit/arjun.webp" alt="Portrait representing Arjun Sharma" width="1024" height="1024" loading="lazy">
-                <div>
-                  <p class="hb-persona-kicker">User Persona 1</p>
-                  <h3>Arjun Sharma</h3>
-                  <p class="hb-persona-meta">20 years · Engineering Student · Pune</p>
-                </div>
-              </div>
-              <blockquote class="hb-persona-quote">“I start strong but lose motivation when I break a streak. I wish the app understood that life gets messy sometimes.”</blockquote>
-              <p class="hb-persona-bio">Arjun is a 3rd-year B.Tech student who wants to build productive daily routines. He has tried Streaks and Habitica but abandoned both after 2 weeks.</p>
-              <div class="hb-persona-cols">
-                <div><h4>Goals</h4><ul><li>Build a consistent morning routine</li><li>Read 20 pages daily</li><li>Exercise 4×/week without pressure</li><li>Track mood alongside habits</li></ul></div>
-                <div><h4>Pain Points</h4><ul><li>Feels guilty when streaks break</li><li>No flexibility for exam periods or mood dips</li><li>Complex dashboards feel overwhelming</li><li>Too many notifications cause fatigue</li></ul></div>
-                <div><h4>Motivations</h4><ul><li>Rewards and badges for small wins</li><li>Encouraging notifications, not robotic ones</li><li>Progress through micro-milestones</li><li>Connecting with peers who share goals</li></ul></div>
-                <div><h4>Tech &amp; Behavior</h4><ul><li>Uses phone 4–5 hrs/day, prefers mobile apps</li><li>Checks habits morning &amp; before bed</li><li>Loses interest after 10–14 days</li><li>Responds well to gamified elements</li></ul></div>
-              </div>
-            </article>
-
-            <div class="hb-empathy hb-reveal" aria-label="Empathy map for Arjun">
-              <p class="hb-empathy-title">Empathy Map — Arjun Sharma <span>Engineering Student, 20, Pune</span></p>
-              <div class="hb-empathy-grid">
-                <div class="hb-empathy-cell hb-empathy-cell--say"><h4>Says</h4><ul><li>“I always start but never finish”</li><li>“I want something simple, not a dashboard”</li><li>“Breaking a streak feels like starting over”</li><li>“Too many notifications annoy me”</li></ul></div>
-                <div class="hb-empathy-cell hb-empathy-cell--think"><h4>Thinks</h4><ul><li>“Maybe I’m just not disciplined enough”</li><li>“Why can’t I stick to anything for 2 weeks?”</li><li>“These apps make me feel worse”</li><li>“I need something that works with my life”</li></ul></div>
-                <div class="hb-empathy-cell hb-empathy-cell--do"><h4>Does</h4><ul><li>Downloads habit apps, uses them 1–2 weeks</li><li>Mutes notifications after a few days</li><li>Sets ambitious goals without breaking them down</li><li>Abandons apps after first major streak break</li></ul></div>
-                <div class="hb-empathy-cell hb-empathy-cell--feel"><h4>Feels</h4><ul><li>Guilty after missing a day</li><li>Frustrated by rigid streak mechanics</li><li>Hopeful when he sees small progress</li><li>Overwhelmed by complex interfaces</li></ul></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- PRIYA -->
-        <div class="hb-persona-panel" data-hb-panel="priya" role="tabpanel" hidden>
-          <div class="hb-persona-grid">
-            <article class="hb-persona-card">
-              <div class="hb-persona-top">
-                <img src="assets/haabit/priya.webp" alt="Portrait representing Priya Sharma" width="1024" height="1024" loading="lazy">
-                <div>
-                  <p class="hb-persona-kicker">User Persona 2</p>
-                  <h3>Priya Sharma</h3>
-                  <p class="hb-persona-meta">25 years · Junior UX Designer · Mumbai</p>
-                </div>
-              </div>
-              <blockquote class="hb-persona-quote">“I need an app that adapts to my energy levels. Some days I can do everything, other days I can barely get up.”</blockquote>
-              <p class="hb-persona-bio">Priya works at a startup with irregular hours. She wants to maintain fitness, meditate daily, and learn new tools. Her mood fluctuates with workload.</p>
-              <div class="hb-persona-cols">
-                <div><h4>Goals</h4><ul><li>Meditate 10 min daily</li><li>Workout 3×/week with flexibility</li><li>Upskill by learning 1 new tool/month</li><li>Maintain work-life balance</li></ul></div>
-                <div><h4>Pain Points</h4><ul><li>Rigid timelines don’t match her schedule</li><li>Streak breaks feel like total failure</li><li>Apps don’t consider emotional states</li><li>No roadmap to break big goals into steps</li></ul></div>
-                <div><h4>Motivations</h4><ul><li>Empathetic check-ins and gentle nudges</li><li>AI-generated plans that adapt to mood</li><li>Community with similar goals</li><li>Visual progress that celebrates small wins</li></ul></div>
-                <div><h4>Tech &amp; Behavior</h4><ul><li>Heavy iPhone user, prefers clean iOS-like UIs</li><li>Tracks habits during commute or lunch</li><li>Wants AI suggestions, not manual planning</li><li>Drops apps that feel cluttered or noisy</li></ul></div>
-              </div>
-            </article>
-
-            <div class="hb-empathy" aria-label="Empathy map for Priya">
-              <p class="hb-empathy-title">Empathy Map — Priya Sharma <span>Junior UX Designer, 25, Mumbai</span></p>
-              <div class="hb-empathy-grid">
-                <div class="hb-empathy-cell hb-empathy-cell--say"><h4>Says</h4><ul><li>“My energy changes every day, apps don’t get that”</li><li>“A kind notification would help more”</li><li>“If I skip today, the whole week feels wasted”</li><li>“I want the app to suggest, not just track”</li><li>“I want to see how others manage the same habits”</li></ul></div>
-                <div class="hb-empathy-cell hb-empathy-cell--think"><h4>Thinks</h4><ul><li>“Am I doing enough compared to others?”</li><li>“I need a system, not just a checklist”</li><li>“What if AI could plan my habits for me?”</li></ul></div>
-                <div class="hb-empathy-cell hb-empathy-cell--do"><h4>Does</h4><ul><li>Uses Apple Health and Notion for tracking</li><li>Adjusts habits based on mood without a system</li><li>Seeks online communities for accountability</li><li>Often resets and restarts habit apps</li></ul></div>
-                <div class="hb-empathy-cell hb-empathy-cell--feel"><h4>Feels</h4><ul><li>Anxious about inconsistency</li><li>Motivated when she sees peers’ progress</li><li>Tired of self-blame after low-energy days</li><li>Excited by apps with emotional intelligence</li></ul></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </details>
   </div>
 </section>
-<!-- ============ 07 · IDEATION & FEATURE SELECTION ============ -->
-<section id="ideation" class="hb-section hb-section--tint">
+<!-- ============ 03 · PERSONAS & EMPATHY MAPS ============ -->
+<section id="personas" class="hb-section">
   <div class="hb-container">
     <div class="hb-sec-head hb-reveal">
       <span class="hb-sec-num">03</span>
+      <div>
+        <p class="hb-eyebrow">User Understanding</p>
+        <h2>Two different routines. <em>One shared need.</em></h2>
+        <p class="hb-sec-lede">Arjun and Priya differ in age, work and routine, but both need a system that flexes when energy and schedules change. Switch personas to compare their goals, pain points and empathy maps.</p>
+      </div>
+    </div>
+
+    <div class="hb-tabs hb-reveal" role="tablist" aria-label="Choose persona">
+      <button type="button" class="hb-tab is-active" data-hb-tab="arjun" role="tab" aria-selected="true">Arjun — the student</button>
+      <button type="button" class="hb-tab" data-hb-tab="priya" role="tab" aria-selected="false">Priya — the young professional</button>
+    </div>
+
+    <!-- ARJUN -->
+    <div class="hb-persona-panel is-active" data-hb-panel="arjun" role="tabpanel">
+      <div class="hb-persona-grid">
+        <article class="hb-persona-card hb-reveal">
+          <div class="hb-persona-top">
+            <img src="assets/haabit/arjun.webp" alt="Portrait representing Arjun Sharma" width="1024" height="1024" loading="lazy">
+            <div>
+              <p class="hb-persona-kicker">User Persona 1</p>
+              <h3>Arjun Sharma</h3>
+              <p class="hb-persona-meta">20 years · Engineering Student · Pune</p>
+            </div>
+          </div>
+          <blockquote class="hb-persona-quote">“I start strong but lose motivation when I break a streak. I wish the app understood that life gets messy sometimes.”</blockquote>
+          <p class="hb-persona-bio">Arjun is a 3rd-year B.Tech student who wants to build productive daily routines. He has tried Streaks and Habitica but abandoned both after 2 weeks.</p>
+          <div class="hb-persona-cols">
+            <div><h4>Goals</h4><ul><li>Build a consistent morning routine</li><li>Read 20 pages daily</li><li>Exercise 4×/week without pressure</li><li>Track mood alongside habits</li></ul></div>
+            <div><h4>Pain Points</h4><ul><li>Feels guilty when streaks break</li><li>No flexibility for exam periods or mood dips</li><li>Complex dashboards feel overwhelming</li><li>Too many notifications cause fatigue</li></ul></div>
+            <div><h4>Motivations</h4><ul><li>Rewards and badges for small wins</li><li>Encouraging notifications, not robotic ones</li><li>Progress through micro-milestones</li><li>Connecting with peers who share goals</li></ul></div>
+            <div><h4>Tech &amp; Behavior</h4><ul><li>Uses phone 4–5 hrs/day, prefers mobile apps</li><li>Checks habits morning &amp; before bed</li><li>Loses interest after 10–14 days</li><li>Responds well to gamified elements</li></ul></div>
+          </div>
+        </article>
+
+        <div class="hb-empathy hb-reveal" aria-label="Empathy map for Arjun">
+          <p class="hb-empathy-title">Empathy Map — Arjun Sharma <span>Engineering Student, 20, Pune</span></p>
+          <div class="hb-empathy-grid">
+            <div class="hb-empathy-cell hb-empathy-cell--say"><h4>Says</h4><ul><li>“I always start but never finish”</li><li>“I want something simple, not a dashboard”</li><li>“Breaking a streak feels like starting over”</li><li>“Too many notifications annoy me”</li></ul></div>
+            <div class="hb-empathy-cell hb-empathy-cell--think"><h4>Thinks</h4><ul><li>“Maybe I’m just not disciplined enough”</li><li>“Why can’t I stick to anything for 2 weeks?”</li><li>“These apps make me feel worse”</li><li>“I need something that works with my life”</li></ul></div>
+            <div class="hb-empathy-cell hb-empathy-cell--do"><h4>Does</h4><ul><li>Downloads habit apps, uses them 1–2 weeks</li><li>Mutes notifications after a few days</li><li>Sets ambitious goals without breaking them down</li><li>Abandons apps after first major streak break</li></ul></div>
+            <div class="hb-empathy-cell hb-empathy-cell--feel"><h4>Feels</h4><ul><li>Guilty after missing a day</li><li>Frustrated by rigid streak mechanics</li><li>Hopeful when he sees small progress</li><li>Overwhelmed by complex interfaces</li></ul></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRIYA -->
+    <div class="hb-persona-panel" data-hb-panel="priya" role="tabpanel" hidden>
+      <div class="hb-persona-grid">
+        <article class="hb-persona-card">
+          <div class="hb-persona-top">
+            <img src="assets/haabit/priya.webp" alt="Portrait representing Priya Sharma" width="1024" height="1024" loading="lazy">
+            <div>
+              <p class="hb-persona-kicker">User Persona 2</p>
+              <h3>Priya Sharma</h3>
+              <p class="hb-persona-meta">25 years · Junior UX Designer · Mumbai</p>
+            </div>
+          </div>
+          <blockquote class="hb-persona-quote">“I need an app that adapts to my energy levels. Some days I can do everything, other days I can barely get up.”</blockquote>
+          <p class="hb-persona-bio">Priya works at a startup with irregular hours. She wants to maintain fitness, meditate daily, and learn new tools. Her mood fluctuates with workload.</p>
+          <div class="hb-persona-cols">
+            <div><h4>Goals</h4><ul><li>Meditate 10 min daily</li><li>Workout 3×/week with flexibility</li><li>Upskill by learning 1 new tool/month</li><li>Maintain work-life balance</li></ul></div>
+            <div><h4>Pain Points</h4><ul><li>Rigid timelines don’t match her schedule</li><li>Streak breaks feel like total failure</li><li>Apps don’t consider emotional states</li><li>No roadmap to break big goals into steps</li></ul></div>
+            <div><h4>Motivations</h4><ul><li>Empathetic check-ins and gentle nudges</li><li>AI-generated plans that adapt to mood</li><li>Community with similar goals</li><li>Visual progress that celebrates small wins</li></ul></div>
+            <div><h4>Tech &amp; Behavior</h4><ul><li>Heavy iPhone user, prefers clean iOS-like UIs</li><li>Tracks habits during commute or lunch</li><li>Wants AI suggestions, not manual planning</li><li>Drops apps that feel cluttered or noisy</li></ul></div>
+          </div>
+        </article>
+
+        <div class="hb-empathy" aria-label="Empathy map for Priya">
+          <p class="hb-empathy-title">Empathy Map — Priya Sharma <span>Junior UX Designer, 25, Mumbai</span></p>
+          <div class="hb-empathy-grid">
+            <div class="hb-empathy-cell hb-empathy-cell--say"><h4>Says</h4><ul><li>“My energy changes every day, apps don’t get that”</li><li>“A kind notification would help more”</li><li>“If I skip today, the whole week feels wasted”</li><li>“I want the app to suggest, not just track”</li><li>“I want to see how others manage the same habits”</li></ul></div>
+            <div class="hb-empathy-cell hb-empathy-cell--think"><h4>Thinks</h4><ul><li>“Am I doing enough compared to others?”</li><li>“I need a system, not just a checklist”</li><li>“What if AI could plan my habits for me?”</li></ul></div>
+            <div class="hb-empathy-cell hb-empathy-cell--do"><h4>Does</h4><ul><li>Uses Apple Health and Notion for tracking</li><li>Adjusts habits based on mood without a system</li><li>Seeks online communities for accountability</li><li>Often resets and restarts habit apps</li></ul></div>
+            <div class="hb-empathy-cell hb-empathy-cell--feel"><h4>Feels</h4><ul><li>Anxious about inconsistency</li><li>Motivated when she sees peers’ progress</li><li>Tired of self-blame after low-energy days</li><li>Excited by apps with emotional intelligence</li></ul></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <section id="ideation" class="hb-section hb-section--tint">
+  <div class="hb-container">
+    <div class="hb-sec-head hb-reveal">
+      <span class="hb-sec-num">04</span>
       <div>
         <p class="hb-eyebrow">Ideation &amp; Feature Selection</p>
         <h2>Design for the interruption, <em>not around it.</em></h2>
@@ -413,7 +422,7 @@
 <section id="system" class="hb-section">
   <div class="hb-container">
     <div class="hb-sec-head hb-reveal">
-      <span class="hb-sec-num">04</span>
+      <span class="hb-sec-num">05</span>
       <div>
         <p class="hb-eyebrow">Visual Identity &amp; Design System</p>
         <h2>Yellow in the product. <em>Restraint around it.</em></h2>
@@ -469,7 +478,7 @@
 <section id="final-ui" class="hb-section hb-section--tint">
   <div class="hb-container">
     <div class="hb-sec-head hb-reveal">
-      <span class="hb-sec-num">05</span>
+      <span class="hb-sec-num">06</span>
       <div>
         <p class="hb-eyebrow">Final UI &amp; Product Experience</p>
         <h2>Four screens, <em>one adaptive loop.</em></h2>
@@ -608,7 +617,7 @@
 <section id="reflection" class="hb-section">
   <div class="hb-container">
     <div class="hb-sec-head hb-reveal">
-      <span class="hb-sec-num">06</span>
+      <span class="hb-sec-num">07</span>
       <div>
         <p class="hb-eyebrow">Reflection &amp; Learnings</p>
         <h2>What the <em>bad days</em> taught me.</h2>
