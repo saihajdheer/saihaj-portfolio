@@ -332,3 +332,11 @@ html.js .bc-reveal.is-visible { opacity: 1; transform: none; }
   html { scroll-behavior: auto; }
   html.js .bc-reveal { opacity: 1 !important; transform: none !important; transition: none; }
 }
+
+/* ---------- Expandable supporting detail (keeps main flow scannable) ---------- */
+.bc-details { margin-top: 18px; background: #fff; border: 1px solid var(--bc-line); border-radius: 16px; }
+.bc-details > summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; font-family: 'Inter Tight', sans-serif; font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--bc-ink); }
+.bc-details > summary::-webkit-details-marker { display: none; }
+.bc-details > summary::after { content: '+'; font-size: 18px; font-weight: 700; color: var(--bc-accent); flex: 0 0 auto; }
+.bc-details[open] > summary::after { content: '−'; }
+.bc-details-body { padding: 2px 18px 18px; }
