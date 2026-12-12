@@ -1813,7 +1813,7 @@
 <!-- PHOTO BOOTH -->
 <style>
 /* ═══════════════════════════════════════════════
-   PHOTO BOOTH — camera center, polaroid covers camera, drag stickers from sides
+   PHOTO BOOTH — camera center, polaroid covers camera, tap stickers to add
 ═══════════════════════════════════════════════ */
 #photobooth {
   padding: 48px 20px 52px;
@@ -2257,6 +2257,111 @@
 /* Connect character bag tools sit above the tote illustration */
 .connect-visual .home-bag-tool { z-index: 5; }
 
+/* === POLAROID EDITOR: sticker panels beside the photo (never above/below) === */
+.pb-main-row {
+  flex-direction: row;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+.pb-strip {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 7px;
+  width: 40px;
+  flex: 0 0 40px;
+  transform: none !important;
+}
+.pb-strip.visible { transform: none; }
+.pb-strip .pb-strip-label { display: none; }
+.pb-strip-label {
+  font-family: 'Caveat', cursive;
+  font-size: 11.5px;
+  line-height: 1.1;
+  color: #b9b0a8;
+  text-align: center;
+}
+.pb-sticker-chip {
+  width: 40px;
+  height: 40px;
+  padding: 5px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.pb-sticker-chip:hover { transform: scale(1.06) rotate(-2deg); }
+.pb-sticker-chip:active { transform: scale(0.94); border-color: #e8587a; }
+
+/* shrink the camera/polaroid only once both panels are visible so the row fits 360px */
+.pb-strip.visible ~ .pb-cam-scale-container { width: 212px; height: 252px; }
+.pb-strip.visible ~ .pb-cam-scale-container .pb-cam-wrap { transform: scale(0.66); }
+
+/* placed sticker + selection chrome */
+.pb-placed {
+  box-sizing: border-box;
+  border: 1.5px solid transparent;
+  border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: grab; touch-action: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.pb-placed:hover { border-color: rgba(232, 88, 122, 0.35); }
+.pb-placed.selected {
+  border-color: #e8587a;
+  box-shadow: 0 0 0 3px rgba(232, 88, 122, 0.16);
+}
+.pb-placed img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.pb-stk-chrome { position: absolute; inset: 0; pointer-events: none; }
+.pb-stk-btn {
+  position: absolute; width: 26px; height: 26px; padding: 0;
+  display: none; align-items: center; justify-content: center;
+  border: 1.5px solid rgba(232, 88, 122, 0.55); border-radius: 50%;
+  background: #fff; color: #e8587a; cursor: pointer; pointer-events: auto;
+  touch-action: none; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+.pb-stk-btn svg { width: 12px; height: 12px; }
+.pb-stk-del { top: 2px; right: 2px; }
+.pb-stk-rot { bottom: 2px; left: 2px; color: #6b6b6b; border-color: rgba(0, 0, 0, 0.16); }
+.pb-stk-resize {
+  position: absolute; right: 2px; bottom: 2px;
+  width: 22px; height: 22px; display: none; border-radius: 50%;
+  background: #e8587a; border: 2px solid #fff; pointer-events: auto;
+  touch-action: none; cursor: nwse-resize;
+  box-shadow: 0 2px 6px rgba(232, 88, 122, 0.45);
+}
+.pb-placed.selected .pb-stk-btn,
+.pb-placed.selected .pb-stk-resize { display: flex; }
+
+/* action bar wraps into two tidy rows on phones */
+.pb-actions { margin-top: 22px; gap: 10px; justify-content: center; flex-wrap: wrap; padding: 0 4px; }
+.pb-btn-save { min-height: 44px; padding: 12px 22px; font-size: 14px; }
+.pb-btn-retake { min-height: 44px; padding: 11px 18px; font-size: 13.5px; }
+.pb-btn-hist {
+  background: transparent; color: #999;
+  border: 1.5px solid #e5ddd5; border-radius: 50px;
+  min-height: 44px; padding: 11px 16px;
+  font-size: 13px; font-weight: 600; font-family: 'Inter', sans-serif;
+  cursor: pointer; transition: border-color 0.2s, color 0.2s, opacity 0.2s;
+}
+.pb-btn-hist:hover:not(:disabled) { border-color: #e8587a; color: #e8587a; }
+.pb-btn-hist:disabled { opacity: 0.4; cursor: default; }
+.pb-drag-tip {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px; line-height: 1.4; color: #a99e95;
+  text-align: center; margin-top: 10px; max-width: 320px;
+}
+.pb-instructions { margin: 12px auto 4px; max-width: 300px; }
+.pb-inst-step { font-size: 13px; line-height: 1.45; }
+
+@media (max-width: 344px) {
+  .pb-strip { width: 36px; flex-basis: 36px; gap: 6px; }
+  .pb-sticker-chip { width: 36px; height: 36px; padding: 4px; }
+  .pb-strip.visible ~ .pb-cam-scale-container { width: 188px; height: 224px; }
+  .pb-strip.visible ~ .pb-cam-scale-container .pb-cam-wrap { transform: scale(0.585); }
+}
+
 @keyframes homeBagTwinkle {
   0%, 100% { opacity: 0.45; transform: scale(0.9) rotate(-4deg); }
   50% { opacity: 1; transform: scale(1.12) rotate(4deg); }
@@ -2272,7 +2377,7 @@
 
     <!-- LEFT sticker strip -->
     <div class="pb-strip left" id="pbStripLeft">
-      <div class="pb-strip-label">Drag onto<br>your photo!</div>
+      <div class="pb-strip-label">Tap a sticker<br>to add it.</div>
       <div class="pb-sticker-chip" draggable="true" data-src="assets/doodle heart.png"><img src="assets/doodle heart.png" alt="heart" draggable="false"></div>
       <div class="pb-sticker-chip" draggable="true" data-src="assets/doodle star.png"><img src="assets/doodle star.png" alt="star" draggable="false"></div>
       <div class="pb-sticker-chip" draggable="true" data-src="assets/doodle flower.png"><img src="assets/doodle flower.png" alt="flower" draggable="false"></div>
@@ -2329,7 +2434,7 @@
 
     <!-- RIGHT sticker strip -->
     <div class="pb-strip right" id="pbStripRight">
-      <div class="pb-strip-label">DRAG ONTO<br>YOUR PHOTO!</div>
+      <div class="pb-strip-label">Tap a sticker<br>to add it.</div>
       <div class="pb-sticker-chip" draggable="true" data-src="assets/doodle bow.png"><img src="assets/doodle bow.png" alt="bow" draggable="false"></div>
       <div class="pb-sticker-chip" draggable="true" data-src="assets/doodle red flower.png"><img src="assets/doodle red flower.png" alt="red flower" draggable="false"></div>
       <div class="pb-sticker-chip" draggable="true" data-src="assets/hearts doodle 1.png"><img src="assets/hearts doodle 1.png" alt="hearts" draggable="false"></div>
@@ -2344,283 +2449,25 @@
   <div class="pb-instructions">
     <div class="pb-inst-step"><span>1</span> Tap the lens to turn on the camera</div>
     <div class="pb-inst-step"><span>2</span> Tap the pink shutter button to shoot</div>
-    <div class="pb-inst-step"><span>3</span> Drag stickers from the sides onto your photo</div>
-    <div class="pb-inst-step"><span>4</span> Click save to download your custom memory</div>
+    <div class="pb-inst-step"><span>3</span> Tap a sticker to add it to your photo, then drag it</div>
+    <div class="pb-inst-step"><span>4</span> Resize, rotate or remove it, then save</div>
   </div>
 
-  <p class="pb-drag-tip" id="pbDragTip">← Drag any sticker from the sides onto your photo! →</p>
+  <p class="pb-drag-tip" id="pbDragTip">Tap any sticker on the sides to add it to your photo.</p>
 
   <!-- Save / Retake (hidden until photo lands) -->
   <div class="pb-actions" id="pbActions">
     <button class="pb-btn-save" onclick="pbSavePhoto()">⬇ Save Photo</button>
     <button class="pb-btn-retake" onclick="pbRetake()">↺ Retake</button>
+    <button class="pb-btn-hist" id="pbUndo" type="button" disabled title="Undo">↶ Undo</button>
+    <button class="pb-btn-hist" id="pbRedo" type="button" disabled title="Redo">↷ Redo</button>
   </div>
 </div>
 
 <canvas id="pbCanvas" width="600" height="600" style="display:none"></canvas>
 <div class="pb-flash" id="pbFlash"></div>
 
-<script>
-(function () {
-  var stream    = null;
-  var photoUrl  = null;
-  var activeSrc = null;   /* selected sticker src (click-to-place mode) */
-  var chipDragging = false; /* flag: don't select on drag */
-
-  var video     = document.getElementById('pbVideo');
-  var canvas    = document.getElementById('pbCanvas');
-  var lensInner = document.getElementById('pbLensInner');
-  var flashEl   = document.getElementById('pbFlash');
-  var polaroid  = document.getElementById('pbPolaroid');
-  var polPhoto  = document.getElementById('pbPolPhoto');
-  var polDate   = document.getElementById('pbPolDate');
-  var polWrap   = document.getElementById('pbPolImgWrap');
-  var actions   = document.getElementById('pbActions');
-  var stripL    = document.getElementById('pbStripLeft');
-  var stripR    = document.getElementById('pbStripRight');
-  var dragTip   = document.getElementById('pbDragTip');
-  var shootHint = document.getElementById('pbShootHint');
-
-  /* ── START CAMERA ── */
-  window.pbStartCamera = function () {
-    if (stream) return;
-    if (location.protocol === 'file:') { alert('Please open via Live Server (http://127.0.0.1:5500) — file:// blocks the camera.'); return; }
-    if (!navigator.mediaDevices) { alert('Camera not available.'); return; }
-    navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 600 }, height: { ideal: 600 } } })
-      .then(function (s) {
-        stream = s; video.srcObject = s; lensInner.classList.add('active');
-        /* show doodle shoot hint */
-        shootHint.classList.add('visible');
-      })
-      .catch(function (e) { alert(e.name === 'NotAllowedError' ? 'Camera permission denied — allow it in address bar then refresh.' : 'Camera error: ' + e.message); });
-  };
-
-  /* ── TAKE PHOTO ── */
-  window.pbTakePhoto = function () {
-    if (location.protocol === 'file:') { alert('Use Live Server!'); return; }
-    if (!stream) {
-      pbStartCamera();
-      setTimeout(function () { if (stream) pbTakePhoto(); }, 900);
-      return;
-    }
-    flashEl.classList.add('on');
-    setTimeout(function () { flashEl.classList.remove('on'); }, 110);
-
-    var ctx = canvas.getContext('2d');
-    var vw  = video.videoWidth  || 600;
-    var vh  = video.videoHeight || 600;
-    var dim = Math.min(vw, vh) || 600;
-    ctx.save();
-    ctx.translate(canvas.width, 0); ctx.scale(-1, 1);
-    try { ctx.drawImage(video, (vw - dim) / 2, (vh - dim) / 2, dim, dim, 0, 0, canvas.width, canvas.height); }
-    catch (e) { console.error(e); }
-    ctx.restore();
-
-    photoUrl = canvas.toDataURL('image/jpeg', 0.92);
-    pbEject(photoUrl);
-  };
-
-  /* ── EJECT POLAROID ── */
-  function pbEject(dataUrl) {
-    document.querySelectorAll('.pb-placed').forEach(function (s) { s.remove(); });
-
-    polPhoto.src = dataUrl;
-    var now = new Date();
-    polDate.textContent = now.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-
-    /* hide shoot hint (photo is now taken) */
-    shootHint.classList.remove('visible');
-
-    /* reset */
-    polaroid.classList.remove('ejecting', 'landed');
-    polaroid.style.cssText = '';
-    void polaroid.offsetWidth;
-
-    /* animate */
-    polaroid.classList.add('ejecting');
-
-    setTimeout(function () {
-      polaroid.classList.remove('ejecting');
-      polaroid.classList.add('landed');
-
-      /* show strips + actions */
-      setTimeout(function () {
-        stripL.classList.add('visible');
-        stripR.classList.add('visible');
-        actions.classList.add('visible');
-        dragTip.classList.add('visible');
-      }, 200);
-    }, 1850);
-  }
-
-  /* ── DRAG STICKER ONTO PHOTO ──
-     HTML5 drag from strips → drop on polWrap ── */
-  document.querySelectorAll('.pb-sticker-chip').forEach(function (chip) {
-    /* ── HTML5 DRAG from panel → drop on photo ── */
-    chip.addEventListener('dragstart', function (e) {
-      chipDragging = true;
-      e.dataTransfer.setData('text/plain', chip.getAttribute('data-src'));
-      e.dataTransfer.effectAllowed = 'copy';
-    });
-    chip.addEventListener('dragend', function () {
-      setTimeout(function () { chipDragging = false; }, 50);
-    });
-
-    /* ── CLICK to select (click-to-place mode) ── */
-    chip.addEventListener('click', function () {
-      if (chipDragging) return; /* was a drag, ignore */
-      var src = chip.getAttribute('data-src');
-      if (activeSrc === src) {
-        /* deselect */
-        activeSrc = null;
-        chip.classList.remove('sel');
-        polWrap.classList.remove('pick');
-        dragTip.textContent = '\u2190 Drag any sticker from the sides onto your photo! \u2192';
-      } else {
-        document.querySelectorAll('.pb-sticker-chip').forEach(function (c) { c.classList.remove('sel'); });
-        chip.classList.add('sel');
-        activeSrc = src;
-        polWrap.classList.add('pick');
-        dragTip.textContent = 'Now click anywhere on your photo to place the sticker!';
-      }
-    });
-  });
-
-  /* ── DROP from drag ── */
-  polWrap.addEventListener('dragover', function (e) { e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; });
-
-  polWrap.addEventListener('drop', function (e) {
-    e.preventDefault();
-    var src = e.dataTransfer.getData('text/plain');
-    if (!src) return;
-    placeSticker(src, e.clientX, e.clientY);
-  });
-
-  /* ── CLICK on photo to place selected sticker ── */
-  polWrap.addEventListener('click', function (e) {
-    if (!activeSrc) return;
-    placeSticker(activeSrc, e.clientX, e.clientY);
-    /* keep selected so user can stamp multiple of the same sticker;
-       they can click the chip again or pick another to deselect */
-  });
-
-  /* ── SHARED place helper ── */
-  function placeSticker(src, clientX, clientY) {
-    var rect = polWrap.getBoundingClientRect();
-    var scaleFactor = rect.width / polWrap.offsetWidth;
-    var x = (clientX - rect.left) / scaleFactor - 18;
-    var y = (clientY - rect.top) / scaleFactor - 18;
-    var stk = document.createElement('img');
-    stk.className = 'pb-placed';
-    stk.src = src;
-    stk.style.left = Math.max(-20, Math.min(x, polWrap.offsetWidth - 20)) + 'px';
-    stk.style.top  = Math.max(-20, Math.min(y, polWrap.offsetHeight - 20)) + 'px';
-    polWrap.appendChild(stk);
-    makeStickerDraggable(stk);
-  }
-
-  /* ── REPOSITION PLACED STICKERS (mouse + touch) ── */
-  function makeStickerDraggable(el) {
-    var d = false, ox, oy, sl, st;
-    el.addEventListener('mousedown', function (e) {
-      d = true; e.stopPropagation(); e.preventDefault();
-      ox = e.clientX; oy = e.clientY;
-      sl = parseInt(el.style.left) || 0;
-      st = parseInt(el.style.top)  || 0;
-      el.style.zIndex = 50;
-    });
-    document.addEventListener('mousemove', function (e) {
-      if (!d) return;
-      var rect = polWrap.getBoundingClientRect();
-      var scaleFactor = rect.width / polWrap.offsetWidth;
-      el.style.left = (sl + (e.clientX - ox) / scaleFactor) + 'px';
-      el.style.top  = (st + (e.clientY - oy) / scaleFactor) + 'px';
-    });
-    document.addEventListener('mouseup', function () { if (d) { d = false; el.style.zIndex = 10; } });
-    el.addEventListener('touchstart', function (e) {
-      d = true; e.stopPropagation();
-      var t = e.touches[0]; ox = t.clientX; oy = t.clientY;
-      sl = parseInt(el.style.left) || 0; st = parseInt(el.style.top) || 0;
-    }, { passive: true });
-    document.addEventListener('touchmove', function (e) {
-      if (!d) return;
-      var t = e.touches[0];
-      var rect = polWrap.getBoundingClientRect();
-      var scaleFactor = rect.width / polWrap.offsetWidth;
-      el.style.left = (sl + (t.clientX - ox) / scaleFactor) + 'px';
-      el.style.top  = (st + (t.clientY - oy) / scaleFactor) + 'px';
-    }, { passive: true });
-    document.addEventListener('touchend', function () { d = false; });
-  }
-
-  /* ── SAVE PHOTO ── */
-  window.pbSavePhoto = function () {
-    var btn = document.querySelector('.pb-btn-save');
-    btn.textContent = 'Saving...';
-
-    var SIZE = 900, BORDER = 28, BOTTOM = 130;
-    var fc = document.createElement('canvas');
-    fc.width = SIZE; fc.height = SIZE + BOTTOM;
-    var ctx = fc.getContext('2d');
-    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, fc.width, fc.height);
-
-    var p = new Image(); p.src = photoUrl;
-    p.onload = function () {
-      ctx.drawImage(p, BORDER, BORDER, SIZE - BORDER * 2, SIZE - BORDER * 2);
-
-      var scale = (SIZE - BORDER * 2) / polWrap.offsetWidth;
-
-      var placed = document.querySelectorAll('.pb-placed');
-      var done = 0;
-      function finish() {
-        ctx.fillStyle = '#333'; ctx.font = 'bold 34px Georgia,serif'; ctx.textAlign = 'center';
-        ctx.fillText('\u2736 memory', fc.width / 2, SIZE + 46);
-        ctx.fillStyle = '#bbb'; ctx.font = '22px Georgia,serif';
-        ctx.fillText(polDate.textContent, fc.width / 2, SIZE + 80);
-        var a = document.createElement('a');
-        a.download = 'saihaj-memory-' + Date.now() + '.jpg';
-        a.href = fc.toDataURL('image/jpeg', 0.95);
-        a.click();
-        btn.textContent = '✓ Saved!';
-        setTimeout(function () { btn.textContent = '⬇ Save Photo'; }, 2500);
-      }
-      if (placed.length === 0) { finish(); return; }
-      placed.forEach(function (stk) {
-        var si = new Image(); si.src = stk.src;
-        function draw() {
-          ctx.drawImage(si,
-            BORDER + (parseInt(stk.style.left) || 0) * scale,
-            BORDER + (parseInt(stk.style.top)  || 0) * scale,
-            (stk.offsetWidth  || 64) * scale,
-            (stk.offsetHeight || 64) * scale);
-          done++;
-          if (done === placed.length) finish();
-        }
-        si.onload = draw;
-        if (si.complete) draw();
-      });
-    };
-  };
-
-  /* ── RETAKE ── */
-  window.pbRetake = function () {
-    polaroid.classList.remove('ejecting', 'landed');
-    polaroid.style.cssText = '';
-    stripL.classList.remove('visible');
-    stripR.classList.remove('visible');
-    actions.classList.remove('visible');
-    dragTip.classList.remove('visible');
-    dragTip.textContent = '\u2190 Drag any sticker from the sides onto your photo! \u2192';
-    document.querySelectorAll('.pb-placed').forEach(function (s) { s.remove(); });
-    /* reset selection */
-    activeSrc = null;
-    document.querySelectorAll('.pb-sticker-chip').forEach(function (c) { c.classList.remove('sel'); });
-    polWrap.classList.remove('pick');
-    /* re-show shoot hint (camera still on) */
-    if (stream) shootHint.classList.add('visible');
-  };
-})();
-</script>
+<script src="polaroid-editor.js"></script>
 <!-- PHOTO BOOTH END -->
 
 <style>

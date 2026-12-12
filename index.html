@@ -402,13 +402,13 @@
 <div id="photobooth">
   <div class="pb-title reveal-on-scroll">
     <h2>Take a Memory ✦</h2>
-    <p>Tap the lens <span class="pb-dot"></span> Shoot <span class="pb-dot"></span> Drag stickers on your photo <span class="pb-dot"></span> Save</p>
+    <p>Tap the lens <span class="pb-dot"></span> Shoot <span class="pb-dot"></span> Tap a sticker to add it <span class="pb-dot"></span> Save</p>
   </div>
   <div class="pb-main-row reveal-on-scroll">
 
     <!-- LEFT sticker strip -->
     <div class="pb-strip left" id="pbStripLeft">
-      <div class="pb-strip-label">Drag onto<br>your photo.</div>
+      <div class="pb-strip-label">Tap a sticker<br>to add it.</div>
       <div class="pb-sticker-chip" draggable="true" data-src="assets/doodle heart.png"><img src="assets/doodle heart.png" alt="heart" draggable="false"></div>
       <div class="pb-sticker-chip" draggable="true" data-src="assets/doodle star.png"><img src="assets/doodle star.png" alt="star" draggable="false"></div>
       <div class="pb-sticker-chip" draggable="true" data-src="assets/doodle flower.png"><img src="assets/doodle flower.png" alt="flower" draggable="false"></div>
@@ -463,7 +463,7 @@
 
     <!-- RIGHT sticker strip -->
     <div class="pb-strip right" id="pbStripRight">
-      <div class="pb-strip-label">drag onto<br>your photo.</div>
+      <div class="pb-strip-label">tap a sticker<br>to add it.</div>
       <div class="pb-sticker-chip" draggable="true" data-src="assets/doodle bow.png"><img src="assets/doodle bow.png" alt="bow" draggable="false"></div>
       <div class="pb-sticker-chip" draggable="true" data-src="assets/doodle red flower.png"><img src="assets/doodle red flower.png" alt="red flower" draggable="false"></div>
       <div class="pb-sticker-chip" draggable="true" data-src="assets/hearts doodle 1.png"><img src="assets/hearts doodle 1.png" alt="hearts" draggable="false"></div>
@@ -474,12 +474,14 @@
 
   </div><!-- /pb-main-row -->
 
-  <p class="pb-drag-tip" id="pbDragTip">← Drag any sticker from the sides onto your photo. →</p>
+  <p class="pb-drag-tip" id="pbDragTip">Tap any sticker on the sides to add it to your photo.</p>
 
   <!-- Save / Retake (hidden until photo lands) -->
   <div class="pb-actions" id="pbActions">
     <button class="pb-btn-save" onclick="pbSavePhoto()">⬇ Save Photo</button>
     <button class="pb-btn-retake" onclick="pbRetake()">↺ Retake</button>
+    <button class="pb-btn-hist" id="pbUndo" type="button" disabled title="Undo (Ctrl+Z)">↶ Undo</button>
+    <button class="pb-btn-hist" id="pbRedo" type="button" disabled title="Redo (Ctrl+Shift+Z)">↷ Redo</button>
   </div>
 </div>
 
@@ -724,7 +726,8 @@
           </div>
         </div>
 
-  <script src="script.js"></script>
+  <script src="polaroid-editor.js"></script>
+<script src="script.js"></script>
 </body>
 
 </html>
