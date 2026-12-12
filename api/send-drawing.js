@@ -78,8 +78,9 @@ module.exports = async (req, res) => {
         `,
         attachments: [
           {
-            filename: `masterpiece-${Date.now()}.png`,
+            filename: `masterpiece-${Date.now()}.${mimeType.split('/')[1] || 'png'}`,
             content: base64Data,
+            content_id: 'masterpiece',
           }
         ]
       };
