@@ -1176,14 +1176,34 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       })
-      .then(function (res) { return res.json(); })
+      .then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (data) {
+          return { ok: res.ok && !!(data && data.success), data: data };
+        });
+      })
       .catch(function (err) {
-        console.warn('Mail send finished with client fallback:', err);
+        console.warn('Mail send failed:', err);
+        return { ok: false, data: null };
       });
 
-      Promise.all([minAnimDelay, sendRequest]).then(function () {
+      Promise.all([minAnimDelay, sendRequest]).then(function (results) {
         if (planeAnim) planeAnim.style.display = 'none';
-        if (mailSuccess) mailSuccess.style.display = 'block';
+        if (mailSuccess) {
+          var delivered = results[1] && results[1].ok;
+          var successIcon = mailSuccess.querySelector('div');
+          var successTitle = mailSuccess.querySelector('h3');
+          var successText = mailSuccess.querySelector('p');
+          if (delivered) {
+            if (successIcon) successIcon.textContent = '🎉';
+            if (successTitle) successTitle.textContent = 'Delivered!';
+            if (successText) successText.textContent = 'Your drawing and message have been sent to Saihaj\'s email. Thank you for leaving your creative mark!';
+          } else {
+            if (successIcon) successIcon.textContent = '✉️';
+            if (successTitle) successTitle.textContent = 'Could not send just now';
+            if (successText) successText.innerHTML = 'Your drawing could not be emailed right now. Please download it with the Download button, or email it to <a href="mailto:saihajdheer@gmail.com?subject=My%20playground%20drawing">saihajdheer@gmail.com</a>.';
+          }
+          mailSuccess.style.display = 'block';
+        }
       });
     });
   }

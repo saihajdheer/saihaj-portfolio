@@ -3,7 +3,8 @@
  * Receives visitor doodles from the About page playground and forwards them to Saihaj's email.
  * Configured via environment variables:
  * - RECIPIENT_EMAIL (defaults to saihajdheer@gmail.com)
- * - RESEND_API_KEY (optional: if present, sends real email via Resend API)
+ * - RESEND_API_KEY (required: sends real email via Resend API; without it the endpoint returns 503)
+ * - RESEND_FROM (optional: sender, defaults to the Resend onboarding address which only delivers to the account owner's email)
  */
 
 module.exports = async (req, res) => {
@@ -50,6 +51,12 @@ module.exports = async (req, res) => {
 
     const recipient = process.env.RECIPIENT_EMAIL || 'saihajdheer@gmail.com';
     const resendApiKey = process.env.RESEND_API_KEY;
+    const fromAddress = process.env.RESEND_FROM || 'Playground Masterpiece <onboarding@resend.dev>';
+
+    if (!resendApiKey) {
+      console.error('[Playground] RESEND_API_KEY is not set in Vercel env vars — drawing email cannot be delivered. Submission from: ' + visitorName + ' | Recipient: ' + recipient);
+      return res.status(503).json({ success: false, error: 'Email delivery is not configured yet.' });
+    }
 
     // Extract base64 payload for attachment
     const base64Data = drawing.split(',')[1];
@@ -58,7 +65,7 @@ module.exports = async (req, res) => {
     // If RESEND_API_KEY is configured, dispatch through Resend REST API
     if (resendApiKey) {
       const emailPayload = {
-        from: 'Playground Masterpiece <onboarding@resend.dev>',
+        from: fromAddress,
         to: [recipient],
         subject: `🎨 New Masterpiece from ${visitorName}!`,
         html: `
@@ -97,11 +104,8 @@ module.exports = async (req, res) => {
       if (!resendRes.ok) {
         const errorDetails = await resendRes.text();
         console.error('Resend API error:', errorDetails);
-        // Fallback: still confirm receipt to user so their UX remains positive
+        return res.status(502).json({ success: false, error: 'Could not deliver the email right now.' });
       }
-    } else {
-      console.log(`[Playground Drawing Received] From: ${visitorName} | Recipient: ${recipient}`);
-      console.log(`[Playground Drawing Note]: ${visitorNote}`);
     }
 
     return res.status(200).json({
