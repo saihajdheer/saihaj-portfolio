@@ -340,3 +340,38 @@ html.js .bc-reveal.is-visible { opacity: 1; transform: none; }
 .bc-details > summary::after { content: '+'; font-size: 18px; font-weight: 700; color: var(--bc-accent); flex: 0 0 auto; }
 .bc-details[open] > summary::after { content: '−'; }
 .bc-details-body { padding: 2px 18px 18px; }
+
+/* ---------- Mobile refinement (≤560px): calmer type, tighter rhythm ---------- */
+@media (max-width: 560px) {
+  .bc-section { padding: 54px 0; }
+  .bc-hero { padding: 44px 0 56px; }
+  .bc-container { padding: 0 20px; }
+  .bc-sec-head { margin-bottom: 28px; }
+  .bc-sec-num { font-size: 13px; }
+  .bc-sec-head h2 { font-size: 27px; font-weight: 700; line-height: 1.18; text-wrap: balance; }
+  .bc-title { font-size: 34px; font-weight: 700; line-height: 1.12; text-wrap: balance; }
+  .bc-sec-head h2 em, .bc-title em { font-weight: 700; }
+  .bc-hero-sub { font-size: 22px; }
+  .bc-body p { font-size: 15px; line-height: 1.65; }
+  .bc-body p small { font-size: 13px; }
+  .bc-card h3, .bc-stat h3 { font-size: 17px; font-weight: 700; }
+  .bc-feature-copy h3 { font-size: 22px; font-weight: 700; }
+  .bc-stat-num { font-size: 28px; }
+  .bc-card, .bc-ref-card { padding: 22px 18px; }
+  .bc-problem-statement { padding: 22px 18px; }
+  .bc-problem-statement p { font-size: 15.5px; }
+  .bc-pullquote { padding-left: 18px; margin-bottom: 28px; }
+  .bc-pullquote p { font-size: 23px; line-height: 1.35; }
+  .bc-card .bc-quote { font-size: 19px; }
+  .bc-feature { gap: 28px; margin-bottom: 48px; }
+  .bc-shot-wrap { padding: 20px 14px; }
+  .bc-note { font-size: 15px; }
+  .bc-overview { margin-top: 48px; }
+  .bc-btn { min-height: 44px; padding: 12px 20px; font-size: 14px; }
+  .bc-subnav-link { padding: 12px; }
+  .bc-details-body p { font-size: 14.5px; }
+  .bc-closing { padding: 32px 20px; }
+  .bc-closing-text { font-size: 24px; }
+  .bc-flow-step { padding: 14px 16px; font-size: 14px; }
+  .bc-body img { max-width: 100%; }
+}

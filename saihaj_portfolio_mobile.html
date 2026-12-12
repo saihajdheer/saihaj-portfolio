@@ -314,47 +314,68 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      min-height: calc(100vh - 65px);
-      padding: 24px 16px;
+      padding: 30px 20px 40px;
       text-align: center;
-      gap: 20px;
+      gap: 18px;
+      scroll-margin-top: 70px;
       position: relative;
       z-index: 2;
       box-sizing: border-box;
     }
 
     .hero-photo-card {
-      width: 90%;
-      max-width: 380px;
+      width: min(78vw, 320px);
+      margin: 0;
       background: #fff;
-      padding: 10px 10px 14px;
-      border-radius: 12px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-      border: 1px solid #f0f0f0;
+      padding: 12px 12px 0;
+      border-radius: 6px;
+      box-shadow: 0 18px 44px rgba(80, 55, 40, 0.14), 0 4px 12px rgba(80, 55, 40, 0.07);
+      border: 1px solid rgba(180, 165, 150, 0.22);
       transform: rotate(-2deg);
-      transition: transform 0.3s;
-      cursor: pointer;
     }
 
     .hero-photo-card img {
       width: 100%;
-      height: auto;
-      border-radius: 8px;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      object-position: center 18%;
+      border-radius: 3px;
       display: block;
-      -webkit-mask-image: linear-gradient(to bottom, black 85%, rgba(0, 0, 0, 0.7) 93%, transparent 100%);
-      mask-image: linear-gradient(to bottom, black 85%, rgba(0, 0, 0, 0.7) 93%, transparent 100%);
     }
 
     .photo-hint {
       display: block;
       font-family: 'Caveat', cursive;
-      font-size: 15px;
+      font-size: 23px;
       font-weight: 700;
       color: #555555;
       text-align: center;
-      margin-top: 6px;
+      padding: 10px 0 16px;
       letter-spacing: 0.2px;
-      text-shadow: 0 1px 6px rgba(255, 255, 255, 0.9);
+    }
+
+    .hero-intro {
+      width: 100%;
+      max-width: 350px;
+      margin: 0 auto;
+    }
+
+    .hero-intro-role {
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: #463f3a;
+      margin: 0 0 8px;
+      line-height: 1.35;
+    }
+
+    .hero-intro-copy {
+      font-family: 'Inter', sans-serif;
+      font-size: 14.5px;
+      font-weight: 400;
+      color: #6f6660;
+      line-height: 1.65;
+      margin: 0;
     }
 
     .hero-title {
@@ -397,14 +418,16 @@
 
     .hero-buttons {
       display: flex;
-      flex-direction: column;
+      flex-direction: row;
       gap: 10px;
       width: 100%;
-      max-width: 250px;
-      margin-top: 4px;
+      max-width: 340px;
+      margin-top: 2px;
     }
 
     .hero-btn {
+      flex: 1 1 0;
+      min-height: 48px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -605,6 +628,7 @@
       background: #1a1a1a;
       color: #fff;
       border: none;
+      min-height: 44px;
       padding: 10px 20px;
       border-radius: 50px;
       font-size: 12px;
@@ -720,8 +744,8 @@
     /* ABOUT */
     /* ABOUT SECTION REDESIGN */
     #about {
-      padding: 48px 16px;
-      border-top: 1px solid rgba(180, 165, 150, 0.12);
+      padding: 0;
+      scroll-margin-top: 64px;
       position: relative;
     }
 
@@ -1191,29 +1215,31 @@
       .navlinks { display: none; /* Hide nav links on very small screens to save space */ }
       
       /* Hero Section */
-      #home { padding: 24px 16px; min-height: calc(100vh - 65px); display: flex; flex-direction: column; justify-content: center; }
+      #home { padding: 28px 20px 36px; justify-content: flex-start; }
       .hero-title h1 { font-size: 28px; }
       .scene { height: 420px; }
       .center-photo { width: 200px; }
       .pol { transform: scale(0.8) !important; }
       
       /* Projects */
-      #projects { padding: 60px 20px; }
+      #projects { padding: 40px 20px 48px; }
       .projects-header { flex-direction: column; align-items: flex-start; gap: 16px; }
       .projects-grid { gap: 32px; }
       .pb-cover-wrap { aspect-ratio: auto; height: 300px; }
       
       /* About */
-      #about { padding: 60px 20px; }
+      #about { padding: 0; scroll-margin-top: 64px; }
       .about-inner { grid-template-columns: 1fr; gap: 40px; }
       .photo-card { max-width: 320px; margin: 0 auto; }
       
       /* Photobooth */
-      #photobooth { padding: 60px 20px 80px; }
-      .pb-main-row { flex-direction: column; }
+      #photobooth { padding: 44px 20px 48px; }
+      .pb-main-row { flex-direction: column; gap: 14px; }
       .pb-strip { flex-direction: row; flex-wrap: wrap; justify-content: center; transform: none !important; }
-      .pb-cam-wrap { transform: scale(0.9); transform-origin: top center; margin-bottom: 20px; }
-      .pb-drag-tip { font-size: 14px; }
+      .pb-strip:not(.visible) { display: none; }
+      .pb-actions:not(.visible) { display: none; }
+      .pb-cam-wrap { transform: scale(0.9); transform-origin: top center; margin-bottom: 0; }
+      .pb-drag-tip { font-size: 14px; margin-top: 6px; }
       
       /* Footer */
       .site-footer { padding: 60px 20px 40px; }
@@ -1380,7 +1406,7 @@
       align-items: center;
       justify-content: center;
       overflow: visible;
-      margin: 12px auto 24px;
+      margin: 0 auto 8px;
       flex-shrink: 0;
     }
 
@@ -1396,8 +1422,8 @@
     .pb-instructions {
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      margin: 20px auto 12px;
+      gap: 10px;
+      margin: 8px auto 10px;
       width: 100%;
       max-width: 280px;
       text-align: left;
@@ -1502,183 +1528,40 @@
       </div>
     </div>
 
-    <!-- HERO â€” id="home" so nav scrolls here -->
+        <!-- HERO — id="home" so nav scrolls here -->
     <div id="home">
-      <div class="hero-title">
-    <!-- HERO — id="home" so nav scrolls here -->
-    <div id="home">
-      <!-- 1. Photo Card first -->
-      <div class="hero-photo-card" id="centerCard" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">
-        <img src="assets/saihaj image.png" alt="Saihaj Dheer" />
-        <div class="photo-hint">tap to know me ✦</div>
-      </div>
-
-      <!-- 2. Introduction text below -->
       <div class="hero-title">
         <span class="sub">HELLO WORLD! I AM SAIHAJ</span>
         <h1>A little <span class="pk">playful</span>.<br>A lot <span class="pk">intentional</span>.</h1>
+      </div>
+
+      <!-- Polaroid portrait (actual photograph in a proper frame) -->
+      <figure class="hero-photo-card">
+        <img src="assets/saihaj about me image.jpeg" alt="Portrait photograph of Saihaj Dheer">
+        <figcaption class="photo-hint">that's me! ✦</figcaption>
+      </figure>
+
+      <!-- Short introduction (moved up from the About section) -->
+      <div class="hero-intro">
+        <p class="hero-intro-role">Final-year UI/UX Design Student</p>
+        <p class="hero-intro-copy">I'm passionate about creating thoughtful, human-first digital experiences — turning complex problems into intuitive interfaces that are both functional and delightful.</p>
         <p class="hero-desc">Designing human-first and delightful digital experiences.</p>
       </div>
 
-      <!-- 3. Buttons below text -->
       <div class="hero-buttons">
         <a href="assets/CV_202604040911586316_12301117.pdf" target="_blank" class="hero-btn resume">Resume</a>
         <a href="#about" class="hero-btn about">About Me ✦</a>
       </div>
     </div>
 
-    <!-- POLAROIDS SWIPE CAROUSEL -->
-    <div class="carousel-section reveal-on-scroll">
-      <div class="carousel-title">my life in polaroids ✦</div>
-      <div class="carousel-container">
-        <!-- 1. UI/UX Design -->
-        <div class="pol-card">
-          <div class="pol-img bg-uxd">
-            <img src="assets/ui%20ux%20design.jpg" alt="UI/UX Design">
-          </div>
-          <span class="pol-lbl">UI/UX Design</span>
-          <span class="pol-sub">it's not work, it's life</span>
-        </div>
-        <!-- 2. Doodling -->
-        <div class="pol-card">
-          <div class="pol-img bg-doodle">
-            <img src="assets/Doodle.jpeg" alt="Doodling">
-          </div>
-          <span class="pol-lbl">Doodling</span>
-          <span class="pol-sub">line art nerd</span>
-        </div>
-        <!-- 3. Foodie -->
-        <div class="pol-card">
-          <div class="pol-img bg-food">
-            <img src="assets/foodie.jpeg" alt="Foodie">
-          </div>
-          <span class="pol-lbl">Foodie</span>
-          <span class="pol-sub">plates over deadlines</span>
-        </div>
-        <!-- 4. Nature Lover -->
-        <div class="pol-card">
-          <div class="pol-img bg-travel">
-            <video src="assets/NATURE.mp4" autoplay loop muted playsinline></video>
-          </div>
-          <span class="pol-lbl">Nature Lover</span>
-          <span class="pol-sub">into the wild</span>
-        </div>
-        <!-- 5. Sky Chaser -->
-        <div class="pol-card">
-          <div class="pol-img bg-sky">
-            <img src="assets/sky%20lover.jpeg" alt="Sky Lover">
-          </div>
-          <span class="pol-lbl">Sky Chaser</span>
-          <span class="pol-sub">clouds &gt; people</span>
-        </div>
-        <!-- 6. Certified Ice Cream Lover -->
-        <div class="pol-card">
-          <div class="pol-img bg-coffee">
-            <img src="assets/ICE%20CREAM%20LOVER.jpeg" alt="Ice Cream">
-          </div>
-          <span class="pol-lbl">Ice Cream Lover</span>
-          <span class="pol-sub">sweet tooth</span>
-        </div>
-      </div>
-    </div>
-
-      <!-- SKILLS MARQUEE -->
-      <style>
-        .skills-marquee-wrap {
-          width: 100vw;
-          overflow: hidden;
-          background: #1a1a1a;
-          padding: 12px 0;
-          margin-top: 0px;
-          margin-bottom: 20px;
-          position: relative;
-          align-self: center;
-          flex-shrink: 0;
-          z-index: 20;
-          box-shadow: 0 16px 40px rgba(0,0,0,0.15);
-        }
-
-        .skills-marquee {
-          display: flex;
-          width: max-content;
-          animation: scroll-marquee 25s linear infinite;
-        }
-
-        .skills-marquee-content {
-          display: flex;
-          align-items: center;
-          gap: 32px;
-          padding-right: 32px;
-        }
-
-        .skills-marquee-content span {
-          display: inline-flex;
-          align-items: center;
-          font-family: 'Inter', sans-serif;
-          font-weight: 700;
-          font-size: 13.5px;
-          letter-spacing: 1px;
-          text-transform: uppercase;
-          color: #fff;
-        }
-
-        .skills-marquee-content .star {
-          color: #e8587a;
-          font-size: 12px;
-        }
-
-        @keyframes scroll-marquee {
-          0% { transform: translateX(0); }
-          100% { transform: translateX(-50%); }
-        }
-      </style>
-
-      <div class="skills-marquee-wrap">
-        <div class="skills-marquee">
-          <div class="skills-marquee-content">
-            <span>Figma</span><span class="star">✦</span>
-            <span>Adobe Photoshop</span><span class="star">✦</span>
-            <span>Adobe Illustrator</span><span class="star">✦</span>
-            <span>Wireframing</span><span class="star">✦</span>
-            <span>User Research</span><span class="star">✦</span>
-            <span>Prototyping</span><span class="star">✦</span>
-            <span>UI/UX Design</span><span class="star">✦</span>
-            <span>Figma</span><span class="star">✦</span>
-            <span>Adobe Photoshop</span><span class="star">✦</span>
-            <span>Adobe Illustrator</span><span class="star">✦</span>
-            <span>Wireframing</span><span class="star">✦</span>
-            <span>User Research</span><span class="star">✦</span>
-            <span>Prototyping</span><span class="star">✦</span>
-            <span>UI/UX Design</span><span class="star">✦</span>
-          </div>
-          <div class="skills-marquee-content" aria-hidden="true">
-            <span>Figma</span><span class="star">✦</span>
-            <span>Adobe Photoshop</span><span class="star">✦</span>
-            <span>Adobe Illustrator</span><span class="star">✦</span>
-            <span>Wireframing</span><span class="star">✦</span>
-            <span>User Research</span><span class="star">✦</span>
-            <span>Prototyping</span><span class="star">✦</span>
-            <span>UI/UX Design</span><span class="star">✦</span>
-            <span>Figma</span><span class="star">✦</span>
-            <span>Adobe Photoshop</span><span class="star">✦</span>
-            <span>Adobe Illustrator</span><span class="star">✦</span>
-            <span>Wireframing</span><span class="star">✦</span>
-            <span>User Research</span><span class="star">✦</span>
-            <span>Prototyping</span><span class="star">✦</span>
-            <span>UI/UX Design</span><span class="star">✦</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- PROJECTS — id="projects" -->
+<!-- PROJECTS — id="projects" -->
     <div id="projects">
       <div class="projects-header reveal-on-scroll">
         <div class="projects-header-left">
           <div class="proj-icon">📁</div>
           <div>
-            <div class="proj-title">Featured Work</div>
-            <div class="proj-sub">Selected UI/UX Projects</div>
+            <div class="proj-title">Selected Work</div>
+            <div class="proj-sub">UI/UX case studies &amp; branding</div>
           </div>
         </div>
         <button class="see-all-btn" onclick="openModal()">See All ↗</button>
@@ -1715,8 +1598,9 @@
 
         <!-- 1. Helpsters Project Card -->
         <a href="helpsters_case_study.html" class="mobile-project-card reveal-on-scroll">
-          <div class="mpc-image-wrap">
+          <div class="mpc-image-wrap mpc-uploaded-wrap">
             <img src="assets/helpsters cover.webp" loading="lazy" decoding="async" alt="Helpsters app cover — your homework buddy for dyslexic minds">
+            <img class="mpc-hover-img" src="assets/helpsters hover.webp" loading="lazy" decoding="async" alt="" aria-hidden="true">
           </div>
           <div class="mpc-details">
             <span class="mpc-category">UX/UI DESIGN ✦ APP</span>
@@ -1728,8 +1612,9 @@
 
         <!-- 2. Eventastic Project Card -->
         <a href="eventastic_case_study.html" class="mobile-project-card reveal-on-scroll">
-          <div class="mpc-image-wrap">
+          <div class="mpc-image-wrap mpc-uploaded-wrap">
             <img src="assets/evenatstic cover.webp" loading="lazy" decoding="async" alt="Eventastic App Cover">
+            <img class="mpc-hover-img" src="assets/evenattsic hover.webp" loading="lazy" decoding="async" alt="" aria-hidden="true">
           </div>
           <div class="mpc-details">
             <span class="mpc-category">UX/UI DESIGN ✦ APP</span>
@@ -1741,8 +1626,9 @@
 
         <!-- 3. ASMUN Project Card -->
         <a href="asmun_case_study.html" class="mobile-project-card">
-          <div class="mpc-image-wrap">
+          <div class="mpc-image-wrap mpc-uploaded-wrap">
             <img src="assets/asmun cover.webp" loading="lazy" decoding="async" alt="ASMUN Branding Cover">
+            <img class="mpc-hover-img" src="assets/ASMUN hover.webp" loading="lazy" decoding="async" alt="" aria-hidden="true">
           </div>
           <div class="mpc-details">
             <span class="mpc-category">VISUAL IDENTITY ✦ BRANDING</span>
@@ -1755,28 +1641,7 @@
     </div>
 <!-- ABOUT â€” id="about" -->
 
-<div id="about">
-  <div class="about-intro-inner">
-    <div class="about-intro-text reveal-on-scroll">
-      <p class="about-intro-greeting">Hello,</p>
-      <h2 class="about-intro-name">I'm Saihaj Dheer</h2>
-      <p class="about-intro-role">Final-year UI/UX Design Student</p>
-      <p class="about-intro-copy">I'm passionate about creating thoughtful, human-first digital experiences. I enjoy turning complex problems into intuitive interfaces, exploring visual storytelling and creating digital experiences that are both functional and delightful.</p>
-      <div class="about-intro-actions">
-        <a class="about-intro-btn about-intro-btn--resume" href="assets/CV_202604040911586316_12301117.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
-      </div>
-    </div>
-
-    <figure class="about-intro-photo reveal-on-scroll">
-      <div class="about-intro-photo-link">
-        <img src="assets/saihaj about me image.jpeg" alt="Saihaj Dheer">
-      </div>
-      <figcaption class="about-intro-caption">
-        <a href="https://www.linkedin.com/in/saihaj-dheer-192338297/" target="_blank" rel="noopener noreferrer" aria-label="Connect with Saihaj Dheer on LinkedIn">that's me!</a>
-      </figcaption>
-    </figure>
-  </div>
-</div>
+<div id="about"></div>
 
 <!-- ABOUT LIFE BEYOND — POLAROID PHOTO CAROUSEL -->
 <section class="life-carousel-section home-life-section" aria-labelledby="homeLifeCarouselTitle">
@@ -1951,12 +1816,12 @@
    PHOTO BOOTH — camera center, polaroid covers camera, drag stickers from sides
 ═══════════════════════════════════════════════ */
 #photobooth {
-  padding: 80px 32px 120px;
+  padding: 48px 20px 52px;
   display: flex; flex-direction: column; align-items: center;
   border-top: 1px solid rgba(180,165,150,0.12);
   position: relative;
 }
-.pb-title { text-align: center; margin-bottom: 52px; }
+.pb-title { text-align: center; margin-bottom: 16px; }
 .pb-title h2 { font-family:'Inter Tight','Inter',sans-serif !important; font-size:clamp(28px,8vw,36px); font-weight:700 !important; color:#1a1a1a; letter-spacing:-0.03em; line-height:1.05; }
 .pb-title p { font-family:'Caveat',cursive; font-size:20px; color:#888; margin-top:8px; }
 

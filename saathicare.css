@@ -320,3 +320,35 @@ html.js .sc-reveal.is-visible { opacity: 1; transform: none; }
 .sc-details > summary::after { content: '+'; font-size: 18px; font-weight: 700; color: var(--sc-blue); flex: 0 0 auto; }
 .sc-details[open] > summary::after { content: '−'; }
 .sc-details-body { padding: 2px 18px 18px; }
+
+/* ---------- Mobile refinement (≤560px): calmer type, tighter rhythm ---------- */
+@media (max-width: 560px) {
+  .sc-section { padding: 54px 0; }
+  .sc-hero { padding: 44px 0 56px; }
+  .sc-container { padding: 0 20px; }
+  .sc-sec-head { margin-bottom: 28px; }
+  .sc-sec-num { font-size: 13px; }
+  .sc-sec-head h2 { font-size: 27px; font-weight: 700; line-height: 1.18; text-wrap: balance; }
+  .sc-title { font-size: 34px; font-weight: 700; line-height: 1.12; text-wrap: balance; }
+  .sc-sec-head h2 em, .sc-title em { font-weight: 700; }
+  .sc-hero-sub { font-size: 22px; }
+  .saathicare-body p { font-size: 15px; line-height: 1.65; }
+  .saathicare-body p small { font-size: 13px; }
+  .sc-card h3, .sc-member h3, .sc-signal h3 { font-size: 18px; font-weight: 700; }
+  .sc-feature-copy h3 { font-size: 22px; font-weight: 700; }
+  .sc-card, .sc-member, .sc-ref-card { padding: 22px 18px; }
+  .sc-problem-statement { padding: 22px 18px; }
+  .sc-problem-statement p { font-size: 15.5px; }
+  .sc-pullquote { padding-left: 18px; margin-bottom: 28px; }
+  .sc-pullquote p { font-size: 23px; line-height: 1.35; }
+  .sc-feature { gap: 28px; margin-bottom: 48px; }
+  .sc-shot-wrap { padding: 22px 14px; border-radius: 20px; }
+  .sc-note { font-size: 15px; }
+  .sc-overview { margin-top: 48px; }
+  .sc-btn { min-height: 44px; padding: 12px 20px; font-size: 14px; }
+  .sc-subnav-link { padding: 12px; }
+  .sc-details-body p { font-size: 14.5px; }
+  .sc-closing { padding: 32px 20px; }
+  .sc-closing-text { font-size: 24px; }
+  .saathicare-body img { max-width: 100%; }
+}

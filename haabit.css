@@ -636,3 +636,31 @@ html { scroll-behavior: smooth; }
 .hb-details > summary::after { content: '+'; font-size: 18px; font-weight: 700; color: var(--hb-gold); flex: 0 0 auto; }
 .hb-details[open] > summary::after { content: '−'; }
 .hb-details-body { padding: 2px 18px 18px; }
+
+/* ---------- Mobile refinement (≤560px): calmer type, tighter rhythm ---------- */
+@media (max-width: 560px) {
+  .hb-section { padding: 54px 0; }
+  .hb-hero { padding: 40px 0 56px; }
+  .hb-container { padding: 0 20px; }
+  .hb-sec-head { margin-bottom: 28px; }
+  .hb-sec-num { font-size: 13px; }
+  .hb-sec-head h2 { font-size: 27px; font-weight: 700; line-height: 1.18; text-wrap: balance; }
+  .hb-title { font-size: 34px; font-weight: 700; line-height: 1.12; text-wrap: balance; }
+  .hb-sec-head h2 em, .hb-title em { font-weight: 700; }
+  .hb-hero-sub { font-size: 20px; line-height: 1.35; }
+  .haabit-body p { font-size: 15px; line-height: 1.65; }
+  .haabit-body p small { font-size: 13px; }
+  .hb-card h3, .hb-signal h3 { font-size: 18px; font-weight: 700; }
+  .hb-card { padding: 22px 18px; }
+  .hb-problem-statement { padding: 22px 18px; }
+  .hb-problem-statement p { font-size: 15.5px; }
+  .hb-pullquote { padding-left: 18px; margin-bottom: 28px; }
+  .hb-pullquote p { font-size: 23px; line-height: 1.35; }
+  .hb-research-note { font-size: 15px; }
+  .hb-overview { margin-top: 48px; }
+  .hb-btn { min-height: 44px; padding: 12px 20px; font-size: 14px; }
+  .hb-subnav-link { padding: 12px; }
+  .hb-details-body p { font-size: 14.5px; }
+  .hb-closing { padding: 32px 20px; }
+  .haabit-body img { max-width: 100%; }
+}
